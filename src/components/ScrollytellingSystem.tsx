@@ -34,7 +34,7 @@ const STAGES: Stage[] = [
     title: "Bring the right buyers to your door every single day.",
     handwritten: "Not just views, real buyers.",
     image: "/images/stage-acquisition.jpg",
-    body: "We bring your content and paid ads together under one roof. We map out your content ideas, write natural scripts in your voice, design scroll-stopping creatives, and launch Meta and Google ads alongside organic content, DM flows, and optional partnerships.",
+    body: "We bring your content and paid ads together under one roof. We map out your content ideas, write natural scripts in your voice, design creatives, and launch Meta and Google ads alongside organic content and DM flows.",
     chips: ["Content & Scripts", "Marketing Creatives", "Meta & Google Ads", "Partnerships"],
     floatingBadgeTitle: "ACQUISITION ENGINE",
     floatingBadgeValue: "Consistent Daily Buyer Traffic",
@@ -60,7 +60,7 @@ const STAGES: Stage[] = [
     title: "Keep every interested lead warm until they are ready to buy.",
     handwritten: "Where real profit compounds.",
     image: "/images/stage-retention.jpg",
-    body: "Many great customers simply need a little more time before saying yes. We install your CRM and automated follow-up sequences so everyone who ever showed interest stays connected to your brand, hears from you naturally, and comes back to buy again and again.",
+    body: "Many great customers simply need a little more time before saying yes. We install your CRM and automated follow-up sequences so every interested lead stays warm and comes back to buy again.",
     chips: ["Custom CRM Pipeline", "WhatsApp & Email Follow-Up", "Lead Reactivation", "Repeat Buyers"],
     floatingBadgeTitle: "RETENTION LOOP",
     floatingBadgeValue: "Compounding Lifetime Revenue",
@@ -189,7 +189,7 @@ export function ScrollytellingSystem() {
       id="growth-system"
       className="relative bg-[#0A0A0A] py-20 text-white sm:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-6 sm:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#FF5500]">

@@ -15,7 +15,7 @@ export function InteractiveProofSection() {
 
   return (
     <section className="relative bg-[#0A0A0A] py-20 text-white sm:py-28 lg:py-32">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-6 sm:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#FF5500]">
