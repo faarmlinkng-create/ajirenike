@@ -17,6 +17,7 @@ import {
 } from "@/components/HandwrittenNote";
 import { BrandLogoStrip } from "@/components/BrandLogoStrip";
 import { ScrollytellingSystem } from "@/components/ScrollytellingSystem";
+import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
 import { GrowthChartsSection } from "@/components/GrowthChartsSection";
 import { ClientReviewsSection } from "@/components/ClientReviewsSection";
 
@@ -34,44 +35,33 @@ export default function HomePage() {
   return (
     <div className="overflow-x-clip">
       {/* =========================================================
-          SECTION 1: FULL-BLEED CINEMATIC HERO (LEAN & VISUAL)
+          SECTION 1: BRIGHT WARM-WHITE EDITORIAL HERO (LIKE REF3!)
          ========================================================= */}
-      <section className="relative flex min-h-[88vh] items-end overflow-hidden bg-[#0A0A0A] pb-14 pt-28 sm:items-center sm:pb-24 sm:pt-36">
-        <img
-          src="/images/hero-city.jpg"
-          alt="Modern city skyline representing steady business growth"
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-45"
-        />
+      <section className="relative overflow-hidden bg-[#F8F7F4] pb-16 pt-28 text-[#0A0A0A] sm:pb-24 sm:pt-36">
+        {/* Subtle Warm Editorial Glow */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/80 to-[#0A0A0A]/35"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-[#0A0A0A]/60"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 top-1/4 h-[380px] w-[380px] rounded-full bg-[#FF5500]/20 blur-[140px]"
+          className="pointer-events-none absolute -right-28 top-12 h-[420px] w-[420px] rounded-full bg-[#FF5500]/10 blur-[130px]"
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 sm:px-8">
-          <div className="grid items-end gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <div className="glass-dark inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/85 sm:px-4 sm:text-xs sm:tracking-[0.2em]">
+        <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            {/* Left Crisp Editorial Typography */}
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#0A0A0A]/12 bg-white px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A] shadow-sm sm:px-4 sm:text-xs sm:tracking-[0.2em]">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-[#FF5500]" />
                 Marketing Strategy &amp; Growth Systems
               </div>
 
-              <h1 className="font-display mt-6 text-[2.35rem] font-bold leading-[1.08] tracking-[-0.035em] text-white sm:text-6xl lg:text-[4.25rem]">
+              <h1 className="font-display mt-6 text-[2.35rem] font-bold leading-[1.06] tracking-[-0.035em] text-[#0A0A0A] sm:text-6xl lg:text-[4.15rem]">
                 Build a business that keeps{" "}
-                <HandwrittenUnderline className="text-white">
+                <HandwrittenUnderline className="text-[#0A0A0A]">
                   selling
                 </HandwrittenUnderline>
                 , even when you step away.
               </h1>
 
-              <p className="mt-6 max-w-xl text-base leading-[1.75] text-white/80 sm:text-lg">
+              <p className="mt-6 max-w-xl text-base leading-[1.75] text-[#3A3A3A] sm:text-lg">
                 Take a week off, focus on what is next, and grow calmly with a
                 full marketing and conversion system built around how your
                 customers actually buy.
@@ -82,161 +72,116 @@ export default function HomePage() {
                   Book Strategy Session
                   <ArrowRight className="h-4 w-4 shrink-0" />
                 </MagneticButton>
-                <MagneticButton href="#growth-system" variant="outline-light">
+                <MagneticButton href="#growth-system" variant="outline-dark">
                   Explore 8FS
                   <ArrowDown className="h-4 w-4 shrink-0" />
                 </MagneticButton>
               </div>
-            </div>
 
-            {/* Clean Bento Proof Numbers */}
-            <div className="grid grid-cols-2 gap-3.5 lg:col-span-4 lg:grid-cols-1 lg:gap-4">
-              <div className="glass-dark rounded-2xl p-5">
-                <p className="font-display text-2xl font-bold text-white sm:text-3xl">
-                  ₦2B<span className="text-[#FF5500]">+</span>
-                </p>
-                <p className="mt-1 text-xs text-white/65">
-                  Client revenue driven across industries
-                </p>
-              </div>
-
-              <div className="glass-dark rounded-2xl p-5">
-                <p className="font-display text-2xl font-bold text-white sm:text-3xl">
-                  70k<span className="text-[#FF5500]">+</span>
-                </p>
-                <p className="mt-1 text-xs text-white/65">
-                  Paying customers acquired for brands
-                </p>
-              </div>
-
-              <div className="glass-dark col-span-2 rounded-2xl p-5 lg:col-span-1">
-                <p className="font-display text-xl font-bold text-white sm:text-2xl">
-                  ₦500M+ <span className="text-[#FF5500]">|</span> ₦75M{" "}
-                  <span className="text-[#FF5500]">|</span> 100k+
-                </p>
-                <p className="mt-1 text-xs text-white/65">
-                  LeadDyamond, Adeyemi Homes &amp; Theecittii results
-                </p>
+              {/* Clean Horizontal Proof Strip */}
+              <div className="mt-10 grid grid-cols-3 gap-4 border-t border-[#0A0A0A]/10 pt-7">
+                <div>
+                  <p className="font-display text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
+                    ₦2B<span className="text-[#FF5500]">+</span>
+                  </p>
+                  <p className="mt-1 text-xs text-[#525252]">Revenue driven</p>
+                </div>
+                <div>
+                  <p className="font-display text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
+                    70k<span className="text-[#FF5500]">+</span>
+                  </p>
+                  <p className="mt-1 text-xs text-[#525252]">
+                    Customers acquired
+                  </p>
+                </div>
+                <div>
+                  <p className="font-display text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
+                    ₦500M<span className="text-[#FF5500]">+</span>
+                  </p>
+                  <p className="mt-1 text-xs text-[#525252]">
+                    LeadDyamond win
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* =========================================================
-          SECTION 2: BRANDS WORKED WITH (INFINITE MARQUEE)
-         ========================================================= */}
-      <BrandLogoStrip />
+            {/* Right Clean Founder Portrait / 60-Second Intro Video Focal Frame */}
+            <div className="lg:col-span-5">
+              <div className="relative flex aspect-[4/4.8] flex-col justify-between overflow-hidden rounded-[2rem] border border-[#0A0A0A]/12 bg-[#111111] p-6 text-white shadow-2xl">
+                <img
+                  src="/images/hero-city.jpg"
+                  alt="Ajirenike brand backdrop"
+                  className="absolute inset-0 h-full w-full object-cover opacity-35"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/50 to-transparent" />
 
-      {/* =========================================================
-          SECTION 3: VISUAL STORY & VACANT MEDIA SLOT (PORTRAIT/VIDEO)
-         ========================================================= */}
-      <section className="relative bg-[#F8F7F4] py-20 text-[#0A0A0A] sm:py-28 lg:py-32">
-        <div className="mx-auto max-w-7xl px-6 sm:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            {/* Designated Founder Portrait / 60-Second Video Slot */}
-            <div className="relative lg:col-span-5">
-              <div className="relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-[2rem] border border-[#0A0A0A]/12 bg-[#111111] p-6 text-white shadow-2xl">
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white/75">
+                <div className="relative z-10 flex items-center justify-between">
+                  <span className="glass-dark rounded-full px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white/85">
                     Founder Portrait / Video Slot
                   </span>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FF5500] text-white">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FF5500] text-white shadow-lg">
                     <Play className="h-4 w-4 fill-current" />
                   </span>
                 </div>
 
-                <div className="my-auto text-center">
+                <div className="relative z-10 my-auto text-center">
                   <p className="font-hand text-3xl text-[#FF5500]">
                     .ajirenike
                   </p>
-                  <p className="mt-2 text-xs text-white/50">
+                  <p className="mt-2 text-xs text-white/60">
                     Drop your portrait or 60s intro video in
                     <br />
-                    <code className="text-white/75">
+                    <code className="text-white/85">
                       public/brand-media/ajirenike-portrait.jpg
                     </code>
                   </p>
                 </div>
 
-                <div className="rounded-2xl bg-white/95 p-5 text-left shadow-lg backdrop-blur-md">
+                <div className="relative z-10 rounded-2xl bg-white/95 p-5 text-left shadow-lg backdrop-blur-md">
                   <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FF5500]">
                     THE TRUTH
                   </p>
-                  <p className="mt-2 text-sm font-semibold leading-relaxed text-[#0A0A0A]">
+                  <p className="mt-1.5 text-sm font-semibold leading-relaxed text-[#0A0A0A]">
                     Trust me, the best products sometimes do not win.
                   </p>
-                  <p className="mt-1.5 text-sm font-medium leading-relaxed text-[#333333]">
+                  <p className="mt-1 text-sm font-medium leading-relaxed text-[#333333]">
                     Most of the time, it is the business with the clearest
                     system that actually wins.
                   </p>
                 </div>
               </div>
             </div>
-
-            {/* Lean, Punchy Founder Mirror Copy */}
-            <div className="lg:col-span-7 lg:pl-8">
-              <HandwrittenNote rotate={-1}>
-                A full senior marketing department, without the payroll...
-              </HandwrittenNote>
-
-              <h2 className="font-display mt-3 text-3xl font-bold leading-[1.12] tracking-[-0.03em] text-[#0A0A0A] sm:text-5xl">
-                You built something people love. Now give it the engine it
-                deserves.
-              </h2>
-
-              <div className="mt-7 space-y-5 text-base leading-[1.85] text-[#2E2E2E] sm:text-lg">
-                <p>
-                  Hiring a full in-house marketing team takes months, heavy
-                  salaries, and endless management. Yet trying to run every ad,
-                  reply to every buyer, and follow up on every lead yourself
-                  keeps you trapped inside the business.
-                </p>
-                <p>
-                  That is why we created{" "}
-                  <strong className="font-bold text-[#0A0A0A]">
-                    The Eight-Figure System (8FS)
-                  </strong>
-                  . You plug a battle-tested marketing and conversion department
-                  straight into your brand so sales keep moving calmly, whether
-                  you are in a meeting or away for the week.
-                </p>
-              </div>
-
-              <div className="mt-9 flex flex-wrap items-center gap-5">
-                <MagneticButton href="/about" variant="dark">
-                  About Ajirenike
-                  <ArrowRight className="h-4 w-4 shrink-0" />
-                </MagneticButton>
-                <Link
-                  href="/work"
-                  className="text-sm font-semibold text-[#0A0A0A] underline decoration-[#FF5500] decoration-2 underline-offset-4 hover:text-[#FF5500]"
-                >
-                  See client results →
-                </Link>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
       {/* =========================================================
-          SECTION 4: 8FS INTERACTIVE 3-PART VISUAL WALKTHROUGH
+          SECTION 2: BRANDS WORKED WITH (SLEEK DARK MARQUEE)
+         ========================================================= */}
+      <BrandLogoStrip />
+
+      {/* =========================================================
+          SECTION 3: INTERACTIVE BEFORE / AFTER DRAG SLIDER (WHITE)
+         ========================================================= */}
+      <BeforeAfterSlider />
+
+      {/* =========================================================
+          SECTION 4: 8FS SCROLL-SCRUBBED VISUAL WALKTHROUGH (DARK)
          ========================================================= */}
       <ScrollytellingSystem />
 
       {/* =========================================================
-          SECTION 5: CLIENT RESULTS & FOUNDER REVIEWS (REAL WINS!)
+          SECTION 5: CLIENT RESULTS & FOUNDER REVIEWS (WHITE)
          ========================================================= */}
       <ClientReviewsSection />
 
       {/* =========================================================
-          SECTION 6: STRATEGY IN NUMBERS (ANIMATED CHARTS)
+          SECTION 6: STRATEGY IN NUMBERS CHARTS (DARK)
          ========================================================= */}
       <GrowthChartsSection />
 
       {/* =========================================================
-          SECTION 7: OUR PRODUCTS (SWIPEABLE MOBILE DECK / 4-COL)
+          SECTION 7: OUR OFFERS (WHITE SWIPEABLE DECK / 4-COL)
          ========================================================= */}
       <section className="relative bg-[#F8F7F4] py-20 text-[#0A0A0A] sm:py-28">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
@@ -331,7 +276,6 @@ export default function HomePage() {
               it yourself or with us.
             </p>
 
-            {/* What You Walk Away With (The Major Offer Breakdown) */}
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
               <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-5">
                 <Video className="h-5 w-5 text-[#FF5500]" />

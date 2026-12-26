@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import {
   Megaphone,
   MessageSquareCode,
@@ -20,7 +20,6 @@ interface Stage {
   handwritten: string;
   image: string;
   body: string;
-  chips: string[];
   floatingBadgeTitle: string;
   floatingBadgeValue: string;
   floatingNote: string;
@@ -35,7 +34,6 @@ const STAGES: Stage[] = [
     handwritten: "The right buyers, every week.",
     image: "/images/stage-acquisition.jpg",
     body: "Instead of posting and hoping, we shape the stories your ideal customers immediately recognize themselves in and put them in front of real buyers consistently.",
-    chips: [],
     floatingBadgeTitle: "PART 01 | STEADY DEMAND",
     floatingBadgeValue: "Predictable Weekly Buyer Attention",
     floatingNote: "People arrive already understanding why your brand matters.",
@@ -48,7 +46,6 @@ const STAGES: Stage[] = [
     handwritten: "Calm, effortless conversions.",
     image: "/images/stage-conversion.jpg",
     body: "Every brand converts differently. We design the exact path that fits your buyers so whether they reach out at noon or midnight, they feel guided and ready to pay without waiting on you.",
-    chips: [],
     floatingBadgeTitle: "PART 02 | EFFORTLESS BUYING",
     floatingBadgeValue: "Every Ready Buyer Taken Care Of",
     floatingNote: "Your business keeps closing even when you take time off.",
@@ -61,14 +58,19 @@ const STAGES: Stage[] = [
     handwritten: "Where real profit compounds.",
     image: "/images/stage-retention.jpg",
     body: "Most great customers simply need more time before their first yes. We put natural, human follow-up in place so your brand stays top of mind until they are ready to pay and buy again.",
-    chips: [],
     floatingBadgeTitle: "PART 03 | STAYING IN THEIR LIFE",
     floatingBadgeValue: "Compounding Repeat Revenue",
     floatingNote: "Each month builds on top of the buyers you already met.",
   },
 ];
 
-function VisualViewport({ activeStage }: { activeStage: number }) {
+function VisualViewport({
+  activeStage,
+  imageScale,
+}: {
+  activeStage: number;
+  imageScale: ReturnType<typeof useTransform<number, number>>;
+}) {
   const stage = STAGES[activeStage];
   const Icon =
     activeStage === 0
@@ -79,18 +81,23 @@ function VisualViewport({ activeStage }: { activeStage: number }) {
 
   return (
     <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] border border-white/15 bg-[#121212] shadow-2xl sm:aspect-[16/11] lg:aspect-[4/4.6]">
-      <AnimatePresence mode="wait">
-        <motion.img
-          key={stage.image}
-          src={stage.image}
-          alt={stage.title}
-          initial={{ opacity: 0, scale: 1.08 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 1.03 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-      </AnimatePresence>
+      <motion.div
+        style={{ scale: imageScale }}
+        className="absolute inset-0 h-full w-full"
+      >
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={stage.image}
+            src={stage.image}
+            alt={stage.title}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5 }}
+            className="h-full w-full object-cover"
+          />
+        </AnimatePresence>
+      </motion.div>
 
       <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/45 to-black/25" />
 
@@ -108,10 +115,10 @@ function VisualViewport({ activeStage }: { activeStage: number }) {
         <AnimatePresence mode="wait">
           <motion.div
             key={stage.id}
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.35 }}
+            transition={{ duration: 0.3 }}
             className="glass-dark rounded-2xl p-5 sm:p-6"
           >
             <div className="flex items-center justify-between gap-3">
@@ -126,23 +133,6 @@ function VisualViewport({ activeStage }: { activeStage: number }) {
             <p className="mt-1.5 text-xs leading-relaxed text-white/75 sm:text-sm">
               {stage.floatingNote}
             </p>
-
-            <div className="mt-4 grid grid-cols-3 gap-2">
-              {STAGES.map((s) => (
-                <div
-                  key={s.id}
-                  className="h-1 overflow-hidden rounded-full bg-white/15"
-                >
-                  <div
-                    className={`h-full rounded-full transition-all duration-500 ${
-                      s.id <= activeStage
-                        ? "w-full bg-[#FF5500]"
-                        : "w-0 bg-[#FF5500]"
-                    }`}
-                  />
-                </div>
-              ))}
-            </div>
           </motion.div>
         </AnimatePresence>
       </div>
@@ -151,8 +141,22 @@ function VisualViewport({ activeStage }: { activeStage: number }) {
 }
 
 export function ScrollytellingSystem() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [activeStage, setActiveStage] = useState(0);
   const stageRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  // True scroll-scrubbed motion locked directly to user's scroll position
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const scrubbedLineScale = useTransform(scrollYProgress, [0.15, 0.85], [0, 1]);
+  const scrubbedImageScale = useTransform(
+    scrollYProgress,
+    [0.1, 0.5, 0.9],
+    [1.12, 1.0, 1.08]
+  );
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
@@ -181,6 +185,7 @@ export function ScrollytellingSystem() {
 
   return (
     <section
+      ref={sectionRef}
       id="growth-system"
       className="relative bg-[#0A0A0A] py-20 text-white sm:py-28 lg:py-32"
     >
@@ -195,7 +200,7 @@ export function ScrollytellingSystem() {
             </h2>
           </div>
           <HandwrittenNote rotate={-1}>
-            Scroll through to see how each part fits together ↓
+            Scroll smoothly to watch each part lock in ↓
           </HandwrittenNote>
         </div>
 
@@ -218,11 +223,26 @@ export function ScrollytellingSystem() {
         </div>
 
         <div className="mt-6 lg:hidden">
-          <VisualViewport activeStage={activeStage} />
+          <VisualViewport
+            activeStage={activeStage}
+            imageScale={scrubbedImageScale}
+          />
         </div>
 
         <div className="mt-10 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:items-start">
-          <div className="space-y-6 lg:col-span-6 lg:space-y-24 lg:pb-16">
+          {/* Left Narrative Column with Scroll-Scrubbed Connecting Line */}
+          <div className="relative space-y-6 lg:col-span-6 lg:space-y-24 lg:pb-16 lg:pl-8">
+            {/* Scroll-scrubbed vertical orange connecting track (Desktop) */}
+            <div
+              aria-hidden="true"
+              className="absolute bottom-24 left-0 top-4 hidden w-[2px] overflow-hidden rounded-full bg-white/15 lg:block"
+            >
+              <motion.div
+                style={{ scaleY: scrubbedLineScale }}
+                className="h-full w-full origin-top rounded-full bg-[#FF5500]"
+              />
+            </div>
+
             {STAGES.map((stage, idx) => {
               const isActive = activeStage === idx;
               return (
@@ -232,12 +252,22 @@ export function ScrollytellingSystem() {
                     stageRefs.current[idx] = el;
                   }}
                   onClick={() => setActiveStage(idx)}
-                  className={`cursor-pointer rounded-3xl border p-6 transition-all duration-300 sm:p-8 ${
+                  className={`relative cursor-pointer rounded-3xl border p-6 transition-all duration-300 sm:p-8 ${
                     isActive
                       ? "border-[#FF5500]/75 bg-white/[0.04] opacity-100"
                       : "border-white/10 bg-transparent opacity-55 hover:opacity-85"
                   }`}
                 >
+                  {/* Active node dot on connecting line */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -left-[37px] top-8 hidden h-3 w-3 rounded-full border-2 transition-colors lg:block ${
+                      isActive
+                        ? "border-[#FF5500] bg-[#FF5500] shadow-[0_0_12px_#FF5500]"
+                        : "border-white/30 bg-[#0A0A0A]"
+                    }`}
+                  />
+
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF5500]">
                       {stage.code} / {stage.tag}
@@ -254,21 +284,6 @@ export function ScrollytellingSystem() {
                   <p className="mt-4 text-base leading-relaxed text-white/75">
                     {stage.body}
                   </p>
-
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {stage.chips.map((chip) => (
-                      <span
-                        key={chip}
-                        className={`rounded-full px-3 py-1 text-xs font-medium ${
-                          isActive
-                            ? "bg-[#FF5500]/18 text-[#FFB088]"
-                            : "bg-white/5 text-white/55"
-                        }`}
-                      >
-                        {chip}
-                      </span>
-                    ))}
-                  </div>
                 </div>
               );
             })}
@@ -282,7 +297,10 @@ export function ScrollytellingSystem() {
           </div>
 
           <div className="hidden lg:sticky lg:top-28 lg:col-span-6 lg:block">
-            <VisualViewport activeStage={activeStage} />
+            <VisualViewport
+              activeStage={activeStage}
+              imageScale={scrubbedImageScale}
+            />
           </div>
         </div>
       </div>
