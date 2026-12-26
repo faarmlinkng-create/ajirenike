@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: ajirenike-website
+    env: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_AUDIT_PRICE_NGN
+        value: "150000"
+      - key: NEXT_PUBLIC_AUDIT_PRICE_USD
+        value: "100"
+      - key: NEXT_PUBLIC_CALCOM_LINK
+        value: https://cal.com/bajirenike/growth-audit
