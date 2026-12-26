@@ -37,11 +37,11 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
       "One connected Acquisition, Conversion, and Retention engine built around how your customers actually buy.",
     handwrittenAside: "Every piece feeds the next step.",
     summary:
-      "Content ideas, scripting, creatives, Meta and Google ads, WhatsApp and web chatbots, conversion pages, and CRM follow-up working together.",
+      "Content ideas, scripting, creatives, Meta and Google ads, AI-powered WhatsApp conversion, conversion pages, and CRM follow-up working together.",
     heroStory: [
       "When a business has something genuinely valuable to offer, growth should not feel like guessing every month.",
       "Imagine waking up knowing exactly how new buyers are discovering your brand today, knowing that every single person who clicks or sends a message gets an instant, helpful response, and knowing that people who need a little more time are still being followed up with automatically.",
-      "That is what The Growth System gives you. We bring your content, your paid ads, your chatbot, your website, and your CRM into one clear machine where every step supports the next.",
+      "That is what The Growth System gives you. We bring your content, your paid ads, your AI WhatsApp conversion system, your website, and your CRM into one clear machine where every step supports the next.",
     ],
     visionTitle: "What changes when your marketing works as one connected flow",
     visionParagraphs: [
@@ -91,11 +91,11 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
       label: "PROVEN IN THE REAL MARKET",
       stat: "₦2B+ Revenue Driven | 70,000+ Customers",
       story:
-        "This exact three-part architecture is what we have applied across real estate, skincare e-commerce, agri-business, and consumer brands, including building Locari, Chatty, and Sarah.",
+        "This exact three-part architecture is what we have applied across real estate, skincare e-commerce, agri-business, and consumer brands, including building Locari, Theecittii, Chatty, and Sarah.",
     },
     idealFor: [
       "Brands investing at least ₦500,000+ per month in marketing and ready to scale predictably",
-      "Founders who want one dedicated partner connecting content, ads, chatbots, and CRM",
+      "Founders who want one dedicated partner connecting content, ads, AI WhatsApp conversion, and CRM",
       "Growing businesses with a strong product ready for consistent inbound demand",
     ],
   },
@@ -177,11 +177,11 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
       "Build an organic media brand that attracts your exact audience even before they are ready to buy today.",
     handwrittenAside: "100,000+ organic views on YouTube alone.",
     summary:
-      "We build an editorial media arm around your brand that grows organic views and sends warm buyers back to you, just like The City did for Locari.",
+      "We build an editorial media arm around your brand that grows organic views and sends warm buyers back to you, just like Theecittii did for Locari.",
     heroStory: [
       "Let me tell you a quick story about how this started.",
       "When we were building Locari, our real estate platform connecting people with apartments, I noticed something interesting. People came looking for a house, and some simply did not find their exact match that week. I did not want to lose them just because they were not ready that day.",
-      "So I created a media brand called The City, telling real stories about city life and neighborhoods, with every episode naturally sponsored by Locari. That channel crossed over 100,000 organic views on YouTube alone and gained strong traction on Instagram too, bringing people right back to Locari every time a video played.",
+      "So I created a media brand called Theecittii, telling real stories about city life and neighborhoods, with every episode naturally sponsored by Locari. That channel crossed over 100,000 organic views on YouTube alone and gained strong traction on Instagram too, bringing people right back to Locari every time a video played.",
     ],
     visionTitle: "Own an audience that looks forward to hearing from you",
     visionParagraphs: [
@@ -224,10 +224,10 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
       },
     ],
     proofHighlight: {
-      label: "LOCARI & THE CITY PROOF",
+      label: "LOCARI & THEECITTII PROOF",
       stat: "100,000+ Organic YouTube Views",
       story:
-        "Before Locari's main page even reached 100,000 views, The City crossed 100,000+ organic views on YouTube alone and grew strongly on Instagram, acting as a continuous organic discovery engine for Locari.",
+        "Before Locari's main page even reached 100,000 views, Theecittii crossed 100,000+ organic views on YouTube alone and grew strongly on Instagram, acting as a continuous organic discovery engine for Locari.",
     },
     idealFor: [
       "Brands that want lasting organic discovery alongside paid ads",
@@ -287,7 +287,7 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
         deliverables: [
           "Smart client qualification flows with conditional routing",
           "Paystack (NGN) and Stripe (USD) checkout integrations",
-          "Calendar sync, WhatsApp chatbots, and CRM webhooks",
+          "Calendar sync, AI WhatsApp conversion, and CRM webhooks",
         ],
       },
     ],
@@ -315,24 +315,77 @@ export interface CaseStudy {
   story: string;
   whatWeBuilt: string[];
   accentNote: string;
+  fullStory: {
+    contextTitle: string;
+    contextParagraphs: string[];
+    solutionTitle: string;
+    solutionParagraphs: string[];
+    architectureSteps: {
+      step: string;
+      title: string;
+      detail: string;
+    }[];
+    results: {
+      stat: string;
+      label: string;
+    }[];
+  };
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
     id: "locari",
-    brand: "Locari & The City",
+    brand: "Locari & Theecittii",
     category: "Real Estate Platform | Branded Media & WhatsApp Conversion",
     metric: "100,000+ Organic YouTube Views",
     image: "/images/case-locari.jpg",
-    headline: "Turning city storytelling into an organic demand engine for Locari.",
+    headline:
+      "Turning city storytelling into an organic demand engine for Locari.",
     story:
-      "When people searched for apartments on Locari, some did not find their exact match on day one, and we wanted to stay connected with them. So we created The City, a dedicated media brand telling stories of neighborhoods and city life, naturally sponsored by Locari. It crossed over 100,000 organic views on YouTube alone and grew strongly on Instagram, guiding warm renters right into Locari's WhatsApp live virtual inspection flow.",
+      "When people searched for apartments on Locari, some did not find their exact match on day one, and we wanted to stay connected with them. So we created Theecittii, a dedicated media brand telling stories of neighborhoods and city life, naturally sponsored by Locari. It crossed over 100,000 organic views on YouTube alone and grew strongly on Instagram, guiding warm renters right into Locari's WhatsApp live virtual inspection flow.",
     whatWeBuilt: [
       "WhatsApp-first real estate platform with live virtual inspections",
-      "The City organic media brand on YouTube and Instagram",
+      "Theecittii organic media brand on YouTube and Instagram",
       "Direct content to WhatsApp conversion bridge",
     ],
     accentNote: "Built in public with real skin in the game.",
+    fullStory: {
+      contextTitle: "How Theecittii was born inside Locari",
+      contextParagraphs: [
+        "Locari connects renters directly with verified apartments and live virtual inspections inside WhatsApp. As traffic started coming in, I noticed a clear pattern. Some people found a home that week, while many others were still deciding, saving up, or planning a move two months later.",
+        "If all we posted were house listings, those future renters had no reason to stay on our page once they closed the tab. I wanted Locari to stay in their world organically until the exact day they were ready to rent.",
+      ],
+      solutionTitle: "Building an owned media channel that feeds the product",
+      solutionParagraphs: [
+        "Instead of chasing short-term clicks, I launched Theecittii as a standalone city storytelling channel. Every episode told real, relatable stories about neighborhoods, living, and everyday city culture, with a natural sponsorship callout pointing viewers back to Locari as their housing partner.",
+        "The result spoke for itself. Before Locari's main page even reached 100,000 views, Theecittii crossed 100,000+ organic views on YouTube alone and built strong momentum on Instagram. Every new view compounds awareness and sends warm renters directly into Locari's WhatsApp conversion flow.",
+      ],
+      architectureSteps: [
+        {
+          step: "01",
+          title: "Theecittii Editorial Channel",
+          detail:
+            "Story-led YouTube episodes and short-form Instagram cuts built around real city life so audiences watch and share organically.",
+        },
+        {
+          step: "02",
+          title: "Natural Brand Sponsorship",
+          detail:
+            "Every story naturally introduces Locari as the trusted housing partner without feeling like a pushy ad.",
+        },
+        {
+          step: "03",
+          title: "WhatsApp Live Virtual Inspections",
+          detail:
+            "Viewers click straight into Locari on WhatsApp, browse real videos, and book live virtual property tours smoothly.",
+        },
+      ],
+      results: [
+        { stat: "100,000+", label: "Organic views on YouTube alone" },
+        { stat: "24/7", label: "WhatsApp apartment discovery & booking" },
+        { stat: "100%", label: "Owned organic audience feeding Locari" },
+      ],
+    },
   },
   {
     id: "chatty-sarah",
@@ -340,7 +393,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "AI-Powered WhatsApp Conversion Systems",
     metric: "24/7 AI Sales, Booking & Follow-Up",
     image: "/images/case-chati.jpg",
-    headline: "AI WhatsApp assistants that talk to customers, sell, and follow up like your best rep.",
+    headline:
+      "AI WhatsApp assistants that talk to customers, sell, and follow up like your best rep.",
     story:
       "We built Chatty for Locari so renters can search real apartments, watch walkthrough videos, schedule live virtual inspections, and pay right inside WhatsApp while landlords get automated payouts. Then we built Sarah, an AI-powered WhatsApp sales assistant for Cecile Etoile skincare that greets buyers in seconds, runs a personal skin diagnostic, answers real product questions mid-chat, takes orders, and follows up automatically to keep customers engaged.",
     whatWeBuilt: [
@@ -349,6 +403,43 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Automated WhatsApp follow-up and customer re-engagement loops",
     ],
     accentNote: "Talks, responds, sells, and follows up 24/7.",
+    fullStory: {
+      contextTitle: "Why we built Chatty and Sarah from scratch",
+      contextParagraphs: [
+        "Across almost every brand we worked with, the biggest moment of truth happened inside WhatsApp. A prospect clicked an ad, sent a message ready to buy, and then waited hours for a human rep to respond. By the time someone replied, the buyer had already moved on.",
+        "We did not want a stiff menu bot that frustrates people. We wanted AI-powered WhatsApp conversion systems that talk naturally, understand what the customer is asking, guide them to the right product or booking, collect payment, and follow up automatically.",
+      ],
+      solutionTitle: "Two live systems built for two completely different industries",
+      solutionParagraphs: [
+        "For real estate, we built Chatty inside Locari. Renters chat naturally to search verified apartments, watch real walkthrough videos, book live virtual inspections with anti-double-booking protection, and pay safely via Paystack escrow while landlords manage listings and receive automated payouts.",
+        "For skincare e-commerce, we built Sarah for Cecile Etoile Paris (Nigeria). Sarah welcomes customers in seconds, runs a personal skin diagnostic right inside WhatsApp, intercepts and answers product FAQs mid-conversation without losing the flow, recommends the exact routine, takes orders, and follows up to keep customers engaged.",
+      ],
+      architectureSteps: [
+        {
+          step: "01",
+          title: "Instant Natural Conversation",
+          detail:
+            "Greets every incoming lead in under 5 seconds with warm, human language and smart NLP understanding.",
+        },
+        {
+          step: "02",
+          title: "Guided Discovery, Diagnostics & FAQ Handling",
+          detail:
+            "Matches renters to real homes (Chatty) or diagnoses skin needs and answers product questions mid-chat (Sarah).",
+        },
+        {
+          step: "03",
+          title: "Payments, Bookings & Automated Follow-Up",
+          detail:
+            "Handles Paystack checkout, calendar sync, and scheduled WhatsApp follow-ups so warm leads never go cold.",
+        },
+      ],
+      results: [
+        { stat: "< 5 sec", label: "Average response time to new leads" },
+        { stat: "24/7", label: "Automated sales, booking & follow-up" },
+        { stat: "2 Industries", label: "Proven in real estate & e-commerce" },
+      ],
+    },
   },
   {
     id: "multi-industry-growth",
@@ -356,7 +447,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "The Growth System | Ads, Storytelling & Retention",
     metric: "₦2B+ Revenue | 70,000+ Customers",
     image: "/images/case-agri.jpg",
-    headline: "Helping real brands across industries grow on a repeatable system.",
+    headline:
+      "Helping real brands across industries grow on a repeatable system.",
     story:
       "Across agri-business, real estate, consumer brands, and service businesses, connecting the story, the creatives, Meta and Google ads, the landing page, and CRM follow-up turned scattered effort into over ₦2B+ in combined revenue and 70,000+ customers acquired.",
     whatWeBuilt: [
@@ -365,5 +457,42 @@ export const CASE_STUDIES: CaseStudy[] = [
       "CRM retention and repeat customer follow-up loops",
     ],
     accentNote: "Principles that work from Lagos to London.",
+    fullStory: {
+      contextTitle: "What ₦2B+ in client revenue actually taught us",
+      contextParagraphs: [
+        "Whether we were scaling an agri-business, a consumer brand, or a service company, the breakthrough never came from one lucky ad. It came from connecting the full customer journey end to end.",
+        "When a brand's story makes people immediately see themselves, when Meta and Google ads bring in steady demand, when conversion pages and WhatsApp respond fast, and when the CRM keeps following up, revenue stops swinging up and down.",
+      ],
+      solutionTitle: "One repeatable playbook adapted to each brand",
+      solutionParagraphs: [
+        "For every client engagement, we audit where buyers are currently dropping off, sharpen the offer and creative angles, install clean tracking across Meta and Google, tighten the conversion flow, and build automated retention follow-ups.",
+        "Those same universal principles have driven over ₦2B+ in combined client revenue and 70,000+ acquired customers across multiple sectors.",
+      ],
+      architectureSteps: [
+        {
+          step: "01",
+          title: "Offer & Creative Positioning",
+          detail:
+            "Rewriting hooks, scripts, and ad creatives in plain, relatable language that speaks directly to real buyer desires.",
+        },
+        {
+          step: "02",
+          title: "Multi-Channel Acquisition",
+          detail:
+            "Pairing structured Meta and Google Ads with organic content so warm attention flows in every day.",
+        },
+        {
+          step: "03",
+          title: "Conversion & CRM Compounding",
+          detail:
+            "Capturing every lead cleanly and nurturing them through automated WhatsApp and email follow-up loops.",
+        },
+      ],
+      results: [
+        { stat: "₦2B+", label: "Combined client revenue driven" },
+        { stat: "70,000+", label: "Customers acquired across industries" },
+        { stat: "3 Stages", label: "Acquisition, Conversion & Retention" },
+      ],
+    },
   },
 ];

@@ -26,49 +26,56 @@ export function InteractiveProofSection() {
             </h2>
           </div>
           <HandwrittenNote rotate={1}>
-            Tap or hover any project to see the full story
+            Tap any project to read the full story
           </HandwrittenNote>
         </div>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12">
-          {/* Selector List */}
-          <div className="space-y-3 lg:col-span-5">
+          {/* Clickable Project Cards Linking to Full Story Pages */}
+          <div className="space-y-3.5 lg:col-span-5">
             {CASE_STUDIES.map((study) => {
               const isSelected = study.id === selectedId;
               return (
-                <button
+                <Link
                   key={study.id}
-                  type="button"
+                  href={`/work/${study.id}`}
                   onMouseEnter={() => setSelectedId(study.id)}
-                  onClick={() => setSelectedId(study.id)}
-                  className={`group w-full rounded-2xl border p-5 text-left transition-all duration-200 ${
+                  onFocus={() => setSelectedId(study.id)}
+                  className={`group block w-full rounded-2xl border p-5 text-left transition-all duration-200 ${
                     isSelected
                       ? "border-[#FF5500] bg-[#FF5500]/10"
-                      : "border-white/10 bg-white/[0.02] hover:border-white/25"
+                      : "border-white/10 bg-white/[0.02] hover:border-[#FF5500]/70"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-display text-xl font-bold text-white">
+                    <span className="font-display text-xl font-bold text-white group-hover:text-[#FF5500]">
                       {study.brand}
                     </span>
                     <ArrowUpRight
-                      className={`h-5 w-5 transition-transform ${
+                      className={`h-5 w-5 shrink-0 transition-transform ${
                         isSelected
                           ? "translate-x-0.5 -translate-y-0.5 text-[#FF5500]"
-                          : "text-white/35"
+                          : "text-white/40 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF5500]"
                       }`}
                     />
                   </div>
-                  <p className="mt-1 text-xs text-white/55">{study.category}</p>
-                  <p className="mt-3 inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-[#FF5500]">
-                    {study.metric}
+                  <p className="mt-1.5 text-xs leading-relaxed text-white/60">
+                    {study.category}
                   </p>
-                </button>
+                  <div className="mt-3.5 flex items-center justify-between gap-2">
+                    <span className="inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-[#FF5500]">
+                      {study.metric}
+                    </span>
+                    <span className="text-xs font-semibold text-white/60 group-hover:text-white">
+                      Read story →
+                    </span>
+                  </div>
+                </Link>
               );
             })}
           </div>
 
-          {/* Photographic Live Showcase Card */}
+          {/* Photographic Live Showcase Card (Desktop + Mobile Preview) */}
           <div className="lg:col-span-7">
             <AnimatePresence mode="wait">
               <motion.div
@@ -79,7 +86,6 @@ export function InteractiveProofSection() {
                 transition={{ duration: 0.3 }}
                 className="overflow-hidden rounded-[2rem] border border-white/15 bg-[#121212]"
               >
-                {/* Photographic Header */}
                 <div className="relative flex min-h-[300px] w-full flex-col justify-between overflow-hidden p-6 sm:min-h-[320px] sm:p-8">
                   <img
                     src={activeStudy.image}
@@ -104,7 +110,6 @@ export function InteractiveProofSection() {
                   </div>
                 </div>
 
-                {/* Story Body */}
                 <div className="p-6 sm:p-8">
                   <p className="text-base leading-relaxed text-white/75">
                     {activeStudy.story}
@@ -124,10 +129,10 @@ export function InteractiveProofSection() {
 
                   <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
                     <Link
-                      href="/work"
+                      href={`/work/${activeStudy.id}`}
                       className="inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-colors hover:text-[#FF5500]"
                     >
-                      View all case studies
+                      Read full {activeStudy.brand} story
                       <ArrowUpRight className="h-4 w-4" />
                     </Link>
                     <MagneticButton href="/book" variant="primary">

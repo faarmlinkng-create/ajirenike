@@ -1,10 +1,10 @@
 export type CurrencyCode = "NGN" | "USD";
 
 export const SITE_CONFIG = {
-  brandName: "TOPE",
+  brandName: "Ajirenike",
   handle: "@bajirenike",
   email: "hello@bajirenike.com",
-  location: "Lagos • Global",
+  location: "Global",
   // Paid Growth Audit pricing (easily editable here or via env vars)
   auditPricing: {
     NGN: Number(process.env.NEXT_PUBLIC_AUDIT_PRICE_NGN || 150000),

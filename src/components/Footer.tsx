@@ -13,7 +13,7 @@ export function Footer() {
             <BrandLogo size="lg" theme="light" />
             <p className="mt-5 max-w-md text-base leading-relaxed text-white/65">
               Marketing strategy, branded media, and complete Acquisition,
-              Conversion, and Retention systems built by Tope for ambitious
+              Conversion, and Retention systems built by Ajirenike for ambitious
               brands ready to scale with clarity.
             </p>
             <p className="font-hand mt-4 text-2xl text-[#FF5500]">
@@ -82,7 +82,7 @@ export function Footer() {
                   href="/about"
                   className="transition-colors hover:text-white"
                 >
-                  About Tope
+                  About Ajirenike
                 </Link>
               </li>
               <li>
@@ -138,10 +138,9 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-white/45 sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} Ajirenike ({SITE_CONFIG.handle}). All
-            rights reserved.
+            © {new Date().getFullYear()} Ajirenike. All rights reserved.
           </p>
-          <p>Lagos &amp; Global | Locari | Chatty | Sarah</p>
+          <p>{SITE_CONFIG.handle}</p>
         </div>
       </div>
     </footer>

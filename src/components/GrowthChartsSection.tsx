@@ -238,7 +238,7 @@ export function GrowthChartsSection() {
                 <div>
                   <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#FF5500]">
                     <PlayCircle className="h-4 w-4" />
-                    Locari &amp; The City
+                    Locari &amp; Theecittii
                   </div>
                   <h3 className="font-display mt-1.5 text-lg font-bold text-white sm:text-xl">
                     Organic Media Growth Curve

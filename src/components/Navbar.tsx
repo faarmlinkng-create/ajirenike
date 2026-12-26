@@ -21,7 +21,7 @@ const SERVICE_LINKS = [
   {
     href: "/services/branded-media",
     label: "Branded Media Studio",
-    desc: "Organic media brands like Locari and The City",
+    desc: "Organic media brands like Locari and Theecittii",
   },
   {
     href: "/services/web-and-apps",
@@ -222,7 +222,7 @@ export function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-center text-sm font-semibold text-white"
                 >
-                  About Tope
+                  About Ajirenike
                 </Link>
               </div>
             </div>

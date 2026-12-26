@@ -63,8 +63,8 @@ export async function POST(req: Request) {
           ? SITE_CONFIG.auditPricing.NGN
           : SITE_CONFIG.auditPricing.USD,
       message: qualified
-        ? "You qualify for a 60-minute Paid Growth Audit with Tope."
-        : "Thanks for sharing your story. Right now a full system retainer may be heavier than you need, so start with Tope's free breakdowns until your marketing budget reaches ₦500k+ per month.",
+        ? "You qualify for a 60-minute Paid Growth Audit with Ajirenike."
+        : "Thanks for sharing your story. Right now a full system retainer may be heavier than you need, so start with Ajirenike's free breakdowns until your marketing budget reaches ₦500k+ per month.",
     });
   } catch {
     return NextResponse.json(

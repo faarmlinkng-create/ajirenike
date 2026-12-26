@@ -3,9 +3,9 @@ import { HandwrittenNote } from "@/components/HandwrittenNote";
 import { MagneticButton } from "@/components/MagneticButton";
 
 export const metadata = {
-  title: "About Tope | Ajirenike",
+  title: "About Ajirenike",
   description:
-    "From running a university printing business and learning distribution the hard way to driving ₦2B+ in client revenue and building Locari, Chatty, and Sarah.",
+    "From running a university printing business and learning distribution the hard way to driving ₦2B+ in client revenue and building Locari, Theecittii, Chatty, and Sarah.",
 };
 
 const TIMELINE = [
@@ -27,7 +27,7 @@ const TIMELINE = [
   {
     era: "CHAPTER 04",
     title: "Building Locari, Chatty, Sarah & Partnering With Brands",
-    body: "Today I am building Locari, a WhatsApp-first real estate platform with live virtual inspections and its organic media brand The City, which crossed 100,000+ views on YouTube alone. Alongside Locari, we built Chatty and Sarah, AI-powered WhatsApp conversion systems that talk to customers, answer questions, take bookings and orders, and follow up automatically while helping serious brands install complete Acquisition, Conversion, and Retention engines.",
+    body: "Today I am building Locari, a WhatsApp-first real estate platform with live virtual inspections and its organic media brand Theecittii, which crossed 100,000+ views on YouTube alone. Alongside Locari, we built Chatty and Sarah, AI-powered WhatsApp conversion systems that talk to customers, answer questions, take bookings and orders, and follow up automatically while helping serious brands install complete Acquisition, Conversion, and Retention engines.",
   },
 ];
 
@@ -51,11 +51,11 @@ export default function AboutPage() {
             move faster.
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-white/80">
-            I am Tope, a Nigerian-born, globally minded marketing strategist and
-            business builder. Whether a founder is operating in Lagos, London,
-            Toronto, or Dubai, the core principle stays the same: great products
-            grow fastest when backed by a clear system that attracts, converts,
-            and keeps customers.
+            I am Ajirenike, a Nigerian-born, globally minded marketing strategist
+            and business builder. Whether a founder is operating in Lagos,
+            London, Toronto, or Dubai, the core principle stays the same: great
+            products grow fastest when backed by a clear system that attracts,
+            converts, and keeps customers.
           </p>
           <HandwrittenNote className="mt-4" rotate={-1}>
             Real lessons from building, shared openly.

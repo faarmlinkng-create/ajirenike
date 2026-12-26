@@ -921,7 +921,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
             </div>
 
             <HandwrittenNote className="mt-6" rotate={-1}>
-              Looking forward to building with you. Tope
+              Looking forward to building with you. Ajirenike
             </HandwrittenNote>
           </motion.div>
         )}

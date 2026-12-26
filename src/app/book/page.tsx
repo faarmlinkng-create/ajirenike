@@ -4,7 +4,7 @@ import { HandwrittenNote } from "@/components/HandwrittenNote";
 export const metadata = {
   title: "Book a Paid Growth Audit | Ajirenike",
   description:
-    "2-minute application to unlock a 60-minute Paid Growth Audit with Tope (.ajirenike). Pay in Naira (Paystack) or USD (Stripe). 100% credited if we work together.",
+    "2-minute application to unlock a 60-minute Paid Growth Audit with Ajirenike. Pay in Naira (Paystack) or USD (Stripe). 100% credited if we work together.",
 };
 
 export default async function BookPage({

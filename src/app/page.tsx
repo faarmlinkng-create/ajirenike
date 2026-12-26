@@ -50,8 +50,8 @@ export default function HomePage() {
           <div className="grid items-end gap-12 lg:grid-cols-12">
             {/* Left Main Hero */}
             <div className="lg:col-span-8">
-              <div className="glass-dark inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/85">
-                <span className="h-2 w-2 rounded-full bg-[#FF5500]" />
+              <div className="glass-dark inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/85 sm:px-4 sm:text-xs sm:tracking-[0.2em]">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-[#FF5500]" />
                 Marketing Strategy &amp; Growth Systems
               </div>
 

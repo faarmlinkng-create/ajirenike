@@ -27,9 +27,9 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "Ajirenike | Marketing Strategy & Growth Systems by Tope",
+  title: "Ajirenike | Marketing Strategy & Growth Systems",
   description:
-    "Connected Acquisition, Conversion, and Retention systems built by Tope (Ajirenike). Over ₦2B+ in client revenue driven, 70,000+ customers acquired, builder of Locari, Chatty, and Sarah.",
+    "Connected Acquisition, Conversion, and Retention systems built by Ajirenike. Over ₦2B+ in client revenue driven, 70,000+ customers acquired, builder of Locari, Theecittii, Chatty, and Sarah.",
 };
 
 export default function RootLayout({
