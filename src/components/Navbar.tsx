@@ -15,18 +15,18 @@ const SERVICE_LINKS = [
   },
   {
     href: "/services/campaigns",
-    label: "Campaign Architecture",
-    desc: "Product launches, repositioning and brand awareness",
+    label: "Brand Campaigns",
+    desc: "Product launches, repositioning and getting noticed",
   },
   {
     href: "/services/branded-media",
-    label: "Branded Media Studio",
+    label: "Branded Media",
     desc: "Organic media brands like Locari and Theecittii",
   },
   {
     href: "/services/web-and-apps",
-    label: "Web & App Engineering",
-    desc: "Interactive websites and custom web applications",
+    label: "Websites & Apps",
+    desc: "Websites and digital products built to sell",
   },
 ];
 

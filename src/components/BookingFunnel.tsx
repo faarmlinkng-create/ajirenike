@@ -71,15 +71,15 @@ const SERVICE_OPTIONS = [
   },
   {
     value: "campaigns",
-    label: "Campaign Architecture (Launches & Repositioning)",
+    label: "Brand Campaigns (Launches & Repositioning)",
   },
   {
     value: "branded-media",
-    label: "Branded Media Studio (Organic Media Brand)",
+    label: "Branded Media (Organic Content & Shows)",
   },
   {
     value: "web-and-apps",
-    label: "Web & App Engineering (Interactive Site / App)",
+    label: "Websites & Apps (Site or App Build)",
   },
 ];
 

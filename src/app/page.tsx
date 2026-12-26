@@ -17,7 +17,6 @@ import {
 } from "@/components/HandwrittenNote";
 import { BrandLogoStrip } from "@/components/BrandLogoStrip";
 import { ScrollytellingSystem } from "@/components/ScrollytellingSystem";
-import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
 import { GrowthChartsSection } from "@/components/GrowthChartsSection";
 import { ClientReviewsSection } from "@/components/ClientReviewsSection";
 
@@ -161,12 +160,7 @@ export default function HomePage() {
       <BrandLogoStrip />
 
       {/* =========================================================
-          SECTION 3: INTERACTIVE BEFORE / AFTER DRAG SLIDER (WHITE)
-         ========================================================= */}
-      <BeforeAfterSlider />
-
-      {/* =========================================================
-          SECTION 4: 8FS SCROLL-SCRUBBED VISUAL WALKTHROUGH (DARK)
+          SECTION 3: 8FS SCROLL-SCRUBBED VISUAL WALKTHROUGH (DARK)
          ========================================================= */}
       <ScrollytellingSystem />
 

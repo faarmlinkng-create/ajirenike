@@ -41,7 +41,7 @@ export function Footer() {
                   href="/services/campaigns"
                   className="transition-colors hover:text-white"
                 >
-                  Campaign Architecture
+                  Brand Campaigns
                 </Link>
               </li>
               <li>
@@ -49,7 +49,7 @@ export function Footer() {
                   href="/services/branded-media"
                   className="transition-colors hover:text-white"
                 >
-                  Branded Media Studio
+                  Branded Media
                 </Link>
               </li>
               <li>
@@ -57,7 +57,7 @@ export function Footer() {
                   href="/services/web-and-apps"
                   className="transition-colors hover:text-white"
                 >
-                  Web &amp; App Engineering
+                  Websites &amp; Apps
                 </Link>
               </li>
             </ul>

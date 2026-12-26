@@ -101,9 +101,9 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
   },
   campaigns: {
     slug: "campaigns",
-    eyebrow: "CAMPAIGN MARKETING",
-    title: "Campaign Architecture",
-    shortTitle: "Campaign Architecture",
+    eyebrow: "CAMPAIGNS",
+    title: "Brand Campaigns",
+    shortTitle: "Brand Campaigns",
     image: "/images/service-campaigns.jpg",
     tagline:
       "When you are launching something important, repositioning your brand, or ready for the market to finally notice you.",
@@ -113,7 +113,7 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
     heroStory: [
       "There are moments in every business when regular weekly posts are not enough. Maybe you are launching a new product you spent months perfecting. Maybe you have outgrown how people used to see your brand and you want to step into a bigger room.",
       "Most brands handle that moment by putting up a plain flyer with a discount and hoping people care. People scroll right past flyers. What makes someone stop, watch, and tell a friend is a story that feels like their own life.",
-      "With Campaign Architecture, we sit down, find the exact human truth behind what you are selling, build the entire creative story around it, and put it in front of the exact people who need to see it.",
+      "With Brand Campaigns, we sit down, find the exact human truth behind what you are selling, build the entire creative story around it, and put it in front of the exact people who need to see it.",
     ],
     visionTitle: "How a great campaign changes how the market treats you",
     visionParagraphs: [
@@ -169,9 +169,9 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
   },
   "branded-media": {
     slug: "branded-media",
-    eyebrow: "CONTENT & MEDIA PRODUCTION",
-    title: "Branded Media Studio",
-    shortTitle: "Branded Media Studio",
+    eyebrow: "CONTENT & MEDIA",
+    title: "Branded Media",
+    shortTitle: "Branded Media",
     image: "/images/service-media.jpg",
     tagline:
       "Build a story channel your ideal customers genuinely enjoy watching, so they already trust you long before they are ready to buy.",
@@ -237,9 +237,9 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
   },
   "web-and-apps": {
     slug: "web-and-apps",
-    eyebrow: "WEB & APP DEVELOPMENT",
-    title: "Web & App Engineering",
-    shortTitle: "Web & App Engineering",
+    eyebrow: "WEBSITES & APPS",
+    title: "Websites & Apps",
+    shortTitle: "Websites & Apps",
     image: "/images/service-web.jpg",
     tagline:
       "Websites and digital products designed around how real people read, feel, and decide to trust you.",
@@ -270,11 +270,11 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
       },
       {
         number: "02",
-        title: "Full-Stack Engineering",
+        title: "Clean, Fast Development",
         description:
-          "Fast, reliable builds designed to load quickly and grow with your business.",
+          "Fast, reliable websites and apps built to load quickly and grow with your business.",
         deliverables: [
-          "Modern Next.js and React web development",
+          "Modern mobile and desktop website development",
           "Custom web apps, dashboards, and client portals",
           "Dedicated landing pages for every product or campaign",
         ],
