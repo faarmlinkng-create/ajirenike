@@ -29,74 +29,74 @@ export interface ServiceDetail {
 export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
   "growth-system": {
     slug: "growth-system",
-    eyebrow: "FLAGSHIP SYSTEM",
-    title: "The Growth System",
-    shortTitle: "The Growth System",
+    eyebrow: "FLAGSHIP PRODUCT",
+    title: "The Eight-Figure System",
+    shortTitle: "The Eight-Figure System",
     image: "/images/service-growth.jpg",
     tagline:
-      "One connected Acquisition, Conversion, and Retention engine built around how your customers actually buy.",
-    handwrittenAside: "Every piece feeds the next step.",
+      "For business owners who want steady buyers, effortless conversions, and real follow-up so the business keeps selling even when they step away.",
+    handwrittenAside: "Take a week off without losing sales.",
     summary:
-      "Content ideas, scripting, creatives, Meta and Google ads, AI-powered WhatsApp conversion, conversion pages, and CRM follow-up working together.",
+      "Our flagship marketing and conversion product. Everything you need so the right people find you, feel taken care of immediately, and keep coming back to buy.",
     heroStory: [
-      "When a business has something genuinely valuable to offer, growth should not feel like guessing every month.",
-      "Imagine waking up knowing exactly how new buyers are discovering your brand today, knowing that every single person who clicks or sends a message gets an instant, helpful response, and knowing that people who need a little more time are still being followed up with automatically.",
-      "That is what The Growth System gives you. We bring your content, your paid ads, your AI WhatsApp conversion system, your website, and your CRM into one clear machine where every step supports the next.",
+      "Think about what it actually feels like right now when you try to step away from your business for even three days.",
+      "Messages start piling up. Someone asks a simple question about your product at 9pm, nobody replies until the next afternoon, and by then they have already bought from somebody else. You run ads, get a good burst of sales one month, and then the very next month feels like starting all over again.",
+      "The Eight-Figure System was built to end that cycle. It brings how people discover your brand, how they are attended to when they show interest, and how you stay in their life afterward into one calm, connected flow that works whether you are in the office or on vacation.",
     ],
-    visionTitle: "What changes when your marketing works as one connected flow",
+    visionTitle: "What life looks like when the system is running",
     visionParagraphs: [
-      "Instead of hoping a post goes viral or waiting for someone to manually reply to every DM, your brand runs on a calm, repeatable rhythm.",
-      "Every creative has a job, every click lands on a page built to guide the buyer, every question gets answered in seconds, and every warm lead stays in your world until they are ready to pay.",
+      "You wake up knowing new buyers are already seeing your story and reaching out. Every person who clicks or sends a message gets helped right away instead of waiting for you to finish a meeting.",
+      "And the people who like your brand today, just not ready to pay yet, stay warmly connected to you until the exact day they are ready to buy.",
     ],
     pillars: [
       {
         number: "01",
-        title: "Acquisition",
+        title: "Bringing The Right Buyers In",
         description:
-          "Bringing the right buyers to your brand consistently through stories, creatives, and targeted reach.",
+          "So you stop guessing where next month's customers are coming from.",
         deliverables: [
-          "Content ideas and weekly strategy tailored to your audience",
-          "Natural, record-ready scripts that sound like a real leader",
-          "Scroll-stopping marketing creatives for video and static placements",
-          "Meta and Google Ads setup, targeting, and ongoing optimization",
-          "Organic content flow, DM systems, and optional brand partnerships",
+          "Story-driven content ideas that mirror your buyers' real life",
+          "Natural scripts written in a warm voice people actually trust",
+          "Visual creatives built to stop the right person, not everyone",
+          "Meta and Google ads structured around real buying intent",
+          "Organic reach, DM flow, and optional brand partnerships",
         ],
       },
       {
         number: "02",
-        title: "Conversion",
+        title: "Turning Interest Into Sales",
         description:
-          "Turning attention into booked calls and paying customers around the clock.",
+          "So ready buyers never slip away just because you were busy or asleep.",
         deliverables: [
-          "AI-powered WhatsApp conversion system (Chatty and Sarah style)",
-          "High-converting website or focused campaign landing pages",
-          "Instant lead qualification and seamless booking handoff",
-          "Clear offer storytelling that answers buyer questions naturally",
+          "Conversion websites and landing pages that answer real doubts",
+          "Optional automated WhatsApp sales assistants (like Chatty and Sarah that we built for real estate and skincare brands)",
+          "Instant lead qualification and smooth booking or payment handoff",
+          "Clear offer framing that makes saying yes feel easy",
         ],
       },
       {
         number: "03",
-        title: "Retention",
+        title: "Keeping Every Good Lead Warm",
         description:
-          "Keeping every interested person warm so today's audience becomes next month's revenue.",
+          "So 'not today' turns naturally into next month's loyal customers.",
         deliverables: [
-          "Custom CRM pipeline built around your real sales flow",
-          "Automated follow-up across WhatsApp and email",
-          "Warm reactivation campaigns for prospects who needed time",
-          "Customer relationship loops that encourage repeat buying",
+          "Simple, organized customer tracking so nobody falls through the cracks",
+          "Natural follow-up messages across WhatsApp and email",
+          "Check-ins that bring quiet prospects back when timing is right",
+          "Repeat-buyer journeys that grow every customer's lifetime value",
         ],
       },
     ],
     proofHighlight: {
-      label: "PROVEN IN THE REAL MARKET",
+      label: "PROVEN ACROSS REAL BUSINESSES",
       stat: "₦2B+ Revenue Driven | 70,000+ Customers",
       story:
-        "This exact three-part architecture is what we have applied across real estate, skincare e-commerce, agri-business, and consumer brands, including building Locari, Theecittii, Chatty, and Sarah.",
+        "This is the same thinking we have used while helping brands across real estate, skincare, agri-business, and consumer markets drive over 2 billion naira in revenue and build products like Locari, Theecittii, Chatty, and Sarah.",
     },
     idealFor: [
-      "Brands investing at least ₦500,000+ per month in marketing and ready to scale predictably",
-      "Founders who want one dedicated partner connecting content, ads, AI WhatsApp conversion, and CRM",
-      "Growing businesses with a strong product ready for consistent inbound demand",
+      "Business owners investing at least ₦500,000+ per month in marketing who want steady, predictable growth",
+      "Founders tired of carrying every sale on their own phone and ready for a system that works while they live their life",
+      "Proven businesses with a great product that simply need the right marketing and conversion engine behind it",
     ],
   },
   campaigns: {
@@ -106,65 +106,65 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
     shortTitle: "Campaign Architecture",
     image: "/images/service-campaigns.jpg",
     tagline:
-      "When you are launching something important, repositioning your brand, or ready for the market to truly notice you.",
-    handwrittenAside: "Stories people remember and share.",
+      "When you are launching something important, repositioning your brand, or ready for the market to finally notice you.",
+    handwrittenAside: "Stories people actually remember.",
     summary:
-      "Complete brand campaigns from the big creative idea and storytelling angle to scripts, creatives, and paid rollout.",
+      "Full brand campaigns built around a real human story so your launch or repositioning moves the market and brings in buyers.",
     heroStory: [
-      "There are moments in a business when quiet weekly posting is not enough. You are introducing a new product, stepping into a bigger tier of the market, or repositioning how people see your brand.",
-      "People rarely remember a plain promo flyer, yet they always remember a story that feels like their own life. When you build a campaign around a real human insight and back it with sharp creatives and smart distribution, your brand owns the conversation.",
-      "With Campaign Architecture, we design the entire rollout from the core idea to the final conversion page so awareness turns directly into demand.",
+      "There are moments in every business when regular weekly posts are not enough. Maybe you are launching a new product you spent months perfecting. Maybe you have outgrown how people used to see your brand and you want to step into a bigger room.",
+      "Most brands handle that moment by putting up a plain flyer with a discount and hoping people care. People scroll right past flyers. What makes someone stop, watch, and tell a friend is a story that feels like their own life.",
+      "With Campaign Architecture, we sit down, find the exact human truth behind what you are selling, build the entire creative story around it, and put it in front of the exact people who need to see it.",
     ],
-    visionTitle: "How a memorable campaign moves your whole brand forward",
+    visionTitle: "How a great campaign changes how the market treats you",
     visionParagraphs: [
-      "We start by understanding what your audience is already thinking about right now, then we craft a campaign story that meets them there naturally.",
-      "Every video, visual, ad placement, and landing page works together so the market feels your presence everywhere they look.",
+      "Instead of begging for attention, your brand becomes the one people are talking about in group chats and DMs.",
+      "And because we tie every creative piece to a clear place to buy or book, that attention turns directly into real revenue.",
     ],
     pillars: [
       {
         number: "01",
-        title: "Positioning & Big Idea",
+        title: "Finding The Real Angle",
         description:
-          "Finding the clear, memorable angle that separates your brand from everyone else in your category.",
+          "Discovering the honest, relatable story that makes your brand stand out immediately.",
         deliverables: [
-          "Deep audience and market positioning research",
-          "Core campaign narrative and messaging hierarchy",
-          "Repositioning direction for brands leveling up",
+          "Deep look into what your customers are actually feeling right now",
+          "Clear campaign story and positioning direction",
+          "Messaging that makes your offer feel obvious and trustworthy",
         ],
       },
       {
         number: "02",
-        title: "Storytelling & Creative Direction",
+        title: "Bringing The Story To Life",
         description:
-          "Crafting scripts, visuals, and landing pages that hold attention from the very first second.",
+          "Crafting scripts, visuals, and pages that pull people in from the first second.",
         deliverables: [
-          "Hero campaign video scripts and visual storyboards",
-          "Paid and organic creative direction across formats",
-          "Dedicated campaign landing page narrative",
+          "Hero campaign video scripts and creative direction",
+          "Social and paid creatives across video and static formats",
+          "A matching landing page that carries the exact same story",
         ],
       },
       {
         number: "03",
-        title: "Rollout & Paid Amplification",
+        title: "Putting It Everywhere They Look",
         description:
-          "Pairing your story with disciplined distribution across Meta, Google, and organic channels.",
+          "Backing a strong story with disciplined distribution so it actually reaches buyers.",
         deliverables: [
-          "Multi-week teaser, launch, and momentum calendar",
-          "Meta and Google paid campaign architecture",
-          "Conversion tracking and post-campaign growth report",
+          "Multi-week teaser, launch, and momentum rollout plan",
+          "Meta and Google paid campaign setup and management",
+          "Clear tracking so you see what every naira or dollar brought back",
         ],
       },
     ],
     proofHighlight: {
-      label: "CAMPAIGNS THAT CONVERT",
+      label: "STORYTELLING THAT SELLS",
       stat: "50,000 to 70,000+ Customers Acquired",
       story:
-        "From product launches to brand repositioning, every campaign we design pairs warm, relatable storytelling with a clear path to buy.",
+        "From new product launches to brand repositioning, every campaign we build blends warm everyday storytelling with a smooth path for customers to pay.",
     },
     idealFor: [
-      "Brands launching a flagship product, new city, or seasonal push",
-      "Established companies repositioning for higher-value customers",
-      "Founders who want a bold creative campaign tied to real sales",
+      "Brands launching a new product, new city, or major seasonal push",
+      "Growing companies repositioning to attract higher-value customers",
+      "Founders who want a memorable campaign tied directly to sales",
     ],
   },
   "branded-media": {
@@ -174,52 +174,52 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
     shortTitle: "Branded Media Studio",
     image: "/images/service-media.jpg",
     tagline:
-      "Build an organic media brand that attracts your exact audience even before they are ready to buy today.",
+      "Build a story channel your ideal customers genuinely enjoy watching, so they already trust you long before they are ready to buy.",
     handwrittenAside: "100,000+ organic views on YouTube alone.",
     summary:
-      "We build an editorial media arm around your brand that grows organic views and sends warm buyers back to you, just like Theecittii did for Locari.",
+      "We help brands build an organic media arm people actually look forward to watching, just like Theecittii did for Locari.",
     heroStory: [
-      "Let me tell you a quick story about how this started.",
-      "When we were building Locari, our real estate platform connecting people with apartments, I noticed something interesting. People came looking for a house, and some simply did not find their exact match that week. I did not want to lose them just because they were not ready that day.",
-      "So I created a media brand called Theecittii, telling real stories about city life and neighborhoods, with every episode naturally sponsored by Locari. That channel crossed over 100,000 organic views on YouTube alone and gained strong traction on Instagram too, bringing people right back to Locari every time a video played.",
+      "Let me tell you a quick story about how this product came to life.",
+      "While building Locari, our real estate platform, I noticed something very real. People came looking for an apartment, and some simply were not ready to move that week. If all we posted were house listings, they had no reason to stick around once they closed the page.",
+      "So I created a separate media brand called Theecittii, telling real stories about neighborhoods and city life, with every episode naturally sponsored by Locari. People watched it because they genuinely enjoyed it. It crossed 100,000+ organic views on YouTube alone and took off on Instagram too, bringing warm renters straight back to Locari every single week without paying for every click.",
     ],
-    visionTitle: "Own an audience that looks forward to hearing from you",
+    visionTitle: "Stay in your customer's life even when they are not buying today",
     visionParagraphs: [
-      "Only a small part of your market is ready to buy today, while the rest will be ready in two months or six months. A branded media channel keeps you in their life during that entire window.",
-      "By the time they are ready to make a decision, they already feel like they know your brand personally.",
+      "Most people who will buy from you this year are not ready to pull out their card today. They might be ready in two months or six months.",
+      "When your brand owns a media channel they genuinely enjoy watching, you are the first name in their head the exact day they are ready.",
     ],
     pillars: [
       {
         number: "01",
-        title: "Media Concept & Identity",
+        title: "Your Show Concept & Identity",
         description:
-          "Creating a show or editorial channel built around the real lifestyle and curiosity of your ideal buyers.",
+          "Creating a media brand shaped around the real curiosity and lifestyle of your audience.",
         deliverables: [
-          "Show concept, naming, and visual identity",
-          "Audience interest mapping for high organic sharing",
-          "Natural sponsorship and brand integration framework",
+          "Show concept, naming, and editorial tone",
+          "Topic mapping based on what your buyers actually watch and share",
+          "Natural sponsorship placement that connects back to your business",
         ],
       },
       {
         number: "02",
-        title: "Scripting & Production Direction",
+        title: "Storytelling & Production Direction",
         description:
-          "Sequential storytelling crafted for YouTube long-form and short-form social clips.",
+          "Real stories that hold attention from the opening line to the final frame.",
         deliverables: [
-          "Episode concepts, curiosity hooks, and full scripts",
-          "Visual and filming direction for YouTube and Instagram",
-          "Short-form cutdown strategy for Reels and TikTok",
+          "Episode concepts, hooks, and natural spoken scripts",
+          "Visual direction for YouTube and Instagram",
+          "Short-form clips tailored for Reels and TikTok discovery",
         ],
       },
       {
         number: "03",
-        title: "Organic to Customer Bridge",
+        title: "Turning Viewers Into Customers",
         description:
-          "Connecting every wave of organic views smoothly back into your sales pipeline.",
+          "Making sure every wave of organic views has a natural path back to your offer.",
         deliverables: [
-          "Natural in-episode callouts and conversion links",
-          "DM and WhatsApp capture triggers",
-          "Monthly performance review and topic expansion",
+          "Warm, non-pushy callouts inside every episode",
+          "Simple links and message prompts that capture interested viewers",
+          "Monthly review of what resonated most so growth keeps compounding",
         ],
       },
     ],
@@ -227,12 +227,12 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
       label: "LOCARI & THEECITTII PROOF",
       stat: "100,000+ Organic YouTube Views",
       story:
-        "Before Locari's main page even reached 100,000 views, Theecittii crossed 100,000+ organic views on YouTube alone and grew strongly on Instagram, acting as a continuous organic discovery engine for Locari.",
+        "Before Locari's main page even reached 100,000 views, Theecittii crossed 100,000+ organic views on YouTube alone and built strong Instagram traction, working every day as an organic discovery engine for Locari.",
     },
     idealFor: [
-      "Brands that want lasting organic discovery alongside paid ads",
-      "Real estate, lifestyle, consumer, fintech, and B2B companies",
-      "Founders ready to build an owned audience they control",
+      "Brands that want lasting organic discovery without depending only on paid ads",
+      "Real estate, lifestyle, consumer, fintech, and service brands with a clear audience",
+      "Founders who want to own an audience instead of renting attention every month",
     ],
   },
   "web-and-apps": {
@@ -242,65 +242,65 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
     shortTitle: "Web & App Engineering",
     image: "/images/service-web.jpg",
     tagline:
-      "Visual, interactive websites and custom web applications designed with a strategist's mind so they look unforgettable and convert naturally.",
-    handwrittenAside: "Built for mobile and desktop from day one.",
+      "Websites and digital products designed around how real people read, feel, and decide to trust you.",
+    handwrittenAside: "Built for phones first, and laptops too.",
     summary:
-      "Cinematic brand websites, scroll-driven product pages, custom web apps, and seamless payment, booking, and CRM integrations.",
+      "Story-driven brand websites, focused product pages, custom web apps, and smooth booking and payment flows built end to end.",
     heroStory: [
-      "Your website is often the first real room a client walks into before they ever speak to you. Within a few seconds on their phone or laptop, they feel the standard of your brand.",
-      "We design and engineer websites and applications that combine visual storytelling, smooth motion, clean mobile layouts, and real conversion architecture under the hood.",
-      "Every button, scroll transition, qualification step, and payment link is built with one goal in mind: making it effortless for the right client to say yes.",
+      "Before a serious client ever gets on a call with you, they look you up on their phone. Within five seconds, your website quietly tells them whether you are the obvious choice or just another option.",
+      "Most websites either look nice and say nothing, or dump a wall of text that makes people close the tab. Because we are marketing strategists first, we design every screen around how a real person thinks, scrolls, and builds trust.",
+      "From the words on the page to the visuals, the qualification steps, the payments, and the calendar, everything works together smoothly so the right client feels excited to work with you.",
     ],
-    visionTitle: "Design that feels like 2026 and performs like a top salesperson",
+    visionTitle: "A digital home that sells your craft while you sleep",
     visionParagraphs: [
-      "From interactive product showcases and dedicated landing pages to full-stack client portals and booking engines, we handle both the visual craft and the engineering behind it.",
-      "Everything is built mobile-first so whether someone visits from an Instagram link on their phone or a desktop screen at work, the experience feels smooth, fast, and unmistakable.",
+      "Whether you need a flagship personal brand site, dedicated product pages, or a custom web application for your customers, we handle both the visual craft and the engineering behind it.",
+      "Everything is designed mobile-first so it feels effortless in your customer's hand.",
     ],
     pillars: [
       {
         number: "01",
-        title: "Visual UI/UX & Motion Design",
+        title: "Story-Led Mobile & Web Design",
         description:
-          "Editorial layouts, matching photography, and fluid scroll transitions tailored for mobile and desktop.",
+          "Clean layouts, real photography, and smooth movement that guide people naturally.",
         deliverables: [
-          "Full site architecture and interactive flow planning",
-          "Bespoke visual UI design across mobile and desktop",
-          "Smooth scroll choreography and micro-interactions",
+          "Complete page flow and storytelling structure",
+          "Bespoke mobile-first and desktop UI/UX design",
+          "Interactive scroll moments that keep visitors engaged",
         ],
       },
       {
         number: "02",
-        title: "Full-Stack Web & App Build",
+        title: "Full-Stack Engineering",
         description:
-          "Modern, fast engineering built to load quickly and scale cleanly as your business grows.",
+          "Fast, reliable builds designed to load quickly and grow with your business.",
         deliverables: [
-          "Next.js and React front-end engineering",
-          "Custom web applications, dashboards, and portals",
-          "Dedicated storytelling landing pages for every product",
+          "Modern Next.js and React web development",
+          "Custom web apps, dashboards, and client portals",
+          "Dedicated landing pages for every product or campaign",
         ],
       },
       {
         number: "03",
-        title: "Payments, Booking & CRM Plumbing",
+        title: "Payments, Booking & Follow-Up",
         description:
-          "Connected directly to the tools that run your business every day.",
+          "Connected directly to the tools that actually close deals for you.",
         deliverables: [
-          "Smart client qualification flows with conditional routing",
-          "Paystack (NGN) and Stripe (USD) checkout integrations",
-          "Calendar sync, AI WhatsApp conversion, and CRM webhooks",
+          "Card-by-card client qualification flows",
+          "Paystack (NGN) and Stripe (USD) payment checkouts",
+          "Calendar sync, WhatsApp follow-up, and CRM connections",
         ],
       },
     ],
     proofHighlight: {
-      label: "REAL PRODUCT EXPERIENCE",
-      stat: "End to End Product & Conversion Builds",
+      label: "BUILT IN THE REAL WORLD",
+      stat: "Products Built For Real Revenue",
       story:
-        "From building Locari and Chatty for real estate to Sarah, the AI WhatsApp sales assistant for Cecile Etoile skincare, every digital product we engineer is built to move real business numbers.",
+        "From building Locari's real estate experience and Chatty to Sarah for Cecile Etoile skincare, every digital product we build is shaped around real customer behavior.",
     },
     idealFor: [
-      "Founders and personal brands ready for a standout, story-driven website",
-      "Companies building custom web apps, booking platforms, or SaaS products",
-      "Brands running ads that need fast, high-converting product pages",
+      "Founders and personal brands ready for a website that actually mirrors their standard",
+      "Companies building custom web apps, booking portals, or digital products",
+      "Brands running ads that need focused pages built to convert",
     ],
   },
 };
@@ -336,162 +336,162 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: "locari",
     brand: "Locari & Theecittii",
-    category: "Real Estate Platform | Branded Media & WhatsApp Conversion",
+    category: "Real Estate Platform | Owned Media & Discovery",
     metric: "100,000+ Organic YouTube Views",
     image: "/images/case-locari.jpg",
     headline:
-      "Turning city storytelling into an organic demand engine for Locari.",
+      "How telling real city stories turned into an organic customer engine for Locari.",
     story:
-      "When people searched for apartments on Locari, some did not find their exact match on day one, and we wanted to stay connected with them. So we created Theecittii, a dedicated media brand telling stories of neighborhoods and city life, naturally sponsored by Locari. It crossed over 100,000 organic views on YouTube alone and grew strongly on Instagram, guiding warm renters right into Locari's WhatsApp live virtual inspection flow.",
+      "While building Locari, we realized many people looking for an apartment were not ready to move that exact week. Instead of losing them, we launched Theecittii, a media brand telling real stories about neighborhoods and city life, naturally sponsored by Locari. It crossed 100,000+ organic views on YouTube alone and grew strongly on Instagram, bringing warm renters straight back to Locari.",
     whatWeBuilt: [
-      "WhatsApp-first real estate platform with live virtual inspections",
+      "Locari real estate platform with live virtual inspections",
       "Theecittii organic media brand on YouTube and Instagram",
-      "Direct content to WhatsApp conversion bridge",
+      "Natural story-to-customer discovery bridge",
     ],
     accentNote: "Built in public with real skin in the game.",
     fullStory: {
       contextTitle: "How Theecittii was born inside Locari",
       contextParagraphs: [
-        "Locari connects renters directly with verified apartments and live virtual inspections inside WhatsApp. As traffic started coming in, I noticed a clear pattern. Some people found a home that week, while many others were still deciding, saving up, or planning a move two months later.",
-        "If all we posted were house listings, those future renters had no reason to stay on our page once they closed the tab. I wanted Locari to stay in their world organically until the exact day they were ready to rent.",
+        "Locari helps people find verified apartments and do live virtual inspections without the usual stress. As people started discovering us, I noticed something simple. Some found an apartment right away, while many others were still planning a move two or three months later.",
+        "If all we posted were house listings, those future renters had no reason to stay connected once they closed the page. I wanted Locari to stay warmly in their life until the exact day they were ready.",
       ],
-      solutionTitle: "Building an owned media channel that feeds the product",
+      solutionTitle: "Building a story channel people genuinely wanted to watch",
       solutionParagraphs: [
-        "Instead of chasing short-term clicks, I launched Theecittii as a standalone city storytelling channel. Every episode told real, relatable stories about neighborhoods, living, and everyday city culture, with a natural sponsorship callout pointing viewers back to Locari as their housing partner.",
-        "The result spoke for itself. Before Locari's main page even reached 100,000 views, Theecittii crossed 100,000+ organic views on YouTube alone and built strong momentum on Instagram. Every new view compounds awareness and sends warm renters directly into Locari's WhatsApp conversion flow.",
+        "So I launched Theecittii, a standalone media brand telling real, enjoyable stories about city life and neighborhoods, with each episode naturally sponsored by Locari as their housing partner.",
+        "Before Locari's main page even reached 100,000 views, Theecittii crossed 100,000+ organic views on YouTube alone and built real traction on Instagram. Every time someone watched a story, it brought warm trust straight back to Locari.",
       ],
       architectureSteps: [
         {
           step: "01",
-          title: "Theecittii Editorial Channel",
+          title: "Stories People Actually Enjoy",
           detail:
-            "Story-led YouTube episodes and short-form Instagram cuts built around real city life so audiences watch and share organically.",
+            "Real YouTube episodes and Instagram clips about city living that people watch and share on their own.",
         },
         {
           step: "02",
-          title: "Natural Brand Sponsorship",
+          title: "Warm, Natural Sponsorship",
           detail:
-            "Every story naturally introduces Locari as the trusted housing partner without feeling like a pushy ad.",
+            "Every story introduces Locari naturally as the housing partner without feeling like a loud commercial.",
         },
         {
           step: "03",
-          title: "WhatsApp Live Virtual Inspections",
+          title: "Effortless Next Step",
           detail:
-            "Viewers click straight into Locari on WhatsApp, browse real videos, and book live virtual property tours smoothly.",
+            "Viewers who are ready for an apartment step straight into Locari to browse real videos and book a live virtual tour.",
         },
       ],
       results: [
         { stat: "100,000+", label: "Organic views on YouTube alone" },
-        { stat: "24/7", label: "WhatsApp apartment discovery & booking" },
-        { stat: "100%", label: "Owned organic audience feeding Locari" },
+        { stat: "24/7", label: "Warm discovery feeding Locari" },
+        { stat: "100%", label: "Owned organic audience" },
       ],
     },
   },
   {
     id: "chatty-sarah",
     brand: "Chatty & Sarah",
-    category: "AI-Powered WhatsApp Conversion Systems",
-    metric: "24/7 AI Sales, Booking & Follow-Up",
+    category: "Automated Customer Conversion & Follow-Up",
+    metric: "Under 5-Second Customer Replies",
     image: "/images/case-chati.jpg",
     headline:
-      "AI WhatsApp assistants that talk to customers, sell, and follow up like your best rep.",
+      "Helping businesses keep selling and replying warmly even when the founder is away.",
     story:
-      "We built Chatty for Locari so renters can search real apartments, watch walkthrough videos, schedule live virtual inspections, and pay right inside WhatsApp while landlords get automated payouts. Then we built Sarah, an AI-powered WhatsApp sales assistant for Cecile Etoile skincare that greets buyers in seconds, runs a personal skin diagnostic, answers real product questions mid-chat, takes orders, and follows up automatically to keep customers engaged.",
+      "Too many businesses lose good buyers simply because nobody was free to reply in time. We built Chatty for Locari so renters can browse real homes, book live virtual tours, and pay smoothly without waiting on anyone. Then we built Sarah for Cecile Etoile skincare to greet buyers in seconds, guide them to the right routine, answer questions naturally, take orders, and follow up automatically.",
     whatWeBuilt: [
-      "Chatty: AI WhatsApp real estate discovery, live virtual tours & Paystack escrow",
-      "Sarah: AI WhatsApp sales assistant with skin diagnostics, FAQ replies & ordering",
-      "Automated WhatsApp follow-up and customer re-engagement loops",
+      "Chatty: instant apartment discovery, live virtual tours & escrow payments for Locari",
+      "Sarah: personal skin routine guidance, FAQ answers & order taking for Cecile Etoile",
+      "Warm automated follow-up so interested buyers never slip away",
     ],
-    accentNote: "Talks, responds, sells, and follows up 24/7.",
+    accentNote: "Sales keep moving even on vacation.",
     fullStory: {
-      contextTitle: "Why we built Chatty and Sarah from scratch",
+      contextTitle: "Why we built Chatty and Sarah",
       contextParagraphs: [
-        "Across almost every brand we worked with, the biggest moment of truth happened inside WhatsApp. A prospect clicked an ad, sent a message ready to buy, and then waited hours for a human rep to respond. By the time someone replied, the buyer had already moved on.",
-        "We did not want a stiff menu bot that frustrates people. We wanted AI-powered WhatsApp conversion systems that talk naturally, understand what the customer is asking, guide them to the right product or booking, collect payment, and follow up automatically.",
+        "Almost every founder I know has lived this moment. You are finally taking a break, or you are stuck in a long meeting, and someone messages ready to buy. Four hours later you reply, and they have already gone quiet.",
+        "People do not want a cold robot menu. They just want to feel heard, get straight answers, and buy without friction. So we built two real conversion products to solve that exact feeling.",
       ],
-      solutionTitle: "Two live systems built for two completely different industries",
+      solutionTitle: "Two products built around how real customers talk",
       solutionParagraphs: [
-        "For real estate, we built Chatty inside Locari. Renters chat naturally to search verified apartments, watch real walkthrough videos, book live virtual inspections with anti-double-booking protection, and pay safely via Paystack escrow while landlords manage listings and receive automated payouts.",
-        "For skincare e-commerce, we built Sarah for Cecile Etoile Paris (Nigeria). Sarah welcomes customers in seconds, runs a personal skin diagnostic right inside WhatsApp, intercepts and answers product FAQs mid-conversation without losing the flow, recommends the exact routine, takes orders, and follows up to keep customers engaged.",
+        "For real estate, we built Chatty inside Locari. Renters chat naturally to find verified apartments, watch real walkthrough videos, book live virtual inspections, and pay safely while landlords receive automated payouts.",
+        "For skincare e-commerce, we built Sarah for Cecile Etoile Paris (Nigeria). Sarah greets buyers in seconds, walks them through a quick personal skin check, answers product questions mid-conversation, takes their order, and checks back in naturally so customers feel cared for.",
       ],
       architectureSteps: [
         {
           step: "01",
-          title: "Instant Natural Conversation",
+          title: "Warm Reply In Seconds",
           detail:
-            "Greets every incoming lead in under 5 seconds with warm, human language and smart NLP understanding.",
+            "Every customer is greeted immediately in natural everyday language, whether it is noon or midnight.",
         },
         {
           step: "02",
-          title: "Guided Discovery, Diagnostics & FAQ Handling",
+          title: "Real Guidance, Not Pushy Scripts",
           detail:
-            "Matches renters to real homes (Chatty) or diagnoses skin needs and answers product questions mid-chat (Sarah).",
+            "Matches renters to real homes (Chatty) or helps skincare buyers pick the exact routine for their skin (Sarah).",
         },
         {
           step: "03",
-          title: "Payments, Bookings & Automated Follow-Up",
+          title: "Smooth Checkout & Human Follow-Up",
           detail:
-            "Handles Paystack checkout, calendar sync, and scheduled WhatsApp follow-ups so warm leads never go cold.",
+            "Handles bookings, payments, and gentle follow-ups automatically so founders can step away without losing sales.",
         },
       ],
       results: [
-        { stat: "< 5 sec", label: "Average response time to new leads" },
-        { stat: "24/7", label: "Automated sales, booking & follow-up" },
-        { stat: "2 Industries", label: "Proven in real estate & e-commerce" },
+        { stat: "< 5 sec", label: "Average reply time to new buyers" },
+        { stat: "24/7", label: "Sales & follow-up without burnout" },
+        { stat: "2 Sectors", label: "Proven in real estate & e-commerce" },
       ],
     },
   },
   {
     id: "multi-industry-growth",
     brand: "Agri-Business & Multi-Industry Clients",
-    category: "The Growth System | Ads, Storytelling & Retention",
+    category: "The Eight-Figure System | Strategy & Growth",
     metric: "₦2B+ Revenue | 70,000+ Customers",
     image: "/images/case-agri.jpg",
     headline:
-      "Helping real brands across industries grow on a repeatable system.",
+      "Helping real businesses across industries turn unpredictable months into steady growth.",
     story:
-      "Across agri-business, real estate, consumer brands, and service businesses, connecting the story, the creatives, Meta and Google ads, the landing page, and CRM follow-up turned scattered effort into over ₦2B+ in combined revenue and 70,000+ customers acquired.",
+      "Across agri-business, real estate, consumer brands, and service businesses, the breakthrough never came from one lucky post. Once we sharpened the story, aligned Meta and Google ads with real buyer needs, made buying effortless, and put simple follow-up in place, brands generated over ₦2B+ in combined revenue and 70,000+ customers.",
     whatWeBuilt: [
-      "Connected Meta and Google Ads plus organic content",
-      "Story-driven landing pages and clear offer positioning",
-      "CRM retention and repeat customer follow-up loops",
+      "Clear offer storytelling and relatable ad creatives",
+      "Steady Meta and Google acquisition paired with organic reach",
+      "Simple conversion flows and repeat-customer follow-up",
     ],
-    accentNote: "Principles that work from Lagos to London.",
+    accentNote: "Works from Lagos to London.",
     fullStory: {
-      contextTitle: "What ₦2B+ in client revenue actually taught us",
+      contextTitle: "What driving ₦2B+ in client revenue actually taught me",
       contextParagraphs: [
-        "Whether we were scaling an agri-business, a consumer brand, or a service company, the breakthrough never came from one lucky ad. It came from connecting the full customer journey end to end.",
-        "When a brand's story makes people immediately see themselves, when Meta and Google ads bring in steady demand, when conversion pages and WhatsApp respond fast, and when the CRM keeps following up, revenue stops swinging up and down.",
+        "Whether I was working with an agri-business, a retail brand, or a service founder, the story was almost always the same. They had a genuinely good product, yet every month felt like pushing a heavy car uphill from scratch.",
+        "Once we stopped treating ads, content, sales conversations, and follow-up like separate islands and connected them around the buyer's real life, growth became calm and repeatable.",
       ],
-      solutionTitle: "One repeatable playbook adapted to each brand",
+      solutionTitle: "One grounded playbook shaped around each business",
       solutionParagraphs: [
-        "For every client engagement, we audit where buyers are currently dropping off, sharpen the offer and creative angles, install clean tracking across Meta and Google, tighten the conversion flow, and build automated retention follow-ups.",
-        "Those same universal principles have driven over ₦2B+ in combined client revenue and 70,000+ acquired customers across multiple sectors.",
+        "We start by listening to how real customers talk, then we rebuild the story, the creatives, the ads, the conversion experience, and the follow-up around them.",
+        "That exact approach has helped brands across multiple industries generate over ₦2B+ in revenue and acquire more than 70,000 customers.",
       ],
       architectureSteps: [
         {
           step: "01",
-          title: "Offer & Creative Positioning",
+          title: "Story That Mirrors The Buyer",
           detail:
-            "Rewriting hooks, scripts, and ad creatives in plain, relatable language that speaks directly to real buyer desires.",
+            "Plain, warm messaging and creatives that make the right person think, 'This is literally what I need.'",
         },
         {
           step: "02",
-          title: "Multi-Channel Acquisition",
+          title: "Consistent Daily Discovery",
           detail:
-            "Pairing structured Meta and Google Ads with organic content so warm attention flows in every day.",
+            "Structured Meta and Google ads working alongside organic storytelling so new buyers show up every week.",
         },
         {
           step: "03",
-          title: "Conversion & CRM Compounding",
+          title: "Effortless Buying & Follow-Up",
           detail:
-            "Capturing every lead cleanly and nurturing them through automated WhatsApp and email follow-up loops.",
+            "Fast responses, clear pages, and natural follow-up that turns first-time interest into repeat customers.",
         },
       ],
       results: [
         { stat: "₦2B+", label: "Combined client revenue driven" },
         { stat: "70,000+", label: "Customers acquired across industries" },
-        { stat: "3 Stages", label: "Acquisition, Conversion & Retention" },
+        { stat: "Steady", label: "Month-over-month compounding growth" },
       ],
     },
   },

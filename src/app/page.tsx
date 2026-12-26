@@ -25,12 +25,12 @@ export default function HomePage() {
   return (
     <div className="overflow-x-clip">
       {/* =========================================================
-          SECTION 1: FULL-BLEED CINEMATIC HERO (MOBILE-APP POLISHED)
+          SECTION 1: FULL-BLEED CINEMATIC HERO
          ========================================================= */}
       <section className="relative flex min-h-[90vh] items-end overflow-hidden bg-[#0A0A0A] pb-14 pt-28 sm:items-center sm:pb-24 sm:pt-36">
         <img
           src="/images/hero-city.jpg"
-          alt="Modern city skyline representing scalable business systems"
+          alt="Modern city skyline representing steady business growth"
           className="absolute inset-0 h-full w-full object-cover object-center opacity-50"
         />
         <div
@@ -48,30 +48,29 @@ export default function HomePage() {
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 sm:px-8">
           <div className="grid items-end gap-12 lg:grid-cols-12">
-            {/* Left Main Hero */}
             <div className="lg:col-span-8">
               <div className="glass-dark inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/85 sm:px-4 sm:text-xs sm:tracking-[0.2em]">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-[#FF5500]" />
-                Marketing Strategy &amp; Growth Systems
+                Marketing Strategy &amp; Business Growth
               </div>
 
               <h1 className="font-display mt-6 text-[2.35rem] font-bold leading-[1.08] tracking-[-0.035em] text-white sm:text-6xl lg:text-[4.25rem]">
-                Your product is good. Now let us build the{" "}
+                Build a business that keeps{" "}
                 <HandwrittenUnderline className="text-white">
-                  system
-                </HandwrittenUnderline>{" "}
-                that scales it.
+                  selling
+                </HandwrittenUnderline>
+                , even when you step away.
               </h1>
 
               <p className="mt-6 max-w-xl text-base leading-[1.75] text-white/80 sm:text-lg">
-                I partner with ambitious brands to connect content, paid ads,
-                AI-powered WhatsApp conversion, websites, and CRM into one clear
-                engine.
+                You should be able to take a week off, spend time with family,
+                or focus on what is next without worrying that your sales will
+                slow down the moment you put your phone down.
               </p>
 
               <div className="mt-4">
                 <HandwrittenNote rotate={-1}>
-                  Built from real operator experience, not slides.
+                  That is what we actually build together.
                 </HandwrittenNote>
               </div>
 
@@ -87,7 +86,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Mobile-Friendly Bento Proof Cards */}
+            {/* Mobile-Friendly Bento Proof Cards */}
             <div className="grid grid-cols-2 gap-3.5 lg:col-span-4 lg:grid-cols-1 lg:gap-4">
               <div className="glass-dark rounded-2xl p-5">
                 <p className="font-display text-2xl font-bold text-white sm:text-3xl">
@@ -103,7 +102,7 @@ export default function HomePage() {
                   70k<span className="text-[#FF5500]">+</span>
                 </p>
                 <p className="mt-1.5 text-xs leading-relaxed text-white/65">
-                  Customers acquired through ads and stories
+                  Customers brought in through stories and strategy
                 </p>
               </div>
 
@@ -113,7 +112,7 @@ export default function HomePage() {
                   <span className="text-[#FF5500]">.</span> Sarah
                 </p>
                 <p className="mt-1.5 text-xs leading-relaxed text-white/65">
-                  Platforms and AI WhatsApp conversion systems built firsthand
+                  Real products and growth engines built from the ground up
                 </p>
               </div>
             </div>
@@ -122,7 +121,7 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================
-          SECTION 2: VISUAL EDITORIAL STORY SPLIT (AIRY PACING)
+          SECTION 2: RELATABLE FOUNDER STORY (THEIR LIFE, NOT OURS)
          ========================================================= */}
       <section className="relative bg-[#F8F7F4] py-20 text-[#0A0A0A] sm:py-28 lg:py-32">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
@@ -132,13 +131,13 @@ export default function HomePage() {
               <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-[#141414] shadow-2xl">
                 <img
                   src="/images/story-studio.jpg"
-                  alt="Strategy session mapping out a brand growth system"
+                  alt="Founder mapping out a calm, predictable business growth system"
                   className="h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5 rounded-2xl bg-white/95 p-5 shadow-lg backdrop-blur-md">
                   <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FF5500]">
-                    THE PHILOSOPHY
+                    THE REALITY
                   </p>
                   <p className="mt-2 text-sm font-semibold leading-relaxed text-[#0A0A0A]">
                     Trust me, the best products sometimes do not win.
@@ -151,36 +150,40 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Spoken Storytelling Copy (Short, Clean, Well-Spaced Paragraphs) */}
+            {/* Warm, Conversational Human Story */}
             <div className="lg:col-span-7 lg:pl-8">
               <HandwrittenNote rotate={-1}>
-                Let me tell you how real growth actually feels...
+                Let me paint a quick picture for you...
               </HandwrittenNote>
 
               <h2 className="font-display mt-3 text-3xl font-bold leading-[1.12] tracking-[-0.03em] text-[#0A0A0A] sm:text-5xl">
-                Imagine every post, every ad, and every message working together
-                for you.
+                You built something people genuinely love. So why does it still
+                depend on you being everywhere at once?
               </h2>
 
-              <div className="mt-7 space-y-6 text-base leading-[1.8] text-[#2E2E2E] sm:text-lg">
+              <div className="mt-7 space-y-6 text-base leading-[1.85] text-[#2E2E2E] sm:text-lg">
                 <p>
-                  When you pour your heart into building a business, you want
-                  your growth to feel calm and predictable every single month.
+                  Think about how most weeks actually go when you are growing a
+                  business. You put money into getting seen. People like what
+                  they see, they ask questions, and some of them are ready to
+                  buy right there.
                 </p>
                 <p>
-                  That is one of the biggest things I noticed while helping
-                  brands across different industries drive over 2 billion naira
-                  in revenue.
+                  But you are in a meeting. Or you are exhausted. Or you finally
+                  took a weekend off with the people you love. By the time
+                  someone replies hours later, that buyer has already moved on.
                 </p>
                 <p>
-                  Once you connect how people discover you, how fast they get
-                  helped when they message you, and how you follow up afterward,
-                  sales stop feeling random.
+                  And the people who liked your brand today, just not ready to
+                  pay yet, quietly forget about you next week because nobody
+                  checked back in.
                 </p>
                 <p>
-                  Your content brings the right buyers in. Your AI WhatsApp
-                  assistant and website guide them cleanly. Your CRM follows up
-                  until they are ready to pay.
+                  Honestly, that is the exact pattern I kept seeing while
+                  helping brands drive over 2 billion naira in revenue. When the
+                  way people find you, the way they get helped, and the way you
+                  stay in touch all work together, you stop carrying the whole
+                  business on your back.
                 </p>
               </div>
 
@@ -193,7 +196,7 @@ export default function HomePage() {
                   href="#growth-system"
                   className="text-sm font-semibold text-[#0A0A0A] underline decoration-[#FF5500] decoration-2 underline-offset-4 hover:text-[#FF5500]"
                 >
-                  Walk through the 3 stages ↓
+                  See The Eight-Figure System ↓
                 </Link>
               </div>
             </div>
@@ -202,7 +205,7 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================
-          SECTION 3: PHOTOGRAPHIC 3-STAGE SCROLLYTELLING SHOWCASE
+          SECTION 3: FLAGSHIP PRODUCT — THE EIGHT-FIGURE SYSTEM
          ========================================================= */}
       <ScrollytellingSystem />
 
@@ -212,31 +215,30 @@ export default function HomePage() {
       <GrowthChartsSection />
 
       {/* =========================================================
-          SECTION 5: MOBILE-APP SWIPEABLE / 4-COL SERVICES SHOWCASE
+          SECTION 5: OUR PRODUCTS (SWIPEABLE MOBILE DECK / 4-COL)
          ========================================================= */}
       <section className="relative bg-[#F8F7F4] py-20 text-[#0A0A0A] sm:py-28 lg:py-32">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#FF5500]">
-                SERVICES &amp; PRODUCTS
+                OUR PRODUCTS
               </p>
               <h2 className="font-display mt-3 text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-[#0A0A0A] sm:text-5xl">
-                Four ways we help your brand grow.
+                Four ways we help your business grow calmly.
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-[#525252] sm:text-base">
-              Tap into any offer to read the full story, see real examples like
-              Locari, Chatty, and Sarah, and explore what we build together.
+              Every brand is at a different stage. Tap into any product below to
+              read the story behind it and see if it fits where you are right
+              now.
             </p>
           </div>
 
-          {/* Mobile Swipe Hint */}
           <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-[#FF5500] lg:hidden">
-            Swipe across cards →
+            Swipe across products →
           </p>
 
-          {/* Horizontal App Deck on Mobile, 4-Col Grid on Desktop */}
           <div className="-mx-6 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 no-scrollbar lg:mx-0 lg:mt-12 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0">
             {SERVICE_CARDS.map((service, index) => (
               <Link
@@ -278,7 +280,7 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================
-          SECTION 6: PHOTOGRAPHIC CASE STUDIES & OPERATOR PROOF
+          SECTION 6: REAL BRANDS & PRODUCTS BUILT IN PUBLIC
          ========================================================= */}
       <InteractiveProofSection />
 
@@ -300,14 +302,14 @@ export default function HomePage() {
             </HandwrittenNote>
 
             <h2 className="font-display mt-3 text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-white sm:text-5xl">
-              Book your 60-Minute Paid Growth Audit.
+              Let us look at your business together for 60 minutes.
             </h2>
 
             <p className="mt-5 max-w-2xl text-base leading-[1.8] text-white/80 sm:text-lg">
-              Rather than rushing through a quick chat, we sit down for a full
-              60-minute working session dedicated to your brand. You walk away
-              with a clear Acquisition, Conversion, and Retention plan you can
-              act on immediately.
+              Instead of a rushed sales call, we sit down for a full working
+              session focused completely on your business. You leave with clear
+              next steps you can use immediately, whether we end up building it
+              together or not.
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -316,16 +318,16 @@ export default function HomePage() {
                   01. Quick Application
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-white/75">
-                  Share your goals and monthly marketing budget. Minimum ₦500k
-                  per month to qualify.
+                  Tell me about your business and monthly marketing budget.
+                  Minimum ₦500k per month to qualify.
                 </p>
               </div>
               <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-5">
                 <p className="font-display text-lg font-bold text-[#FF5500]">
-                  02. Lock Your Session
+                  02. Book Your Audit
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-white/75">
-                  Qualified brands unlock the calendar for{" "}
+                  Qualified founders unlock the calendar for{" "}
                   <strong className="text-white">
                     {priceNGN} ({priceUSD})
                   </strong>{" "}
@@ -337,8 +339,9 @@ export default function HomePage() {
                   03. 100% Credited
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-white/75">
-                  Work with us within {SITE_CONFIG.auditPricing.creditWindowDays}{" "}
-                  days and 100% of your fee goes straight toward your project.
+                  If we decide to work together within{" "}
+                  {SITE_CONFIG.auditPricing.creditWindowDays} days, 100% of your
+                  audit fee goes straight toward your project.
                 </p>
               </div>
             </div>

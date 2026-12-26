@@ -33,7 +33,7 @@ export function Footer() {
                   href="/services/growth-system"
                   className="transition-colors hover:text-white"
                 >
-                  The Growth System
+                  The Eight-Figure System
                 </Link>
               </li>
               <li>

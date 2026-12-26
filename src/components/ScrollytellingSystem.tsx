@@ -30,41 +30,41 @@ const STAGES: Stage[] = [
   {
     id: 0,
     code: "01",
-    tag: "ACQUISITION",
-    title: "Bring the right buyers to your door every single day.",
-    handwritten: "Not just views, real buyers.",
+    tag: "DISCOVERY",
+    title: "Stop wondering where next month's buyers are coming from.",
+    handwritten: "The right buyers, not random clicks.",
     image: "/images/stage-acquisition.jpg",
-    body: "We bring your content and paid ads together under one roof. We map out your content ideas, write natural scripts in your voice, design creatives, and launch Meta and Google ads alongside organic content and DM flows.",
-    chips: ["Content & Scripts", "Marketing Creatives", "Meta & Google Ads", "Partnerships"],
-    floatingBadgeTitle: "ACQUISITION ENGINE",
-    floatingBadgeValue: "Consistent Daily Buyer Traffic",
-    floatingNote: "Organic stories + targeted ads feeding one clear path.",
+    body: "We shape the stories your ideal customers immediately recognize themselves in, then put them in front of real buyers every single day through Meta, Google, and organic content.",
+    chips: ["Story & Scripts", "Ad Creatives", "Meta & Google Ads", "Organic Reach"],
+    floatingBadgeTitle: "STEP 01 | BEING FOUND",
+    floatingBadgeValue: "Steady Daily Buyer Attention",
+    floatingNote: "People arrive already understanding why your brand matters.",
   },
   {
     id: 1,
     code: "02",
     tag: "CONVERSION",
-    title: "Turn interest into sales even while you sleep.",
-    handwritten: "Just like Chatty and Sarah.",
+    title: "Go on vacation without worrying that sales will stop.",
+    handwritten: "No more lost sales at 11pm.",
     image: "/images/stage-conversion.jpg",
-    body: "The moment someone clicks your ad or sends a message, your AI-powered WhatsApp conversion system steps in. Just like Chatty for Locari and Sarah for Cecile Etoile, it talks naturally with customers, answers questions, guides them to the right offer, closes bookings or orders, and follows up automatically.",
-    chips: ["AI WhatsApp System", "Conversion Website", "Instant Qualification", "Automated Follow-Up"],
-    floatingBadgeTitle: "CONVERSION LAYER",
-    floatingBadgeValue: "24/7 Instant Buyer Response",
-    floatingNote: "Every warm question answered in seconds, zero waiting.",
+    body: "Whether someone reaches out while you are in a meeting or away with family, they feel helped immediately. Depending on your business, we build focused conversion pages or automated sales assistants like Chatty and Sarah that talk naturally, answer doubts, and close bookings or orders for you.",
+    chips: ["Conversion Pages", "Instant Replies", "Smooth Checkout", "Zero Waiting"],
+    floatingBadgeTitle: "STEP 02 | TURNING INTEREST INTO SALES",
+    floatingBadgeValue: "Every Ready Buyer Taken Care Of",
+    floatingNote: "Your business keeps closing even when your phone is away.",
   },
   {
     id: 2,
     code: "03",
-    tag: "RETENTION",
-    title: "Keep every interested lead warm until they are ready to buy.",
-    handwritten: "Where real profit compounds.",
+    tag: "FOLLOW-UP",
+    title: "Turn 'I will get back to you' into loyal repeat buyers.",
+    handwritten: "Where real profit quietly grows.",
     image: "/images/stage-retention.jpg",
-    body: "Many great customers simply need a little more time before saying yes. We install your CRM and automated follow-up sequences so every interested lead stays warm and comes back to buy again.",
-    chips: ["Custom CRM Pipeline", "WhatsApp & Email Follow-Up", "Lead Reactivation", "Repeat Buyers"],
-    floatingBadgeTitle: "RETENTION LOOP",
-    floatingBadgeValue: "Compounding Lifetime Revenue",
-    floatingNote: "Today's audience turns smoothly into next month's sales.",
+    body: "Most good customers do not buy the very first day they see you. Instead of letting them drift away, we put simple, human follow-up in place so your brand stays top of mind until they are ready to pay, and long after their first order.",
+    chips: ["Customer Tracking", "Warm Follow-Up", "Repeat Orders", "Long-Term Trust"],
+    floatingBadgeTitle: "STEP 03 | STAYING IN THEIR LIFE",
+    floatingBadgeValue: "Compounding Repeat Revenue",
+    floatingNote: "Every month builds on top of the people you already met.",
   },
 ];
 
@@ -79,7 +79,6 @@ function VisualViewport({ activeStage }: { activeStage: number }) {
 
   return (
     <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] border border-white/15 bg-[#121212] shadow-2xl sm:aspect-[16/11] lg:aspect-[4/4.6]">
-      {/* Crossfading Full-Bleed Real Photography */}
       <AnimatePresence mode="wait">
         <motion.img
           key={stage.image}
@@ -93,21 +92,18 @@ function VisualViewport({ activeStage }: { activeStage: number }) {
         />
       </AnimatePresence>
 
-      {/* Editorial Dark Gradient Overlay */}
       <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/45 to-black/25" />
 
-      {/* Top Glass Stage Pill */}
       <div className="absolute inset-x-5 top-5 flex items-center justify-between">
         <div className="glass-dark inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold tracking-wider text-white">
           <span className="h-2 w-2 rounded-full bg-[#FF5500]" />
-          STAGE {stage.code} OF 03
+          PART {stage.code} OF 03
         </div>
         <div className="glass-dark flex h-10 w-10 items-center justify-center rounded-full text-[#FF5500]">
           <Icon className="h-5 w-5" />
         </div>
       </div>
 
-      {/* Bottom Floating Glass System Readout */}
       <div className="absolute inset-x-5 bottom-5">
         <AnimatePresence mode="wait">
           <motion.div
@@ -131,7 +127,6 @@ function VisualViewport({ activeStage }: { activeStage: number }) {
               {stage.floatingNote}
             </p>
 
-            {/* Progress Bars */}
             <div className="mt-4 grid grid-cols-3 gap-2">
               {STAGES.map((s) => (
                 <div
@@ -193,19 +188,18 @@ export function ScrollytellingSystem() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#FF5500]">
-              THE GROWTH SYSTEM
+              FLAGSHIP PRODUCT | THE EIGHT-FIGURE SYSTEM
             </p>
             <h2 className="font-display mt-3 text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl">
-              Three connected stages that turn attention into predictable
-              revenue.
+              Three simple shifts that turn daily hustle into steady revenue.
             </h2>
           </div>
           <HandwrittenNote rotate={-1}>
-            Scroll through to see how each stage connects ↓
+            Scroll through to see how each part fits together ↓
           </HandwrittenNote>
         </div>
 
-        {/* Mobile Native App Segmented Stage Switcher (Zero Clipping) */}
+        {/* Mobile Segmented Control */}
         <div className="mt-8 grid grid-cols-3 gap-1.5 rounded-2xl border border-white/10 bg-white/[0.04] p-1.5 lg:hidden">
           {STAGES.map((stage) => (
             <button
@@ -223,14 +217,11 @@ export function ScrollytellingSystem() {
           ))}
         </div>
 
-        {/* Mobile Visual Viewport */}
         <div className="mt-6 lg:hidden">
           <VisualViewport activeStage={activeStage} />
         </div>
 
-        {/* Desktop Scrollytelling Layout */}
         <div className="mt-10 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:items-start">
-          {/* Left Scroll Narrative */}
           <div className="space-y-6 lg:col-span-6 lg:space-y-24 lg:pb-16">
             {STAGES.map((stage, idx) => {
               const isActive = activeStage === idx;
@@ -284,13 +275,12 @@ export function ScrollytellingSystem() {
 
             <div className="pt-2">
               <MagneticButton href="/services/growth-system" variant="primary">
-                Explore The Growth System
-                <ArrowRight className="h-4 w-4" />
+                Explore The Eight-Figure System
+                <ArrowRight className="h-4 w-4 shrink-0" />
               </MagneticButton>
             </div>
           </div>
 
-          {/* Right Pinned Photographic Viewport (Desktop) */}
           <div className="hidden lg:sticky lg:top-28 lg:col-span-6 lg:block">
             <VisualViewport activeStage={activeStage} />
           </div>

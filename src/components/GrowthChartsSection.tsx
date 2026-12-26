@@ -7,19 +7,19 @@ const MONTHS = ["M1", "M2", "M3", "M4", "M5", "M6"];
 
 const RESPONSE_BARS = [
   {
-    label: "Chatty / Sarah AI (Under 5 sec)",
+    label: "Instant Reply (Under 5 sec)",
     percent: 92,
-    value: "3.8x Higher Reply-to-Sale",
+    value: "3.8x More Sales Closed",
     highlight: true,
   },
   {
-    label: "Manual Reply (30 to 60 mins)",
+    label: "Replying 1 Hour Later",
     percent: 44,
-    value: "Warm Interest Drops Fast",
+    value: "Excitement Fades Fast",
     highlight: false,
   },
   {
-    label: "Manual Reply (4+ Hours Later)",
+    label: "Replying 4+ Hours Later",
     percent: 16,
     value: "Buyer Already Moved On",
     highlight: false,
@@ -38,53 +38,52 @@ export function GrowthChartsSection() {
   return (
     <section className="relative bg-[#0A0A0A] py-20 text-white sm:py-28">
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
-        {/* Header */}
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#FF5500]">
-            THE STRATEGY IN NUMBERS
+            WHY IT WORKS
           </p>
           <h2 className="font-display mt-3 text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-white sm:text-5xl">
-            Why connected systems beat one-off campaigns every time.
+            Why some months feel like a rollercoaster, and how to make growth
+            steady.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-white/70">
-            Real growth is measurable. Here is what happens inside your numbers
-            when Acquisition, AI WhatsApp Conversion, and Retention work as one.
+            When you look closely at the numbers, steady revenue is not luck. It
+            is what happens when every part of your buyer's journey supports the
+            next.
           </p>
         </div>
 
-        {/* 3 Marketing Strategy Chart Cards */}
         <div className="mt-12 grid gap-6 lg:grid-cols-12">
-          {/* Chart 1: Compounding Revenue Line Graph (Spans 7 cols on desktop) */}
+          {/* Chart 1: Compounding Revenue Line Graph */}
           <div className="rounded-[1.75rem] border border-white/12 bg-[#111111] p-6 sm:p-8 lg:col-span-7">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#FF5500]">
                   <TrendingUp className="h-4 w-4" />
-                  Revenue Trajectory
+                  Month-Over-Month Revenue
                 </div>
                 <h3 className="font-display mt-2 text-xl font-bold text-white sm:text-2xl">
-                  Ads Alone vs. Full Growth System
+                  One-Off Ads vs. The Eight-Figure System
                 </h3>
               </div>
               <div className="flex items-center gap-4 text-xs">
                 <span className="flex items-center gap-1.5 text-white">
                   <span className="h-2.5 w-2.5 rounded-full bg-[#FF5500]" />
-                  Growth System
+                  Eight-Figure System
                 </span>
                 <span className="flex items-center gap-1.5 text-white/50">
                   <span className="h-2.5 w-2.5 rounded-full bg-white/30" />
-                  Ads Only
+                  Ads Alone
                 </span>
               </div>
             </div>
 
-            {/* Responsive SVG Compounding Chart */}
             <div className="mt-8">
               <svg
                 viewBox="0 0 520 220"
                 className="h-auto w-full overflow-visible"
                 role="img"
-                aria-label="Compounding revenue comparison chart"
+                aria-label="Revenue growth comparison chart"
               >
                 <defs>
                   <linearGradient id="orangeFill" x1="0" y1="0" x2="0" y2="1">
@@ -93,7 +92,6 @@ export function GrowthChartsSection() {
                   </linearGradient>
                 </defs>
 
-                {/* Horizontal Grid Lines */}
                 {[40, 95, 150, 195].map((y) => (
                   <line
                     key={y}
@@ -106,7 +104,6 @@ export function GrowthChartsSection() {
                   />
                 ))}
 
-                {/* Ads-Only Flat/Spiky Baseline */}
                 <motion.path
                   d="M 20 175 L 115 152 L 210 168 L 305 148 L 400 162 L 500 155"
                   fill="none"
@@ -120,7 +117,6 @@ export function GrowthChartsSection() {
                   transition={{ duration: 1.1, ease: "easeOut" }}
                 />
 
-                {/* Growth System Area Fill */}
                 <motion.path
                   d="M 20 175 C 110 165, 190 135, 290 95 C 375 62, 435 38, 500 22 L 500 195 L 20 195 Z"
                   fill="url(#orangeFill)"
@@ -130,7 +126,6 @@ export function GrowthChartsSection() {
                   transition={{ duration: 0.9, delay: 0.25 }}
                 />
 
-                {/* Growth System Compounding Curve */}
                 <motion.path
                   d="M 20 175 C 110 165, 190 135, 290 95 C 375 62, 435 38, 500 22"
                   fill="none"
@@ -143,7 +138,6 @@ export function GrowthChartsSection() {
                   transition={{ duration: 1.2, ease: "easeOut" }}
                 />
 
-                {/* Highlight End Dot */}
                 <motion.circle
                   cx="500"
                   cy="22"
@@ -157,7 +151,6 @@ export function GrowthChartsSection() {
                   transition={{ delay: 1.0, duration: 0.3 }}
                 />
 
-                {/* Month Labels */}
                 {MONTHS.map((m, idx) => (
                   <text
                     key={m}
@@ -175,22 +168,21 @@ export function GrowthChartsSection() {
             </div>
 
             <p className="mt-5 text-sm leading-relaxed text-white/65">
-              Ads alone reset to zero every time you pause. When CRM follow-up
-              and AI WhatsApp conversion capture every warm lead, each month
-              builds on top of the last.
+              One-off ads reset the moment you pause them. When every interested
+              person is answered quickly and followed up with naturally, each
+              month builds right on top of the last.
             </p>
           </div>
 
-          {/* Right Column: 2 Stacked Strategy Metric Charts (Spans 5 cols on desktop) */}
+          {/* Right Column Charts */}
           <div className="grid gap-6 lg:col-span-5">
-            {/* Chart 2: WhatsApp Response Speed (Chatty & Sarah) */}
             <div className="rounded-[1.75rem] border border-white/12 bg-[#111111] p-6 sm:p-7">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#FF5500]">
                 <Zap className="h-4 w-4" />
-                Chatty &amp; Sarah Speed Impact
+                Speed To Buyer
               </div>
               <h3 className="font-display mt-2 text-lg font-bold text-white sm:text-xl">
-                Reply Speed vs. Conversion Rate
+                What happens while a customer waits
               </h3>
 
               <div className="mt-5 space-y-4">
@@ -232,7 +224,6 @@ export function GrowthChartsSection() {
               </div>
             </div>
 
-            {/* Chart 3: Organic Branded Media Flywheel (Locari & The City) */}
             <div className="rounded-[1.75rem] border border-white/12 bg-[#111111] p-6 sm:p-7">
               <div className="flex items-center justify-between gap-2">
                 <div>
@@ -241,7 +232,7 @@ export function GrowthChartsSection() {
                     Locari &amp; Theecittii
                   </div>
                   <h3 className="font-display mt-1.5 text-lg font-bold text-white sm:text-xl">
-                    Organic Media Growth Curve
+                    Stories That Keep Bringing Buyers Back
                   </h3>
                 </div>
                 <span className="rounded-full bg-[#FF5500]/15 px-3 py-1 text-xs font-bold text-[#FF5500]">

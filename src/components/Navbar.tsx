@@ -10,8 +10,8 @@ import { BrandLogo } from "./BrandLogo";
 const SERVICE_LINKS = [
   {
     href: "/services/growth-system",
-    label: "The Growth System",
-    desc: "Acquisition, Conversion and Retention as one engine",
+    label: "The Eight-Figure System",
+    desc: "Our flagship product for steady buyers, sales & follow-up",
   },
   {
     href: "/services/campaigns",

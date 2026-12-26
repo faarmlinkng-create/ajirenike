@@ -67,7 +67,7 @@ const REVENUE_OPTIONS: Record<CurrencyCode, string[]> = {
 const SERVICE_OPTIONS = [
   {
     value: "growth-system",
-    label: "The Growth System (Acquisition + Conversion + Retention)",
+    label: "The Eight-Figure System (Flagship Product)",
   },
   {
     value: "campaigns",
