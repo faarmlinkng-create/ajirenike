@@ -205,17 +205,17 @@ export function ScrollytellingSystem() {
           </HandwrittenNote>
         </div>
 
-        {/* Mobile Quick Stage Switcher */}
-        <div className="mt-8 flex gap-2 overflow-x-auto pb-1 no-scrollbar lg:hidden">
+        {/* Mobile Native App Segmented Stage Switcher (Zero Clipping) */}
+        <div className="mt-8 grid grid-cols-3 gap-1.5 rounded-2xl border border-white/10 bg-white/[0.04] p-1.5 lg:hidden">
           {STAGES.map((stage) => (
             <button
               key={stage.id}
               type="button"
               onClick={() => setActiveStage(stage.id)}
-              className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+              className={`rounded-xl px-2 py-2.5 text-center text-[11px] font-bold tracking-wide transition-colors ${
                 activeStage === stage.id
-                  ? "bg-[#FF5500] text-white"
-                  : "border border-white/15 bg-white/5 text-white/75"
+                  ? "bg-[#FF5500] text-white shadow-sm"
+                  : "text-white/70 hover:text-white"
               }`}
             >
               {stage.code} {stage.tag}

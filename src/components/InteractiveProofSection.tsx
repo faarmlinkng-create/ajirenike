@@ -80,23 +80,25 @@ export function InteractiveProofSection() {
                 className="overflow-hidden rounded-[2rem] border border-white/15 bg-[#121212]"
               >
                 {/* Photographic Header */}
-                <div className="relative h-60 w-full overflow-hidden sm:h-72">
+                <div className="relative flex min-h-[300px] w-full flex-col justify-between overflow-hidden p-6 sm:min-h-[320px] sm:p-8">
                   <img
                     src={activeStudy.image}
                     alt={activeStudy.brand}
-                    className="h-full w-full object-cover"
+                    className="absolute inset-0 h-full w-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-black/35 to-transparent" />
-                  <div className="absolute left-6 top-6 flex flex-wrap items-center gap-3">
-                    <span className="rounded-full bg-[#FF5500] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/55 to-black/35" />
+
+                  <div className="relative z-10 flex flex-wrap items-center gap-3">
+                    <span className="rounded-full bg-[#FF5500] px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white">
                       {activeStudy.metric}
                     </span>
                   </div>
-                  <div className="absolute bottom-5 left-6 right-6">
+
+                  <div className="relative z-10 mt-10">
                     <p className="font-hand text-2xl text-[#FF5500]">
                       {activeStudy.accentNote}
                     </p>
-                    <h3 className="font-display mt-1 text-2xl font-bold leading-tight text-white sm:text-3xl">
+                    <h3 className="font-display mt-1.5 text-2xl font-bold leading-tight text-white sm:text-3xl">
                       {activeStudy.headline}
                     </h3>
                   </div>

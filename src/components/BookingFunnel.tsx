@@ -913,7 +913,10 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
               </div>
               <div>
                 <p className="text-white/50">Focus Area</p>
-                <p className="mt-1 font-bold text-white">{serviceInterest}</p>
+                <p className="mt-1 font-bold text-white">
+                  {SERVICE_OPTIONS.find((s) => s.value === serviceInterest)
+                    ?.label.split(" (")[0] || serviceInterest}
+                </p>
               </div>
             </div>
 
