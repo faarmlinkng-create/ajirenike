@@ -16,7 +16,7 @@ import {
   HandwrittenUnderline,
 } from "@/components/HandwrittenNote";
 import { BrandLogoStrip } from "@/components/BrandLogoStrip";
-import { ScrollytellingSystem } from "@/components/ScrollytellingSystem";
+import { CoffeeScrollJourney } from "@/components/CoffeeScrollJourney";
 import { GrowthChartsSection } from "@/components/GrowthChartsSection";
 import { ClientReviewsSection } from "@/components/ClientReviewsSection";
 
@@ -160,9 +160,9 @@ export default function HomePage() {
       <BrandLogoStrip />
 
       {/* =========================================================
-          SECTION 3: 8FS SCROLL-SCRUBBED VISUAL WALKTHROUGH (DARK)
+          SECTION 3: COFFEE-STYLE 4-STAGE SCROLL TRANSFORMATION
          ========================================================= */}
-      <ScrollytellingSystem />
+      <CoffeeScrollJourney />
 
       {/* =========================================================
           SECTION 5: CLIENT RESULTS & FOUNDER REVIEWS (WHITE)
