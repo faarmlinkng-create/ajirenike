@@ -5,13 +5,13 @@ export const SITE_CONFIG = {
   handle: "@bajirenike",
   email: "hello@bajirenike.com",
   location: "Global",
-  // Paid Growth Audit pricing (easily editable here or via env vars)
+  // Paid Strategy Session pricing (₦50,000 / $35 USD)
   auditPricing: {
-    NGN: Number(process.env.NEXT_PUBLIC_AUDIT_PRICE_NGN || 150000),
-    USD: Number(process.env.NEXT_PUBLIC_AUDIT_PRICE_USD || 100),
+    NGN: Number(process.env.NEXT_PUBLIC_AUDIT_PRICE_NGN || 50000),
+    USD: Number(process.env.NEXT_PUBLIC_AUDIT_PRICE_USD || 35),
     creditWindowDays: 14,
   },
-  // Minimum monthly marketing budget to auto-qualify for the Paid Growth Audit
+  // Minimum monthly marketing budget to auto-qualify
   qualification: {
     minMonthlyMarketingBudgetNGN: 500000,
     minMonthlyMarketingBudgetUSD: 350,

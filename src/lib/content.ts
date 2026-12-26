@@ -334,50 +334,200 @@ export interface CaseStudy {
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
+    id: "leaddyamond",
+    brand: "LeadDyamond",
+    category: "Client Case Study | Marketing Strategy & Growth",
+    metric: "₦500M+ Revenue | 30,000+ Customers",
+    image: "/images/case-agri.jpg",
+    headline:
+      "Scaling LeadDyamond to over 500 million naira in revenue and 30,000 paying customers.",
+    story:
+      "We worked closely with LeadDyamond to sharpen their positioning, rebuild how buyers discovered and trusted the brand, and install a repeatable conversion and follow-up flow that generated around ₦500 million in revenue and 30,000 customers.",
+    whatWeBuilt: [
+      "Full marketing strategy and positioning overhaul",
+      "Consistent paid and organic customer acquisition",
+      "Conversion and repeat-buyer follow-up system",
+    ],
+    accentNote: "₦500M+ in real revenue.",
+    fullStory: {
+      contextTitle: "Scaling demand without burning ad spend",
+      contextParagraphs: [
+        "LeadDyamond had real ambition and a product people wanted, but turning attention into consistent, large-scale revenue required a connected strategy from the first impression to the final sale.",
+        "Instead of chasing isolated campaigns, we redesigned how the brand spoke to buyers and built a repeatable path that could handle tens of thousands of customers.",
+      ],
+      solutionTitle: "Connecting story, acquisition, and conversion at scale",
+      solutionParagraphs: [
+        "We aligned the messaging, creatives, paid acquisition, and conversion flow into one disciplined engine. As a result, LeadDyamond scaled to approximately ₦500 million in revenue and 30,000 customers.",
+      ],
+      architectureSteps: [
+        {
+          step: "01",
+          title: "Sharp Positioning & Creative Angles",
+          detail:
+            "Rebuilt the core messaging so prospective buyers immediately saw the value and trusted the brand.",
+        },
+        {
+          step: "02",
+          title: "High-Volume Acquisition",
+          detail:
+            "Structured paid and organic campaigns to bring qualified buyers in consistently every week.",
+        },
+        {
+          step: "03",
+          title: "Conversion & Retention Flow",
+          detail:
+            "Made buying smooth and kept warm prospects engaged until they converted into paying customers.",
+        },
+      ],
+      results: [
+        { stat: "₦500M+", label: "Revenue generated" },
+        { stat: "30,000+", label: "Customers acquired" },
+        { stat: "Repeatable", label: "Scalable growth system" },
+      ],
+    },
+  },
+  {
+    id: "adeyemi-homes",
+    brand: "Adeyemi Homes & Properties",
+    category: "Client Case Study | High-Ticket Real Estate",
+    metric: "₦75M Property Sold",
+    image: "/images/case-locari.jpg",
+    headline:
+      "Positioning and selling a 75 million naira property to serious high-intent buyers.",
+    story:
+      "High-ticket real estate does not sell from noisy generic listings. For Adeyemi Homes & Properties, we crafted a story-led campaign focused on buyer trust and clear qualification, resulting in the sale of a ₦75 million property.",
+    whatWeBuilt: [
+      "High-ticket real estate campaign positioning",
+      "Targeted buyer acquisition and qualification",
+      "Trust-first presentation for serious investors",
+    ],
+    accentNote: "₦75M high-ticket closing.",
+    fullStory: {
+      contextTitle: "Selling high-ticket real estate without wasting time on window shoppers",
+      contextParagraphs: [
+        "When you are selling a ₦75 million property, getting hundreds of unqualified comments does not help. You need the exact buyer who has the capacity and trust to close.",
+        "For Adeyemi Homes & Properties, we stepped away from generic listing ads and built a clear, trustworthy narrative tailored to serious property buyers.",
+      ],
+      solutionTitle: "Trust-led storytelling that attracts ready buyers",
+      solutionParagraphs: [
+        "By combining sharp targeting with a grounded presentation of the property's real value, we brought serious buyers to the table and closed the ₦75 million sale.",
+      ],
+      architectureSteps: [
+        {
+          step: "01",
+          title: "Investor-Grade Framing",
+          detail:
+            "Presented the property around lifestyle, security, and long-term value rather than plain specs.",
+        },
+        {
+          step: "02",
+          title: "Focused Audience Reach",
+          detail:
+            "Put the campaign directly in front of high-intent buyers capable of a ₦75M transaction.",
+        },
+        {
+          step: "03",
+          title: "Clean Buyer Qualification",
+          detail:
+            "Filtered serious inquiries so the sales team spent time only with ready buyers.",
+        },
+      ],
+      results: [
+        { stat: "₦75M", label: "Property sold" },
+        { stat: "High-Intent", label: "Qualified buyer leads" },
+        { stat: "Trust-First", label: "Story-driven real estate marketing" },
+      ],
+    },
+  },
+  {
+    id: "soya-plus",
+    brand: "Soya Plus",
+    category: "Client Case Study | Consumer Sales & Growth",
+    metric: "₦1M+ Sales | Hundreds of Customers",
+    image: "/images/service-campaigns.jpg",
+    headline:
+      "Bringing in hundreds of paying customers and over ₦1 million in direct sales for Soya Plus.",
+    story:
+      "For Soya Plus, we focused on making the everyday benefit immediately clear to buyers and smoothing out the path from seeing the product to placing an order, driving hundreds of customers and over ₦1 million in sales.",
+    whatWeBuilt: [
+      "Relatable consumer storytelling and creatives",
+      "Direct-response acquisition campaigns",
+      "Frictionless ordering and customer follow-up",
+    ],
+    accentNote: "Hundreds of paying buyers.",
+    fullStory: {
+      contextTitle: "Turning everyday consumer interest into fast orders",
+      contextParagraphs: [
+        "Consumer brands win when buyers immediately understand why the product belongs in their home and can order in seconds without confusion.",
+      ],
+      solutionTitle: "Clear offer, clear story, fast conversion",
+      solutionParagraphs: [
+        "We structured Soya Plus's messaging and campaigns around real everyday benefits, generating hundreds of paying customers and over ₦1 million in direct sales.",
+      ],
+      architectureSteps: [
+        {
+          step: "01",
+          title: "Everyday Relatable Creatives",
+          detail: "Showed the real product benefit in plain, warm language.",
+        },
+        {
+          step: "02",
+          title: "Direct Customer Acquisition",
+          detail: "Reached ready-to-buy households consistently.",
+        },
+        {
+          step: "03",
+          title: "Simple Order Flow",
+          detail: "Made ordering effortless so interest turned straight into sales.",
+        },
+      ],
+      results: [
+        { stat: "₦1M+", label: "Direct sales generated" },
+        { stat: "Hundreds", label: "Paying customers acquired" },
+        { stat: "Fast", label: "Simple path from ad to order" },
+      ],
+    },
+  },
+  {
     id: "locari",
     brand: "Locari & Theecittii",
-    category: "Real Estate Platform | Owned Media & Discovery",
+    category: "Built Product | Real Estate & Owned Media",
     metric: "100,000+ Organic YouTube Views",
-    image: "/images/case-locari.jpg",
+    image: "/images/service-media.jpg",
     headline:
       "How telling real city stories turned into an organic customer engine for Locari.",
     story:
-      "While building Locari, we realized many people looking for an apartment were not ready to move that exact week. Instead of losing them, we launched Theecittii, a media brand telling real stories about neighborhoods and city life, naturally sponsored by Locari. It crossed 100,000+ organic views on YouTube alone and grew strongly on Instagram, bringing warm renters straight back to Locari.",
+      "While building Locari, we realized many people looking for an apartment were not ready to move that exact week. Instead of losing them, we launched Theecittii, a media brand telling real stories about neighborhoods and city life, naturally sponsored by Locari. It crossed 100,000+ organic views on YouTube alone and grew strongly on Instagram.",
     whatWeBuilt: [
       "Locari real estate platform with live virtual inspections",
       "Theecittii organic media brand on YouTube and Instagram",
       "Natural story-to-customer discovery bridge",
     ],
-    accentNote: "Built in public with real skin in the game.",
+    accentNote: "100k+ organic YouTube views.",
     fullStory: {
       contextTitle: "How Theecittii was born inside Locari",
       contextParagraphs: [
-        "Locari helps people find verified apartments and do live virtual inspections without the usual stress. As people started discovering us, I noticed something simple. Some found an apartment right away, while many others were still planning a move two or three months later.",
-        "If all we posted were house listings, those future renters had no reason to stay connected once they closed the page. I wanted Locari to stay warmly in their life until the exact day they were ready.",
+        "Locari helps people find verified apartments and do live virtual inspections without the usual stress. Many people discovering us were planning a move two or three months later, and we did not want to lose them once they left our page.",
       ],
       solutionTitle: "Building a story channel people genuinely wanted to watch",
       solutionParagraphs: [
-        "So I launched Theecittii, a standalone media brand telling real, enjoyable stories about city life and neighborhoods, with each episode naturally sponsored by Locari as their housing partner.",
-        "Before Locari's main page even reached 100,000 views, Theecittii crossed 100,000+ organic views on YouTube alone and built real traction on Instagram. Every time someone watched a story, it brought warm trust straight back to Locari.",
+        "We launched Theecittii as a standalone media brand telling real stories about city life, naturally sponsored by Locari. It crossed 100,000+ organic views on YouTube alone and built strong Instagram traction, sending warm renters back to Locari every week.",
       ],
       architectureSteps: [
         {
           step: "01",
           title: "Stories People Actually Enjoy",
-          detail:
-            "Real YouTube episodes and Instagram clips about city living that people watch and share on their own.",
+          detail: "YouTube episodes and Instagram clips about real city living.",
         },
         {
           step: "02",
           title: "Warm, Natural Sponsorship",
-          detail:
-            "Every story introduces Locari naturally as the housing partner without feeling like a loud commercial.",
+          detail: "Introduces Locari naturally as the trusted housing partner.",
         },
         {
           step: "03",
           title: "Effortless Next Step",
-          detail:
-            "Viewers who are ready for an apartment step straight into Locari to browse real videos and book a live virtual tour.",
+          detail: "Warm viewers step straight into Locari to book live virtual tours.",
         },
       ],
       results: [
@@ -388,110 +538,100 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
   },
   {
-    id: "chatty-sarah",
-    brand: "Chatty & Sarah",
-    category: "Automated Customer Conversion & Follow-Up",
-    metric: "Under 5-Second Customer Replies",
+    id: "chatty",
+    brand: "Chatty (Built for Locari)",
+    category: "Custom Conversion System | Real Estate",
+    metric: "24/7 Virtual Tours & Escrow",
     image: "/images/case-chati.jpg",
     headline:
-      "Helping businesses keep selling and replying warmly even when the founder is away.",
+      "Custom WhatsApp conversion system built for Locari renters and landlords.",
     story:
-      "Too many businesses lose good buyers simply because nobody was free to reply in time. We built Chatty for Locari so renters can browse real homes, book live virtual tours, and pay smoothly without waiting on anyone. Then we built Sarah for Cecile Etoile skincare to greet buyers in seconds, guide them to the right routine, answer questions naturally, take orders, and follow up automatically.",
+      "Built specifically for Locari, Chatty lets renters search verified apartments, watch walkthrough videos, book live virtual inspections, and pay safely via Paystack escrow inside WhatsApp while landlords receive automated payouts.",
     whatWeBuilt: [
-      "Chatty: instant apartment discovery, live virtual tours & escrow payments for Locari",
-      "Sarah: personal skin routine guidance, FAQ answers & order taking for Cecile Etoile",
-      "Warm automated follow-up so interested buyers never slip away",
+      "Guided apartment search and walkthrough video viewing",
+      "Automated live virtual tour scheduling",
+      "Paystack escrow and automated landlord payouts",
     ],
-    accentNote: "Sales keep moving even on vacation.",
+    accentNote: "Custom-built for real estate.",
     fullStory: {
-      contextTitle: "Why we built Chatty and Sarah",
+      contextTitle: "Removing friction from apartment hunting",
       contextParagraphs: [
-        "Almost every founder I know has lived this moment. You are finally taking a break, or you are stuck in a long meeting, and someone messages ready to buy. Four hours later you reply, and they have already gone quiet.",
-        "People do not want a cold robot menu. They just want to feel heard, get straight answers, and buy without friction. So we built two real conversion products to solve that exact feeling.",
+        "Renters hate waiting hours for replies or paying for fake listings. We built Chatty inside Locari so the entire discovery, virtual inspection, and payment experience happens smoothly inside WhatsApp.",
       ],
-      solutionTitle: "Two products built around how real customers talk",
+      solutionTitle: "End-to-end automated real estate conversion",
       solutionParagraphs: [
-        "For real estate, we built Chatty inside Locari. Renters chat naturally to find verified apartments, watch real walkthrough videos, book live virtual inspections, and pay safely while landlords receive automated payouts.",
-        "For skincare e-commerce, we built Sarah for Cecile Etoile Paris (Nigeria). Sarah greets buyers in seconds, walks them through a quick personal skin check, answers product questions mid-conversation, takes their order, and checks back in naturally so customers feel cared for.",
+        "Chatty greets renters in seconds, matches them to real verified apartments, schedules live virtual tours with anti-double-booking protection, and handles secure payments and payouts.",
       ],
       architectureSteps: [
         {
           step: "01",
-          title: "Warm Reply In Seconds",
-          detail:
-            "Every customer is greeted immediately in natural everyday language, whether it is noon or midnight.",
+          title: "Instant Apartment Matching",
+          detail: "Renters search by area and budget right inside WhatsApp.",
         },
         {
           step: "02",
-          title: "Real Guidance, Not Pushy Scripts",
-          detail:
-            "Matches renters to real homes (Chatty) or helps skincare buyers pick the exact routine for their skin (Sarah).",
+          title: "Live Virtual Tour Booking",
+          detail: "Automated calendar slots and reminders for renters and listers.",
         },
         {
           step: "03",
-          title: "Smooth Checkout & Human Follow-Up",
-          detail:
-            "Handles bookings, payments, and gentle follow-ups automatically so founders can step away without losing sales.",
+          title: "Escrow & Automated Payouts",
+          detail: "Safe Paystack checkout with post-tour confirmation.",
         },
       ],
       results: [
-        { stat: "< 5 sec", label: "Average reply time to new buyers" },
-        { stat: "24/7", label: "Sales & follow-up without burnout" },
-        { stat: "2 Sectors", label: "Proven in real estate & e-commerce" },
+        { stat: "< 5 sec", label: "Instant renter response" },
+        { stat: "24/7", label: "Automated tour bookings" },
+        { stat: "100%", label: "Built custom for Locari" },
       ],
     },
   },
   {
-    id: "multi-industry-growth",
-    brand: "Agri-Business & Multi-Industry Clients",
-    category: "The Eight-Figure System | Strategy & Growth",
-    metric: "₦2B+ Revenue | 70,000+ Customers",
-    image: "/images/case-agri.jpg",
+    id: "sarah",
+    brand: "Sarah (Built for Cecile Etoile)",
+    category: "Custom Conversion System | Skincare E-Commerce",
+    metric: "AI Skin Diagnostics & Sales",
+    image: "/images/stage-conversion.jpg",
     headline:
-      "Helping real businesses across industries turn unpredictable months into steady growth.",
+      "Custom AI WhatsApp sales assistant built for Cecile Etoile skincare.",
     story:
-      "Across agri-business, real estate, consumer brands, and service businesses, the breakthrough never came from one lucky post. Once we sharpened the story, aligned Meta and Google ads with real buyer needs, made buying effortless, and put simple follow-up in place, brands generated over ₦2B+ in combined revenue and 70,000+ customers.",
+      "Built specifically for Cecile Etoile Paris (Nigeria), Sarah greets skincare buyers in seconds, runs a personal skin diagnostic inside WhatsApp, answers product questions naturally mid-conversation, takes orders, and follows up automatically.",
     whatWeBuilt: [
-      "Clear offer storytelling and relatable ad creatives",
-      "Steady Meta and Google acquisition paired with organic reach",
-      "Simple conversion flows and repeat-customer follow-up",
+      "Personal WhatsApp skin diagnostic and routine matching",
+      "Mid-conversation product FAQ answering",
+      "Automated order taking and customer follow-up",
     ],
-    accentNote: "Works from Lagos to London.",
+    accentNote: "Custom-built for skincare.",
     fullStory: {
-      contextTitle: "What driving ₦2B+ in client revenue actually taught me",
+      contextTitle: "Scaling personal skincare consultations without burnout",
       contextParagraphs: [
-        "Whether I was working with an agri-business, a retail brand, or a service founder, the story was almost always the same. They had a genuinely good product, yet every month felt like pushing a heavy car uphill from scratch.",
-        "Once we stopped treating ads, content, sales conversations, and follow-up like separate islands and connected them around the buyer's real life, growth became calm and repeatable.",
+        "Skincare customers always have personal questions before buying. Waiting hours for a human rep caused warm buyers to drop off.",
       ],
-      solutionTitle: "One grounded playbook shaped around each business",
+      solutionTitle: "A warm, personal skincare consultant available 24/7",
       solutionParagraphs: [
-        "We start by listening to how real customers talk, then we rebuild the story, the creatives, the ads, the conversion experience, and the follow-up around them.",
-        "That exact approach has helped brands across multiple industries generate over ₦2B+ in revenue and acquire more than 70,000 customers.",
+        "We built Sarah for Cecile Etoile to run personal skin checks, recommend the exact routine, answer real buyer questions mid-chat, take orders, and follow up warmly.",
       ],
       architectureSteps: [
         {
           step: "01",
-          title: "Story That Mirrors The Buyer",
-          detail:
-            "Plain, warm messaging and creatives that make the right person think, 'This is literally what I need.'",
+          title: "Personal Skin Diagnostic",
+          detail: "Asks the right skin questions naturally to recommend the best routine.",
         },
         {
           step: "02",
-          title: "Consistent Daily Discovery",
-          detail:
-            "Structured Meta and Google ads working alongside organic storytelling so new buyers show up every week.",
+          title: "Smart FAQ Interception",
+          detail: "Answers ingredients, pricing, and delivery questions without losing the sale.",
         },
         {
           step: "03",
-          title: "Effortless Buying & Follow-Up",
-          detail:
-            "Fast responses, clear pages, and natural follow-up that turns first-time interest into repeat customers.",
+          title: "Ordering & Re-Engagement",
+          detail: "Captures orders and follows up so buyers come back for refills.",
         },
       ],
       results: [
-        { stat: "₦2B+", label: "Combined client revenue driven" },
-        { stat: "70,000+", label: "Customers acquired across industries" },
-        { stat: "Steady", label: "Month-over-month compounding growth" },
+        { stat: "< 5 sec", label: "Reply speed to skincare buyers" },
+        { stat: "24/7", label: "Personal consultations & orders" },
+        { stat: "100%", label: "Built custom for Cecile Etoile" },
       ],
     },
   },

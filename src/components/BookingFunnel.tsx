@@ -740,7 +740,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
               <div className="flex flex-wrap items-baseline justify-between gap-4">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF5500]">
-                    60-MINUTE PAID GROWTH AUDIT
+                    90-DAY GROWTH STRATEGY SESSION
                   </p>
                   <p className="font-display mt-1 text-3xl font-bold text-[#0A0A0A] sm:text-4xl">
                     {formatCurrency(auditPrice, currency)}
@@ -753,6 +753,12 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
                   <p className="mt-0.5">Toggle ₦ / $ at the top</p>
                 </div>
               </div>
+
+              <ul className="mt-4 space-y-1.5 text-xs font-medium text-[#262626] sm:text-sm">
+                <li>• 60-Minute Live 1-on-1 Strategy Call</li>
+                <li>• Custom 90-Day Growth Map (PDF)</li>
+                <li>• Do-It-Yourself Execution Guide (PDF)</li>
+              </ul>
 
               <div className="mt-5 flex items-start gap-3 rounded-xl border border-[#0A0A0A]/10 bg-white p-4 text-xs leading-relaxed text-[#262626] sm:text-sm">
                 <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#FF5500]" />

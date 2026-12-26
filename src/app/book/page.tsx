@@ -29,16 +29,18 @@ export default async function BookPage({
             Work With Ajirenike
           </p>
           <h1 className="font-display mt-3 text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl">
-            Apply for a 60-Minute Paid Growth Audit.
+            Apply for the 90-Day Growth Strategy Session.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
-            Share a few quick details about your business so we can make every
-            minute count. Qualified brands unlock the audit checkout and
-            calendar right away, and 100% of your fee is credited if we work
-            together.
+            We select who gets on our calendar so every session delivers real
+            value. Qualified founders unlock the{" "}
+            <strong className="text-white">₦50,000 ($35) Strategy Session</strong>{" "}
+            including your 60-minute live call, custom 90-Day Growth Map PDF,
+            and Do-It-Yourself Execution Guide PDF (100% credited if we work
+            together).
           </p>
           <HandwrittenNote className="mt-3" rotate={-1}>
-            Minimum ₦500k monthly marketing budget to qualify.
+            Upfront transparency: ₦50,000 ($35) session fee for qualified brands.
           </HandwrittenNote>
         </div>
       </section>

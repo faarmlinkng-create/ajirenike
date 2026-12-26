@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { ScrollProgressRail } from "@/components/ScrollProgressRail";
 
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
@@ -44,6 +45,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen bg-[#0A0A0A] text-[#FAFAFA] antialiased">
         <SmoothScrollProvider>
+          <ScrollProgressRail />
           <Navbar />
           <main>{children}</main>
           <Footer />
