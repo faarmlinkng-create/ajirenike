@@ -33,14 +33,11 @@ export default async function BookPage({
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
             I only work with 5 brands every month so I can give you real 1-on-1
-            attention. Qualified founders unlock my{" "}
-            <strong className="text-white">₦50,000 ($35) Strategy Session</strong>{" "}
-            including our 60-minute live call, custom 90-Day Growth Map PDF, and
-            Do-It-Yourself Execution Guide PDF (100% credited if we work
-            together).
+            attention. Tell me about your business below so we can see how I can
+            help you grow.
           </p>
           <HandwrittenNote className="mt-3" rotate={-1}>
-            Upfront transparency: ₦50,000 ($35) session fee for qualified brands.
+            Takes about 2 minutes. Tell me where you want to go.
           </HandwrittenNote>
         </div>
       </section>

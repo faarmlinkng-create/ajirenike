@@ -58,6 +58,15 @@ const STEPS: StepItem[] = [
     outcome: "Compounding repeat revenue (₦2B+ proven)",
     caption: "Warm follow-up loop -> buyers keep coming back",
   },
+  {
+    number: "05",
+    tag: "THE COMPLETE 8FS FLOW",
+    title: "Watch the whole Eight-Figure System work in one shot.",
+    story:
+      "This is how every piece connects from start to finish: your irresistible offer meets steady storytelling and ads, flows straight into 24/7 AI sales, and loops back through warm retention so your brand grows calmly while you live your life.",
+    outcome: "Start-to-finish automated growth system",
+    caption: "Offer -> Discovery -> 24/7 Sales -> Repeat Buyers (One Connected System)",
+  },
 ];
 
 function HandDrawnSketch({
@@ -481,102 +490,213 @@ function HandDrawnSketch({
   }
 
   // STEP 04: Circular Retention Loop + Upward Compounding Curve
+  if (stepIndex === 3) {
+    return (
+      <svg
+        key={`sketch-3-${drawKey}`}
+        viewBox="0 0 460 250"
+        className="h-auto w-full"
+        fill="none"
+        role="img"
+        aria-label="Hand-drawn sketch of Retention and Repeat Revenue Loop"
+      >
+        <motion.path
+          d="M 135 58 C 188 54, 224 90, 220 138 C 216 186, 174 214, 124 210 C 74 206, 44 166, 50 120 C 56 80, 88 60, 128 58"
+          stroke="#FF5500"
+          strokeWidth="3"
+          strokeLinecap="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 1.0 }}
+        />
+        <motion.path
+          d="M 118 48 L 132 58 L 118 68"
+          stroke="#FF5500"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.25, delay: 0.95 }}
+        />
+        <motion.text
+          x="135"
+          y="124"
+          fill="#FFFFFF"
+          fontSize="18"
+          textAnchor="middle"
+          className="font-hand"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.6 }}
+        >
+          Follow-Up Loop
+        </motion.text>
+        <motion.text
+          x="135"
+          y="146"
+          fill="#FF8C52"
+          fontSize="14"
+          textAnchor="middle"
+          className="font-hand"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.85 }}
+        >
+          Day 1 -&gt; Day 7 -&gt; Day 30
+        </motion.text>
+
+        <motion.path
+          d="M 264 196 L 428 196"
+          stroke="rgba(255,255,255,0.4)"
+          strokeWidth="2"
+          strokeLinecap="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.4, delay: 1.15 }}
+        />
+        <motion.path
+          d="M 264 196 L 264 62"
+          stroke="rgba(255,255,255,0.4)"
+          strokeWidth="2"
+          strokeLinecap="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.4, delay: 1.15 }}
+        />
+        <motion.path
+          d="M 272 184 C 310 176, 344 146, 376 108 C 396 84, 412 68, 426 56"
+          stroke="#FF5500"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.85, delay: 1.45 }}
+        />
+        <motion.text
+          x="354"
+          y="46"
+          fill="#FFFFFF"
+          fontSize="17"
+          textAnchor="middle"
+          className="font-hand"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2.15 }}
+        >
+          Repeat Buyers = Steady Growth
+        </motion.text>
+      </svg>
+    );
+  }
+
+  // STEP 05: Complete Start-to-Finish One-Shot 8FS Master Blueprint
+  const nodes = [
+    { x: 56, label: "01 Offer", sub: "Psychology" },
+    { x: 168, label: "02 Story", sub: "Ads & Media" },
+    { x: 280, label: "03 Sales", sub: "24/7 AI Chat" },
+    { x: 392, label: "04 Retain", sub: "Repeat Buy" },
+  ];
   return (
     <svg
-      key={`sketch-3-${drawKey}`}
+      key={`sketch-4-${drawKey}`}
       viewBox="0 0 460 250"
       className="h-auto w-full"
       fill="none"
       role="img"
-      aria-label="Hand-drawn sketch of Retention and Repeat Revenue Loop"
+      aria-label="Complete hand-drawn 8-Figure System flow from start to finish"
     >
-      {/* Circular Hand-Drawn Loop */}
-      <motion.path
-        d="M 135 58 C 188 54, 224 90, 220 138 C 216 186, 174 214, 124 210 C 74 206, 44 166, 50 120 C 56 80, 88 60, 128 58"
-        stroke="#FF5500"
-        strokeWidth="3"
-        strokeLinecap="round"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 1.0 }}
-      />
-      <motion.path
-        d="M 118 48 L 132 58 L 118 68"
-        stroke="#FF5500"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 0.25, delay: 0.95 }}
-      />
+      {/* Top Handwritten Title */}
       <motion.text
-        x="135"
-        y="124"
-        fill="#FFFFFF"
-        fontSize="18"
+        x="230"
+        y="34"
+        fill="#FF5500"
+        fontSize="20"
         textAnchor="middle"
         className="font-hand"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 0.6 }}
+        transition={{ duration: 0.35 }}
       >
-        Follow-Up Loop
-      </motion.text>
-      <motion.text
-        x="135"
-        y="146"
-        fill="#FF8C52"
-        fontSize="14"
-        textAnchor="middle"
-        className="font-hand"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.85 }}
-      >
-        Day 1 -&gt; Day 7 -&gt; Day 30
+        The Full 8-Figure System (Start to Finish)
       </motion.text>
 
-      {/* Upward Compounding Sketch Graph */}
+      {/* 4 Connected Boxes + Arrows */}
+      {nodes.map((node, idx) => (
+        <g key={node.label}>
+          <motion.path
+            d={`M ${node.x - 42} 76 L ${node.x + 42} 74 L ${node.x + 44} 138 L ${node.x - 44} 140 Z`}
+            stroke={idx === 3 ? "#FF5500" : "#FFFFFF"}
+            strokeWidth={idx === 3 ? "2.8" : "2.2"}
+            strokeLinecap="round"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 0.4, delay: idx * 0.35 }}
+          />
+          <motion.text
+            x={node.x}
+            y="102"
+            fill="#FFFFFF"
+            fontSize="15"
+            textAnchor="middle"
+            className="font-hand"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: idx * 0.35 + 0.2 }}
+          >
+            {node.label}
+          </motion.text>
+          <motion.text
+            x={node.x}
+            y="124"
+            fill="#FF8C52"
+            fontSize="13"
+            textAnchor="middle"
+            className="font-hand"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: idx * 0.35 + 0.3 }}
+          >
+            {node.sub}
+          </motion.text>
+
+          {idx < 3 && (
+            <motion.path
+              d={`M ${node.x + 48} 107 L ${node.x + 64} 107`}
+              stroke="#FF5500"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 0.25, delay: idx * 0.35 + 0.32 }}
+            />
+          )}
+        </g>
+      ))}
+
+      {/* Bottom Return Loop Arrow (Retention feeds back into steady growth!) */}
       <motion.path
-        d="M 264 196 L 428 196"
-        stroke="rgba(255,255,255,0.4)"
-        strokeWidth="2"
-        strokeLinecap="round"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 0.4, delay: 1.15 }}
-      />
-      <motion.path
-        d="M 264 196 L 264 62"
-        stroke="rgba(255,255,255,0.4)"
-        strokeWidth="2"
-        strokeLinecap="round"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 0.4, delay: 1.15 }}
-      />
-      <motion.path
-        d="M 272 184 C 310 176, 344 146, 376 108 C 396 84, 412 68, 426 56"
+        d="M 392 148 C 392 204, 168 206, 168 152"
         stroke="#FF5500"
-        strokeWidth="3.5"
+        strokeWidth="2.6"
+        strokeDasharray="6 6"
         strokeLinecap="round"
         initial={{ pathLength: 0 }}
         animate={{ pathLength: 1 }}
-        transition={{ duration: 0.85, delay: 1.45 }}
+        transition={{ duration: 0.9, delay: 1.5 }}
       />
       <motion.text
-        x="354"
-        y="46"
+        x="280"
+        y="222"
         fill="#FFFFFF"
-        fontSize="17"
+        fontSize="16"
         textAnchor="middle"
         className="font-hand"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 2.15 }}
+        transition={{ delay: 2.1 }}
       >
-        Repeat Buyers = Steady Growth
+        Compounding sales even when you step away!
       </motion.text>
     </svg>
   );
@@ -650,7 +770,7 @@ export function EightFigureSystemSection() {
               ) : (
                 <>
                   <Play className="h-3.5 w-3.5 text-[#FF5500]" />
-                  Auto-Draw All 4
+                  Auto-Draw All 5
                 </>
               )}
             </button>
@@ -739,7 +859,7 @@ export function EightFigureSystemSection() {
               {/* Top Single-Line Aligned Badges */}
               <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
                 <span className="whitespace-nowrap rounded-lg bg-[#FF5500] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white">
-                  STEP {current.number} OF 04
+                  STEP {current.number} OF 05
                 </span>
                 <span className="glass-dark whitespace-nowrap rounded-lg px-3.5 py-1.5 text-[11px] font-semibold text-white/90">
                   5 Brands / Month Max
@@ -756,7 +876,7 @@ export function EightFigureSystemSection() {
 
               {/* Bottom Step Progress + CTA */}
               <div className="relative z-10 space-y-4">
-                <div className="grid grid-cols-4 gap-2">
+                <div className="grid grid-cols-5 gap-2">
                   {STEPS.map((s, idx) => (
                     <button
                       key={s.number}

@@ -99,7 +99,7 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
         "This exact system helped LeadDyamond generate over ₦500M in revenue and 30,000 customers, scaled Soya Plus to hundreds of buyers, and powered Locari, Theecittii, Chatty, and Sarah.",
     },
     idealFor: [
-      "Business owners investing at least ₦500,000+ per month in marketing who want steady, predictable growth",
+      "Growing brands ready to invest consistently in steady, predictable growth",
       "Founders who want the full power of a marketing department without hiring 5 separate in-house staff",
       "Proven businesses with a great product ready to scale calmly",
     ],

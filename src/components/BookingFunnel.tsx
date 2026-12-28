@@ -21,6 +21,7 @@ import {
 } from "@/lib/config";
 import { HandwrittenNote } from "./HandwrittenNote";
 import { MagneticButton } from "./MagneticButton";
+import { AppSelect } from "./AppSelect";
 
 type FunnelStage =
   | "card-1"
@@ -448,22 +449,15 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
                 />
               </div>
 
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
-                  How did you find out about Ajirenike? *
-                </label>
-                <select
-                  value={discoverySource}
-                  onChange={(e) => setDiscoverySource(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm font-medium text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
-                >
-                  {DISCOVERY_SOURCES.map((src) => (
-                    <option key={src} value={src}>
-                      {src}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <AppSelect
+                label="How did you find out about me? *"
+                value={discoverySource}
+                onChange={setDiscoverySource}
+                options={DISCOVERY_SOURCES.map((src) => ({
+                  label: src,
+                  value: src,
+                }))}
+              />
             </div>
 
             {error && (
@@ -572,58 +566,35 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
             </h2>
 
             <div className="mt-6 space-y-4">
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
-                  How do you currently convert customers? *
-                </label>
-                <select
-                  value={conversionChannel}
-                  onChange={(e) => setConversionChannel(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm font-medium text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
-                >
-                  {CONVERSION_CHANNELS.map((ch) => (
-                    <option key={ch} value={ch}>
-                      {ch}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <AppSelect
+                label="How do you currently convert customers? *"
+                value={conversionChannel}
+                onChange={setConversionChannel}
+                options={CONVERSION_CHANNELS.map((ch) => ({
+                  label: ch,
+                  value: ch,
+                }))}
+              />
 
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
-                  What is the highest you have made in a single month? *
-                </label>
-                <select
-                  value={highestMonthlyRevenue}
-                  onChange={(e) => setHighestMonthlyRevenue(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm font-medium text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
-                >
-                  {REVENUE_OPTIONS[currency].map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <AppSelect
+                label="What is the highest you have made in a single month? *"
+                value={highestMonthlyRevenue}
+                onChange={setHighestMonthlyRevenue}
+                options={REVENUE_OPTIONS[currency].map((opt) => ({
+                  label: opt,
+                  value: opt,
+                }))}
+              />
 
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
-                  Current Monthly Marketing Budget *
-                </label>
-                <select
-                  value={monthlyMarketingBudget}
-                  onChange={(e) =>
-                    setMonthlyMarketingBudget(Number(e.target.value))
-                  }
-                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm font-medium text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
-                >
-                  {BUDGET_OPTIONS[currency].map((opt) => (
-                    <option key={opt.label} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <AppSelect
+                label="Current Monthly Marketing Budget *"
+                value={String(monthlyMarketingBudget)}
+                onChange={(val) => setMonthlyMarketingBudget(Number(val))}
+                options={BUDGET_OPTIONS[currency].map((opt) => ({
+                  label: opt.label,
+                  value: String(opt.value),
+                }))}
+              />
             </div>
 
             <div className="mt-7 flex items-center justify-between border-t border-[#0A0A0A]/10 pt-5">
@@ -663,39 +634,22 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
             </h2>
 
             <div className="mt-6 space-y-4">
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
-                  What are you applying for? *
-                </label>
-                <select
-                  value={serviceInterest}
-                  onChange={(e) => setServiceInterest(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm font-medium text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
-                >
-                  {SERVICE_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <AppSelect
+                label="What are you applying for? *"
+                value={serviceInterest}
+                onChange={setServiceInterest}
+                options={SERVICE_OPTIONS}
+              />
 
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
-                  How much are you willing to invest in growing your brand? *
-                </label>
-                <select
-                  value={willingnessToInvest}
-                  onChange={(e) => setWillingnessToInvest(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm font-medium text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
-                >
-                  {INVEST_OPTIONS[currency].map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <AppSelect
+                label="How much are you willing to invest in growing your brand? *"
+                value={willingnessToInvest}
+                onChange={setWillingnessToInvest}
+                options={INVEST_OPTIONS[currency].map((opt) => ({
+                  label: opt,
+                  value: opt,
+                }))}
+              />
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
@@ -723,24 +677,18 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
                 />
               </div>
 
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
-                  Are you ready to start now, or just enquiring? *
-                </label>
-                <select
-                  value={readiness}
-                  onChange={(e) =>
-                    setReadiness(
-                      e.target.value as "now" | "30days" | "enquiring"
-                    )
-                  }
-                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm font-medium text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
-                >
-                  <option value="now">Yes, I am ready to start right now</option>
-                  <option value="30days">Ready to start within 30 days</option>
-                  <option value="enquiring">Just enquiring for now</option>
-                </select>
-              </div>
+              <AppSelect
+                label="Are you ready to start now, or just enquiring? *"
+                value={readiness}
+                onChange={(val) =>
+                  setReadiness(val as "now" | "30days" | "enquiring")
+                }
+                options={[
+                  { label: "Yes, I am ready to start right now", value: "now" },
+                  { label: "Ready to start within 30 days", value: "30days" },
+                  { label: "Just enquiring for now", value: "enquiring" },
+                ]}
+              />
             </div>
 
             {error && (
@@ -786,9 +734,9 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#404040] sm:text-base">
               Thank you for sharing your vision for{" "}
-              <strong>{businessName}</strong>. Because we only take 5 hands-on
-              brands each month, our 1-on-1 builds are reserved for brands ready
-              to deploy right now with a ₦500k+ monthly marketing budget.
+              <strong>{businessName}</strong>. Because I only take 5 hands-on
+              brands each month, I want to make sure you get massive value right
+              now where you are.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-[#404040] sm:text-base">
               While you build momentum, grab my full guide below, and I will
@@ -971,23 +919,16 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
                 />
               </div>
 
-              <div>
-                <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
-                  <Clock className="h-4 w-4 text-[#FF5500]" />
-                  Choose a Time (60 Minutes) *
-                </label>
-                <select
-                  value={selectedTime}
-                  onChange={(e) => setSelectedTime(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm font-semibold text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
-                >
-                  {AVAILABLE_TIMES.map((time) => (
-                    <option key={time} value={time}>
-                      {time}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <AppSelect
+                label="Choose a Time (60 Minutes) *"
+                icon={<Clock className="h-3.5 w-3.5 text-[#FF5500]" />}
+                value={selectedTime}
+                onChange={setSelectedTime}
+                options={AVAILABLE_TIMES.map((time) => ({
+                  label: time,
+                  value: time,
+                }))}
+              />
             </div>
 
             <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#0A0A0A]/10 pt-5">

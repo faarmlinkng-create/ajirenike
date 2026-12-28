@@ -22,17 +22,14 @@
 
     :root {
       --obsidian: #0A0A0A;
-      --obsidian-soft: #141414;
-      --obsidian-card: #181818;
-      --paper: #F8F7F4;
-      --paper-warm: #EFECE5;
-      --paper-border: #E2DDD3;
+      --obsidian-card: #161616;
+      --white: #FFFFFF;
+      --soft-bg: #F6F6F4;
+      --border: #E5E5E0;
       --orange: #FF5500;
-      --orange-soft: rgba(255, 85, 0, 0.1);
-      --ink: #121212;
-      --ink-muted: #525252;
-      --white: #FAFAFA;
-      --white-muted: rgba(250, 250, 250, 0.72);
+      --orange-tint: #FFF5F0;
+      --ink: #111111;
+      --ink-muted: #4A4A4A;
       --font-display: 'Instrument Sans', system-ui, sans-serif;
       --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
       --font-hand: 'Caveat', cursive;
@@ -42,8 +39,8 @@
       font-family: var(--font-body);
       background: #1a1a1a;
       color: var(--ink);
-      font-size: 11.8pt;
-      line-height: 1.5;
+      font-size: 14pt;
+      line-height: 1.56;
     }
 
     .page {
@@ -62,16 +59,17 @@
       break-after: auto;
     }
 
-    .page-paper {
-      background-color: var(--paper);
+    /* PDF 1 Signature Style: Crisp Pure White Whiteboard / Operator Field Playbook */
+    .page-white {
+      background-color: var(--white);
       color: var(--ink);
-      padding: 11.5mm 14mm 11mm 14mm;
+      padding: 15mm 16mm 14mm 16mm;
     }
 
     .page-dark {
       background-color: var(--obsidian);
-      color: var(--white);
-      padding: 15mm 15mm 13mm 15mm;
+      color: #FAFAFA;
+      padding: 18mm 16mm 16mm 16mm;
     }
 
     /* Running Header & Footer */
@@ -79,11 +77,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 2.5mm;
-      border-bottom: 1px solid var(--paper-border);
-      margin-bottom: 4.5mm;
-      font-size: 8pt;
-      font-weight: 600;
+      padding-bottom: 3.5mm;
+      border-bottom: 1.5px solid var(--obsidian);
+      margin-bottom: 7mm;
+      font-family: var(--font-display);
+      font-size: 9pt;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink-muted);
@@ -95,12 +94,12 @@
 
     .running-footer {
       margin-top: auto;
-      padding-top: 2.8mm;
-      border-top: 1px solid var(--paper-border);
+      padding-top: 3.5mm;
+      border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 8.5pt;
+      font-size: 9.5pt;
       color: var(--ink-muted);
     }
 
@@ -108,7 +107,7 @@
       font-family: var(--font-display);
       font-weight: 700;
       color: var(--ink);
-      letter-spacing: -0.02em;
+      font-size: 10.5pt;
     }
 
     .running-footer .page-num {
@@ -118,24 +117,24 @@
     }
 
     .page-dark .running-footer {
-      border-top-color: rgba(255, 255, 255, 0.12);
-      color: rgba(255, 255, 255, 0.5);
+      border-top-color: rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.55);
     }
 
     .page-dark .running-footer .brand-mark,
     .page-dark .running-footer .page-num {
-      color: var(--white);
+      color: #FAFAFA;
     }
 
-    /* Typography */
+    /* Big, Effortless Typography */
     .eyebrow {
       font-family: var(--font-display);
-      font-size: 8.8pt;
+      font-size: 10pt;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--orange);
-      margin-bottom: 1.8mm;
+      margin-bottom: 2.5mm;
     }
 
     h1 {
@@ -147,27 +146,29 @@
 
     h2 {
       font-family: var(--font-display);
-      font-size: 20pt;
+      font-size: 24pt;
       font-weight: 700;
       letter-spacing: -0.025em;
-      line-height: 1.14;
+      line-height: 1.15;
       color: var(--ink);
-      margin-bottom: 3mm;
+      margin-bottom: 5mm;
     }
 
     h3 {
       font-family: var(--font-display);
-      font-size: 13.2pt;
+      font-size: 16pt;
       font-weight: 700;
       letter-spacing: -0.015em;
-      line-height: 1.22;
+      line-height: 1.24;
       color: var(--ink);
-      margin-bottom: 1.5mm;
+      margin-bottom: 2.5mm;
     }
 
     p {
-      margin-bottom: 2.8mm;
-      color: #202020;
+      margin-bottom: 4.2mm;
+      color: #1A1A1A;
+      font-size: 13.8pt;
+      line-height: 1.56;
     }
 
     p:last-child {
@@ -176,273 +177,251 @@
 
     .hand {
       font-family: var(--font-hand);
-      font-weight: 600;
+      font-weight: 700;
       color: var(--orange);
-      font-size: 16pt;
+      font-size: 19pt;
       line-height: 1.18;
     }
 
     .lead {
-      font-size: 12.6pt;
-      line-height: 1.48;
+      font-size: 15.2pt;
+      line-height: 1.5;
       color: var(--ink);
-      font-weight: 500;
+      font-weight: 600;
     }
 
-    /* Cards & Callouts */
+    /* Whiteboard Sketch Box */
+    .sketch-box {
+      background: #FFFFFF;
+      border: 2px solid var(--obsidian);
+      border-radius: 14px;
+      padding: 5mm;
+      margin: 4.5mm 0;
+      box-shadow: 5px 5px 0px #0A0A0A;
+    }
+
+    .sketch-caption {
+      font-family: var(--font-hand);
+      font-size: 16.5pt;
+      color: var(--orange);
+      text-align: center;
+      margin-top: 2mm;
+      font-weight: 700;
+    }
+
+    /* Quote Cards */
     .quote-dark {
       background: var(--obsidian);
-      color: var(--white);
-      border-radius: 10px;
-      padding: 4.5mm 5.5mm;
-      margin: 3.5mm 0;
-      border-left: 4px solid var(--orange);
-      position: relative;
+      color: #FAFAFA;
+      border-radius: 12px;
+      padding: 6mm 7mm;
+      margin: 5mm 0;
+      border-left: 5px solid var(--orange);
     }
 
     .quote-dark p {
-      color: var(--white);
+      color: #FAFAFA;
       font-family: var(--font-display);
-      font-size: 12.2pt;
+      font-size: 14.5pt;
       font-weight: 600;
-      line-height: 1.38;
-      margin-bottom: 1.5mm;
+      line-height: 1.42;
+      margin-bottom: 2.5mm;
     }
 
     .quote-dark .author {
       font-family: var(--font-body);
-      font-size: 8.8pt;
-      font-weight: 600;
+      font-size: 10pt;
+      font-weight: 700;
       color: var(--orange);
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
     .quote-ajirenike {
-      background: var(--paper-warm);
-      border-radius: 10px;
-      padding: 4.2mm 5.2mm;
-      margin: 3.2mm 0;
-      border: 1px solid var(--paper-border);
-      border-left: 4px solid var(--ink);
+      background: var(--orange-tint);
+      border: 2px solid var(--orange);
+      border-radius: 12px;
+      padding: 5.5mm 6.5mm;
+      margin: 5mm 0;
     }
 
     .quote-ajirenike p {
       font-family: var(--font-display);
-      font-size: 11.8pt;
-      font-weight: 600;
+      font-size: 14.2pt;
+      font-weight: 700;
       color: var(--ink);
-      line-height: 1.38;
-      margin-bottom: 1.2mm;
+      line-height: 1.42;
+      margin-bottom: 2mm;
     }
 
     .quote-ajirenike .sig {
       font-family: var(--font-hand);
-      font-size: 15.5pt;
+      font-size: 19pt;
       color: var(--orange);
       font-weight: 700;
     }
 
-    .callout-box {
+    /* Stacked Readable Blocks (NO cramped 3-column tiny cards!) */
+    .stack-card {
+      background: var(--soft-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 5mm 6mm;
+      margin-bottom: 4mm;
+    }
+
+    .stack-card.accent-left {
+      border-left: 5px solid var(--orange);
       background: #FFFFFF;
-      border: 1px solid var(--paper-border);
-      border-radius: 10px;
-      padding: 4mm 4.8mm;
-      margin: 3mm 0;
     }
 
-    .callout-orange {
-      background: rgba(255, 85, 0, 0.06);
-      border: 1px solid rgba(255, 85, 0, 0.25);
-      border-radius: 10px;
-      padding: 3.8mm 4.8mm;
-      margin: 3mm 0;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3.8mm;
-      margin: 3mm 0;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 3.2mm;
-      margin: 3mm 0;
-    }
-
-    .card {
+    .stack-card.dark-left {
+      border-left: 5px solid var(--obsidian);
       background: #FFFFFF;
-      border: 1px solid var(--paper-border);
-      border-radius: 9px;
-      padding: 3.6mm 4mm;
     }
 
-    .card-num {
+    .badge {
       display: inline-block;
       font-family: var(--font-display);
-      font-size: 8.8pt;
+      font-size: 9.5pt;
       font-weight: 700;
       color: #FFFFFF;
       background: var(--orange);
-      padding: 0.8mm 2.4mm;
+      padding: 1.2mm 3.4mm;
       border-radius: 99px;
-      margin-bottom: 1.6mm;
-    }
-
-    .card h4 {
-      font-family: var(--font-display);
-      font-size: 11.4pt;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 1.2mm;
-    }
-
-    .card p {
-      font-size: 10.1pt;
-      line-height: 1.42;
-      color: #2f2f2f;
-    }
-
-    /* Tables */
-    table.clean-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 2.8mm 0;
-      font-size: 9.6pt;
-      background: #FFFFFF;
-      border-radius: 9px;
-      overflow: hidden;
-      border: 1px solid var(--paper-border);
-    }
-
-    table.clean-table th {
-      background: var(--obsidian);
-      color: var(--white);
-      text-align: left;
-      padding: 2.4mm 3mm;
-      font-family: var(--font-display);
-      font-size: 8.6pt;
+      margin-bottom: 2.2mm;
       letter-spacing: 0.05em;
       text-transform: uppercase;
     }
 
-    table.clean-table td {
-      padding: 2.3mm 3mm;
-      border-bottom: 1px solid var(--paper-border);
-      vertical-align: top;
-      line-height: 1.38;
+    .badge.dark {
+      background: var(--obsidian);
     }
 
-    table.clean-table tr:last-child td {
-      border-bottom: none;
+    .framework-box {
+      background: #FFFFFF;
+      border: 2px dashed var(--obsidian);
+      border-radius: 12px;
+      padding: 5.5mm 6mm;
+      margin: 4.5mm 0;
     }
 
-    /* Lists */
-    ul.clean-list {
+    .framework-title {
+      font-family: var(--font-display);
+      font-size: 11pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 2.5mm;
+    }
+
+    .example-box {
+      background: var(--soft-bg);
+      border-radius: 12px;
+      padding: 5mm 6mm;
+      margin: 4mm 0;
+      border-left: 4px solid var(--obsidian);
+    }
+
+    .example-box .ex-label {
+      font-family: var(--font-hand);
+      font-size: 18pt;
+      color: var(--orange);
+      font-weight: 700;
+      margin-bottom: 1.5mm;
+    }
+
+    /* Large Clean Lists */
+    ul.big-list {
       list-style: none;
-      margin: 2.5mm 0 3.5mm 0;
+      margin: 3mm 0 4mm 0;
     }
 
-    ul.clean-list li {
+    ul.big-list li {
       position: relative;
-      padding-left: 5.5mm;
-      margin-bottom: 2mm;
-      font-size: 10.8pt;
-      line-height: 1.45;
+      padding-left: 7mm;
+      margin-bottom: 3.5mm;
+      font-size: 13.5pt;
+      line-height: 1.52;
     }
 
-    ul.clean-list li::before {
+    ul.big-list li::before {
       content: "";
       position: absolute;
       left: 0;
-      top: 2.1mm;
-      width: 2.3mm;
-      height: 2.3mm;
+      top: 2.6mm;
+      width: 3mm;
+      height: 3mm;
       border-radius: 50%;
       background: var(--orange);
     }
 
-    /* Cover & Chapter Opener Specifics */
+    /* Cover & Section Openers */
     .cover-glow {
       position: absolute;
-      width: 150mm;
-      height: 150mm;
+      width: 155mm;
+      height: 155mm;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 85, 0, 0.22) 0%, rgba(255, 85, 0, 0) 70%);
+      background: radial-gradient(circle, rgba(255, 85, 0, 0.24) 0%, rgba(255, 85, 0, 0) 70%);
       top: -35mm;
-      right: -40mm;
-      pointer-events: none;
-    }
-
-    .cover-glow-bottom {
-      position: absolute;
-      width: 120mm;
-      height: 120mm;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 85, 0, 0.14) 0%, rgba(255, 85, 0, 0) 70%);
-      bottom: -30mm;
-      left: -30mm;
+      right: -35mm;
       pointer-events: none;
     }
 
     .pill-dark {
       display: inline-flex;
       align-items: center;
-      gap: 2mm;
-      border: 1px solid rgba(255, 85, 0, 0.45);
-      background: rgba(255, 85, 0, 0.12);
+      border: 1.5px solid rgba(255, 85, 0, 0.55);
+      background: rgba(255, 85, 0, 0.14);
       color: var(--orange);
       font-family: var(--font-display);
-      font-size: 8.2pt;
+      font-size: 9.5pt;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      padding: 2mm 4.2mm;
+      padding: 2.2mm 4.8mm;
       border-radius: 999px;
     }
 
     .chapter-big-num {
       font-family: var(--font-display);
-      font-size: 86pt;
+      font-size: 94pt;
       font-weight: 700;
-      line-height: 0.9;
-      color: rgba(255, 85, 0, 0.18);
+      line-height: 0.88;
+      color: rgba(255, 85, 0, 0.22);
       letter-spacing: -0.05em;
       margin-bottom: 6mm;
     }
 
     .chapter-title {
       font-family: var(--font-display);
-      font-size: 31pt;
+      font-size: 34pt;
       font-weight: 700;
       line-height: 1.08;
       letter-spacing: -0.03em;
-      color: var(--white);
+      color: #FAFAFA;
       margin-bottom: 6mm;
-      max-width: 162mm;
     }
 
     .chapter-sub {
-      font-size: 12pt;
+      font-size: 14.5pt;
       line-height: 1.55;
-      color: var(--white-muted);
-      max-width: 145mm;
+      color: rgba(250, 250, 250, 0.78);
+      max-width: 162mm;
     }
 
     .chapter-takeaways {
-      margin-top: 14mm;
+      margin-top: 12mm;
       background: var(--obsidian-card);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
-      padding: 6.5mm 7mm;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 6.5mm 7.5mm;
     }
 
     .chapter-takeaways .label {
       font-family: var(--font-display);
-      font-size: 8pt;
+      font-size: 9.5pt;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -456,10 +435,11 @@
 
     .chapter-takeaways li {
       position: relative;
-      padding-left: 5.5mm;
-      margin-bottom: 2.5mm;
-      font-size: 10pt;
-      color: rgba(250, 250, 250, 0.88);
+      padding-left: 6.5mm;
+      margin-bottom: 3mm;
+      font-size: 12.8pt;
+      line-height: 1.45;
+      color: rgba(250, 250, 250, 0.9);
     }
 
     .chapter-takeaways li::before {
@@ -470,129 +450,29 @@
       font-weight: 700;
     }
 
-    /* Script / Chat Bubbles */
-    .chat-box {
-      background: #FFFFFF;
-      border: 1px solid var(--paper-border);
-      border-radius: 10px;
-      padding: 4.5mm 5mm;
-      margin: 3mm 0;
-    }
-
-    .chat-step {
-      display: flex;
-      gap: 3.5mm;
-      margin-bottom: 3.2mm;
-      align-items: flex-start;
-    }
-
-    .chat-step:last-child {
-      margin-bottom: 0;
-    }
-
-    .chat-badge {
-      flex-shrink: 0;
-      width: 6.5mm;
-      height: 6.5mm;
-      border-radius: 50%;
-      background: var(--obsidian);
-      color: var(--white);
-      font-family: var(--font-display);
-      font-size: 8.5pt;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 0.4mm;
-    }
-
-    .chat-text strong {
-      color: var(--ink);
-      font-family: var(--font-display);
-    }
-
-    .chat-text p {
-      font-size: 10.4pt;
-      line-height: 1.42;
-      margin-bottom: 0.8mm;
-    }
-
-    .chat-example {
-      background: var(--paper-warm);
-      padding: 2mm 3.2mm;
-      border-radius: 6px;
-      font-size: 9.8pt;
-      color: #1f1f1f;
-      font-style: italic;
-      margin-top: 1mm;
-    }
-
-    /* Worksheet */
-    .ws-block {
-      background: #FFFFFF;
-      border: 1px solid var(--paper-border);
-      border-radius: 9px;
-      padding: 3.8mm 4.8mm;
-      margin-bottom: 3.4mm;
-    }
-
-    .ws-title {
-      font-family: var(--font-display);
-      font-size: 9.8pt;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 1.8mm;
-      display: flex;
-      align-items: center;
-      gap: 2.5mm;
-    }
-
-    .ws-title span {
-      color: var(--orange);
-    }
-
+    /* Worksheet Lines */
     .ws-line {
-      border-bottom: 1px dashed #BDB7AC;
-      height: 6.5mm;
-      margin-bottom: 1.5mm;
-    }
-
-    .ws-check-row {
-      display: flex;
-      gap: 5mm;
-      flex-wrap: wrap;
-      margin-top: 1.5mm;
-      font-size: 9pt;
+      border-bottom: 1.5px dashed #A8A298;
+      height: 9mm;
+      margin-bottom: 2mm;
     }
 
     .ws-check {
       display: inline-flex;
       align-items: center;
-      gap: 2mm;
+      gap: 2.5mm;
+      margin-right: 6mm;
+      margin-bottom: 2mm;
+      font-size: 12.2pt;
+      font-weight: 500;
     }
 
     .ws-box {
-      width: 3.8mm;
-      height: 3.8mm;
-      border: 1.4px solid var(--ink);
-      border-radius: 2px;
+      width: 4.5mm;
+      height: 4.5mm;
+      border: 1.8px solid var(--obsidian);
+      border-radius: 3px;
       display: inline-block;
-    }
-
-    .svg-wrap {
-      background: #FFFFFF;
-      border: 1px solid var(--paper-border);
-      border-radius: 10px;
-      padding: 4mm;
-      margin: 3.8mm 0;
-      text-align: center;
-    }
-
-    .margin-note {
-      display: flex;
-      align-items: center;
-      gap: 3mm;
-      margin-top: 2.5mm;
     }
   </style>
 </head>
@@ -601,190 +481,118 @@
   <!-- ==================== PAGE 1: COVER ==================== -->
   <section class="page page-dark" style="justify-content: space-between;">
     <div class="cover-glow"></div>
-    <div class="cover-glow-bottom"></div>
 
     <div style="position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center;">
-      <div style="font-family: var(--font-display); font-weight: 700; font-size: 13pt; letter-spacing: -0.02em;">
+      <div style="font-family: var(--font-display); font-weight: 700; font-size: 15pt;">
         AJIRENIKE<span style="color: var(--orange);">.</span>
       </div>
-      <div class="pill-dark">Playbook 01 &nbsp;•&nbsp; Customer Systems</div>
+      <div class="pill-dark">Playbook 01 • Customer Systems</div>
     </div>
 
-    <div style="position: relative; z-index: 2; margin-top: 14mm;">
-      <div class="hand" style="font-size: 19pt; margin-bottom: 4mm;">A practical guide for real business owners</div>
-      <h1 style="font-size: 40pt; color: var(--white); max-width: 170mm; margin-bottom: 7mm;">
+    <div style="position: relative; z-index: 2; margin-top: 8mm;">
+      <div class="hand" style="font-size: 23pt; margin-bottom: 4mm;">A whiteboard playbook for real business owners</div>
+      <h1 style="font-size: 42pt; color: #FAFAFA; margin-bottom: 7mm;">
         How to Get <span style="color: var(--orange);">1,000 Customers</span> Monthly Without Dancing on TikTok.
       </h1>
-      <p style="font-size: 12.5pt; line-height: 1.58; color: var(--white-muted); max-width: 152mm; margin-bottom: 10mm;">
-        A simple, step by step system for bringing ready buyers into your business every single week, no matter what industry you are in, and without turning yourself into a full time entertainer.
+      <p style="font-size: 14.8pt; line-height: 1.56; color: rgba(250,250,250,0.8); margin-bottom: 9mm;">
+        A simple, step by step guide to bringing ready buyers into your business every single week, no matter what industry you are in, and without turning yourself into a full time entertainer.
       </p>
 
-      <!-- Clean Minimalist Cover Diagram -->
-      <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 6mm 7mm; max-width: 165mm;">
-        <div style="font-family: var(--font-display); font-size: 7.8pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); margin-bottom: 3.5mm; font-weight: 700;">
-          Inside This Playbook
-        </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm;">
-          <div>
-            <div style="font-family: var(--font-display); font-size: 14pt; font-weight: 700; color: var(--white);">01. Bring Them In</div>
-            <div style="font-size: 8.8pt; color: var(--white-muted); margin-top: 1mm;">Clear offers &amp; 4 non-dancing ways to get seen daily.</div>
-          </div>
-          <div>
-            <div style="font-family: var(--font-display); font-size: 14pt; font-weight: 700; color: var(--white);">02. Close Smoothly</div>
-            <div style="font-size: 8.8pt; color: var(--white-muted); margin-top: 1mm;">Fix the 5-minute reply leak &amp; turn chats into sales.</div>
-          </div>
-          <div>
-            <div style="font-family: var(--font-display); font-size: 14pt; font-weight: 700; color: var(--white);">03. Keep Them Warm</div>
-            <div style="font-size: 8.8pt; color: var(--white-muted); margin-top: 1mm;">Simple follow-up loops that turn one sale into five.</div>
-          </div>
-        </div>
+      <!-- Clean Whiteboard Cover Visual -->
+      <div style="background: #FFFFFF; border-radius: 14px; padding: 5.5mm 6mm; color: #111111;">
+        <svg viewBox="0 0 640 120" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="18" width="180" height="84" rx="12" fill="#FFF5F0" stroke="#FF5500" stroke-width="2.5" />
+          <text x="96" y="48" fill="#FF5500" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="700" text-anchor="middle">01. BRING THEM IN</text>
+          <text x="96" y="72" fill="#111111" font-family="Caveat, cursive" font-size="19" font-weight="700" text-anchor="middle">Clear Offer + 1 Channel</text>
+
+          <path d="M 192 60 Q 210 48 224 60" fill="none" stroke="#111111" stroke-width="2.8" stroke-linecap="round" />
+          <polygon points="220,53 230,60 220,67" fill="#111111" />
+
+          <rect x="232" y="18" width="180" height="84" rx="12" fill="#0A0A0A" />
+          <text x="322" y="48" fill="#FF5500" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="700" text-anchor="middle">02. CLOSE SMOOTHLY</text>
+          <text x="322" y="72" fill="#FFFFFF" font-family="Caveat, cursive" font-size="19" font-weight="700" text-anchor="middle">Fast Replies &amp; Trust</text>
+
+          <path d="M 418 60 Q 436 48 450 60" fill="none" stroke="#111111" stroke-width="2.8" stroke-linecap="round" />
+          <polygon points="446,53 456,60 446,67" fill="#111111" />
+
+          <rect x="458" y="18" width="176" height="84" rx="12" fill="#F6F6F4" stroke="#0A0A0A" stroke-width="2.5" />
+          <text x="546" y="48" fill="#111111" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="700" text-anchor="middle">03. KEEP THEM WARM</text>
+          <text x="546" y="72" fill="#FF5500" font-family="Caveat, cursive" font-size="19" font-weight="700" text-anchor="middle">Follow-Up &amp; Repeats</text>
+        </svg>
       </div>
     </div>
 
-    <div style="position: relative; z-index: 2; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 5.5mm; display: flex; justify-content: space-between; align-items: flex-end;">
+    <div style="position: relative; z-index: 2; border-top: 1px solid rgba(255,255,255,0.16); padding-top: 5.5mm; display: flex; justify-content: space-between; align-items: flex-end;">
       <div>
-        <div style="font-size: 8pt; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.45); margin-bottom: 1mm;">Written By</div>
-        <div style="font-family: var(--font-display); font-size: 13pt; font-weight: 700; color: var(--white);">Tope Ajirenike</div>
-        <div style="font-size: 8.8pt; color: var(--white-muted);">Marketing Strategist &amp; Builder of Locari &nbsp;|&nbsp; ₦2B+ Client Revenue Driven</div>
+        <div style="font-size: 9pt; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.5); margin-bottom: 1mm;">Written By</div>
+        <div style="font-family: var(--font-display); font-size: 16pt; font-weight: 700; color: #FAFAFA;">Tope Ajirenike</div>
+        <div style="font-size: 10.5pt; color: rgba(250,250,250,0.75);">Marketing Strategist &amp; Builder of Locari | ₦2B+ Client Revenue Driven</div>
       </div>
       <div style="text-align: right;">
-        <div class="hand" style="font-size: 15pt;">Read with a pen in hand.</div>
-        <div style="font-size: 8.5pt; color: var(--white-muted); margin-top: 1mm;">IG: @ajirenikebabatope &nbsp;•&nbsp; hello@bajirenike.com</div>
+        <div class="hand" style="font-size: 18pt;">Grab a pen as you read.</div>
+        <div style="font-size: 10pt; color: rgba(250,250,250,0.75); margin-top: 1mm;">IG: @ajirenikebabatope</div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== PAGE 2: OPENING LETTER ==================== -->
-  <section class="page page-paper">
-    <div class="running-header" style="margin-bottom: 3.5mm;">
+  <!-- ==================== PAGE 2: OPENING STORY ==================== -->
+  <section class="page page-white">
+    <div class="running-header">
       <span>How to Get 1,000 Customers Monthly</span>
       <span class="accent">Before We Start</span>
     </div>
 
-    <div class="eyebrow" style="margin-bottom: 1.2mm;">A Quick Note From Tope</div>
-    <h2 style="font-size: 18.5pt; margin-bottom: 2.2mm;">Let me tell you why I wrote this for you.</h2>
+    <div class="eyebrow">A Quick Note From Tope</div>
+    <h2>Let me tell you why I wrote this for you.</h2>
 
-    <p class="lead" style="font-size: 11.8pt; margin-bottom: 2.2mm;">
-      Before we talk about marketing, ads, or numbers, let me tell you a quick story.
+    <p class="lead">
+      Before we talk about marketing, ads, or customer numbers, let me tell you a quick story.
     </p>
 
-    <p style="font-size: 11.1pt; line-height: 1.44; margin-bottom: 2.2mm;">
+    <p>
       Years ago, I built an education tech startup. I believed in it with my whole heart. I put my own personal savings into it, and I convinced investors to put their money into it too. In my head, the plan was simple: build a really good product, put it out into the world, and people will naturally rush in and use it.
     </p>
 
-    <p style="font-size: 11.1pt; line-height: 1.44; margin-bottom: 2.2mm;">
-      But the problem was, nobody rushed in. We spent months perfecting the product while almost nobody knew we existed. Month after month, the money was going out and customers were not coming in. Eventually, the business collapsed. I lost my personal savings, and I lost people's money.
+    <p>
+      But the problem was, nobody rushed in. We spent months perfecting the product while almost nobody knew we existed. Month after month, money was going out and customers were not coming in. Eventually, the business collapsed. I lost my personal savings, and I lost people's money.
     </p>
 
-    <p style="font-size: 11.1pt; line-height: 1.44; margin-bottom: 2.2mm;">
-      That season hurt. It hurt deeply. Because when you are an energetic, ambitious person and you pour your heart into a dream, watching it fail right in front of you changes how you look at business forever. And this is what I realized after that failure: <strong>most businesses do not die because the product is bad. They die because they do not have a reliable way to bring customers in every single week.</strong>
+    <p>
+      That season hurt deeply. Because when you are an energetic, ambitious person and you pour everything into a dream, watching it fail right in front of you changes how you see business forever.
     </p>
 
-    <div class="quote-dark" style="margin: 2.6mm 0; padding: 3.6mm 5mm;">
-      <p style="font-size: 11.4pt; margin-bottom: 1mm;">"Most businesses get zero distribution channels to work: poor sales rather than bad product is the most common cause of failure."</p>
+    <div class="quote-dark">
+      <p>"Most businesses get zero distribution channels to work: poor sales rather than bad product is the most common cause of failure."</p>
       <div class="author">Peter Thiel, Co-Founder of PayPal &amp; Author of Zero to One</div>
-    </div>
-
-    <p style="font-size: 11.1pt; line-height: 1.44; margin-bottom: 2.2mm;">
-      That pain forced me to sit down and actually learn marketing, human psychology, sales, and customer systems from the ground up. Over the last few years, that one decision has helped me work with brands across real estate, skincare, food, and consumer markets, helping them drive over <strong>₦2 billion in revenue</strong> and bring in <strong>50,000 to 70,000+ paying customers</strong>, while building my own platforms like <strong>Locari</strong>.
-    </p>
-
-    <p style="font-size: 11.1pt; line-height: 1.44; margin-bottom: 2.2mm;">
-      Now, if you go online today, people will tell you that the only way to get customers is to jump on camera every morning, point at floating text, do trending dances, and hope the algorithm blesses you. You do not have to do that. Serious businesses (whether you sell cakes, houses, skincare, software, haircuts, or consulting) do not run on luck or viral dances. They run on a simple, repeatable <strong>Customer System</strong>.
-    </p>
-
-    <div class="callout-orange" style="margin: 2.4mm 0; padding: 3.2mm 4.5mm;">
-      <div style="font-family: var(--font-display); font-weight: 700; font-size: 9.8pt; color: var(--orange); margin-bottom: 1mm;">HOW TO USE THIS GUIDE</div>
-      <p style="font-size: 10.2pt; line-height: 1.4; margin-bottom: 0;">
-        I intentionally kept this guide short, plain, and free of big textbook grammar. Even a smart teenager could pick this up and follow it. Do not just read it and close the file. By the time you finish page 15, you will have a complete, one-page customer plan written down for your exact business.
-      </p>
     </div>
 
     <div class="running-footer">
       <span class="brand-mark">AJIRENIKE<span style="color:var(--orange);">.</span></span>
-      <span>IG: @ajirenikebabatope &nbsp;•&nbsp; Playbook 01</span>
-      <span class="page-num">02 / 16</span>
+      <span>IG: @ajirenikebabatope • Playbook 01</span>
+      <span class="page-num">02 / 24</span>
     </div>
   </section>
 
-  <!-- ==================== PAGE 3: THE SIMPLE MATH & 3-PART ENGINE ==================== -->
-  <section class="page page-paper">
+  <!-- ==================== PAGE 3: THE PROMISE ==================== -->
+  <section class="page page-white">
     <div class="running-header">
       <span>How to Get 1,000 Customers Monthly</span>
-      <span class="accent">The Big Picture</span>
+      <span class="accent">Before We Start</span>
     </div>
 
-    <div class="eyebrow">Break Down The Number</div>
-    <h2>1,000 customers sounds huge, until you do the simple math.</h2>
+    <div class="eyebrow">Why You Do Not Need To Dance</div>
+    <h2>Serious businesses do not run on viral luck. They run on a simple system.</h2>
 
     <p>
-      When most business owners hear "1,000 customers a month," their brain freezes. They imagine needing a million followers or a massive office team. Let us slow down and look at what 1,000 actually looks like in real life.
+      That painful failure forced me to sit down and actually study marketing, human psychology, sales, and customer systems from the ground up. Over the last few years, that one decision has helped me work with brands across real estate, skincare, food, and consumer markets, helping them drive over <strong>₦2 billion in revenue</strong> and bring in <strong>50,000 to 70,000+ paying customers</strong>, while building my own platforms like <strong>Locari</strong>.
     </p>
-
-    <div class="grid-3">
-      <div class="card">
-        <span class="card-num">PATH A</span>
-        <h4>33 Buyers a Day</h4>
-        <p>If you sell an everyday item (food, skincare, clothes, coffee), 33 orders a day equals 990+ customers a month. That is just 3 orders every waking hour.</p>
-      </div>
-      <div class="card">
-        <span class="card-num">PATH B</span>
-        <h4>Repeat Buyers</h4>
-        <p>If 350 loyal customers buy from you 3 times a quarter and bring 1 friend, you do not have to hunt 1,000 brand new strangers every 30 days.</p>
-      </div>
-      <div class="card">
-        <span class="card-num">PATH C</span>
-        <h4>High-Ticket Equivalent</h4>
-        <p>If you sell houses, cars, or B2B services, your version of "1,000 customers" might be 1,000 warm leads a year that turn into 20 massive deals.</p>
-      </div>
-    </div>
-
-    <p style="margin-top: 2mm;">
-      No matter which path fits your business, every single company that gets customers consistently uses the exact same <strong>3-Part Engine</strong>. Look at this picture. This is the entire map of this book:
-    </p>
-
-    <!-- Custom SVG Diagram: The 3-Part Customer Engine -->
-    <div class="svg-wrap">
-      <svg viewBox="0 0 680 155" width="100%" xmlns="http://www.w3.org/2000/svg">
-        <!-- Box 1 -->
-        <rect x="8" y="18" width="192" height="118" rx="12" fill="#0A0A0A" />
-        <rect x="22" y="32" width="44" height="18" rx="9" fill="#FF5500" />
-        <text x="44" y="44" fill="#FFFFFF" font-family="Instrument Sans, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle">PART 1</text>
-        <text x="22" y="72" fill="#FAFAFA" font-family="Instrument Sans, sans-serif" font-size="14.5" font-weight="700">Bring Them In</text>
-        <text x="22" y="92" fill="#BDBDBD" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Clear Offer + 1 Reliable</text>
-        <text x="22" y="106" fill="#BDBDBD" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Traffic Channel (No Dancing)</text>
-        <text x="22" y="124" fill="#FF5500" font-family="Instrument Sans, sans-serif" font-size="9" font-weight="700">ACQUISITION</text>
-
-        <!-- Arrow 1 -->
-        <line x1="205" y1="77" x2="236" y2="77" stroke="#FF5500" stroke-width="2.5" />
-        <polygon points="234,71 244,77 234,83" fill="#FF5500" />
-
-        <!-- Box 2 -->
-        <rect x="244" y="18" width="192" height="118" rx="12" fill="#0A0A0A" />
-        <rect x="258" y="32" width="44" height="18" rx="9" fill="#FF5500" />
-        <text x="280" y="44" fill="#FFFFFF" font-family="Instrument Sans, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle">PART 2</text>
-        <text x="258" y="72" fill="#FAFAFA" font-family="Instrument Sans, sans-serif" font-size="14.5" font-weight="700">Turn Interest Into Sales</text>
-        <text x="258" y="92" fill="#BDBDBD" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Fast Replies, Clear Answers</text>
-        <text x="258" y="106" fill="#BDBDBD" font-family="Plus Jakarta Sans, sans-serif" font-size="10">&amp; Effortless Payment</text>
-        <text x="258" y="124" fill="#FF5500" font-family="Instrument Sans, sans-serif" font-size="9" font-weight="700">CONVERSION</text>
-
-        <!-- Arrow 2 -->
-        <line x1="441" y1="77" x2="472" y2="77" stroke="#FF5500" stroke-width="2.5" />
-        <polygon points="470,71 480,77 470,83" fill="#FF5500" />
-
-        <!-- Box 3 -->
-        <rect x="480" y="18" width="192" height="118" rx="12" fill="#0A0A0A" />
-        <rect x="494" y="32" width="44" height="18" rx="9" fill="#FF5500" />
-        <text x="516" y="44" fill="#FFFFFF" font-family="Instrument Sans, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle">PART 3</text>
-        <text x="494" y="72" fill="#FAFAFA" font-family="Instrument Sans, sans-serif" font-size="14.5" font-weight="700">Keep Them Coming Back</text>
-        <text x="494" y="92" fill="#BDBDBD" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Warm Follow-Ups, Check-Ins</text>
-        <text x="494" y="106" fill="#BDBDBD" font-family="Plus Jakarta Sans, sans-serif" font-size="10">&amp; Word-of-Mouth Loops</text>
-        <text x="494" y="124" fill="#FF5500" font-family="Instrument Sans, sans-serif" font-size="9" font-weight="700">RETENTION</text>
-      </svg>
-    </div>
 
     <p>
-      Look at why most business owners stay exhausted: they spend 100% of their energy trying to do Part 1 (posting on Instagram or boosting random ads), while Part 2 is leaking (slow replies, confusing prices) and Part 3 does not exist at all (once someone buys, or says "I will get back to you," they never hear from the business again).
+      Now, if you go online today, people will tell you that the only way to get customers is to jump on camera every morning, point at floating words, do trending dances, and pray the algorithm blesses you.
+    </p>
+
+    <p>
+      You do not have to do that. Whether you sell cakes, houses, skincare, software, haircuts, clothes, or consulting, you do not need to become a full time entertainer. You just need a calm, repeatable <strong>Customer System</strong>.
     </p>
 
     <div class="quote-ajirenike">
@@ -793,757 +601,872 @@
     </div>
 
     <p>
-      In the next four short chapters, we are going to build all three parts for your business, step by step, in plain English.
+      I wrote this playbook in plain everyday English with zero big corporate grammar. Take your time with each page, sketch along with the diagrams, and fill in the short frameworks as you go.
     </p>
 
     <div class="running-footer">
       <span class="brand-mark">AJIRENIKE<span style="color:var(--orange);">.</span></span>
-      <span>IG: @ajirenikebabatope &nbsp;•&nbsp; Playbook 01</span>
-      <span class="page-num">03 / 16</span>
+      <span>IG: @ajirenikebabatope • Playbook 01</span>
+      <span class="page-num">03 / 24</span>
     </div>
   </section>
 
-  <!-- ==================== PAGE 4: CHAPTER 1 OPENER ==================== -->
+  <!-- ==================== PAGE 4: THE SIMPLE MATH OF 1,000 ==================== -->
+  <section class="page page-white">
+    <div class="running-header">
+      <span>How to Get 1,000 Customers Monthly</span>
+      <span class="accent">The Big Picture</span>
+    </div>
+
+    <div class="eyebrow">Break Down The Number</div>
+    <h2>1,000 customers sounds huge, until you draw it on a napkin.</h2>
+
+    <p>
+      When most business owners hear "1,000 customers a month," their brain freezes. They picture needing a million followers or a giant office. Let us slow down and sketch what 1,000 actually looks like.
+    </p>
+
+    <!-- Hand-Drawn Napkin Math Diagram -->
+    <div class="sketch-box">
+      <svg viewBox="0 0 640 245" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <!-- Top Target Circle -->
+        <ellipse cx="320" cy="36" rx="150" ry="26" fill="#FFF5F0" stroke="#FF5500" stroke-width="2.8" />
+        <text x="320" y="42" fill="#111111" font-family="Instrument Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">1,000 CUSTOMERS / MONTH</text>
+
+        <!-- Three Hand-Drawn Branches -->
+        <path d="M 220 58 Q 140 80 110 105" fill="none" stroke="#111111" stroke-width="2.4" stroke-dasharray="6,4" />
+        <path d="M 320 62 L 320 105" fill="none" stroke="#111111" stroke-width="2.4" stroke-dasharray="6,4" />
+        <path d="M 420 58 Q 500 80 530 105" fill="none" stroke="#111111" stroke-width="2.4" stroke-dasharray="6,4" />
+
+        <!-- Path 1 -->
+        <rect x="12" y="108" width="194" height="122" rx="12" fill="#F6F6F4" stroke="#111111" stroke-width="2" />
+        <text x="109" y="134" fill="#FF5500" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="700" text-anchor="middle">EVERYDAY ITEMS</text>
+        <text x="109" y="164" fill="#111111" font-family="Caveat, cursive" font-size="25" font-weight="700" text-anchor="middle">33 orders a day</text>
+        <text x="109" y="190" fill="#333333" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle">Food, skincare, clothes.</text>
+        <text x="109" y="208" fill="#333333" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle">Just 3 orders per hour!</text>
+
+        <!-- Path 2 -->
+        <rect x="223" y="108" width="194" height="122" rx="12" fill="#FFF5F0" stroke="#FF5500" stroke-width="2.4" />
+        <text x="320" y="134" fill="#FF5500" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="700" text-anchor="middle">REPEAT + REFERRALS</text>
+        <text x="320" y="164" fill="#111111" font-family="Caveat, cursive" font-size="25" font-weight="700" text-anchor="middle">350 loyal fans</text>
+        <text x="320" y="190" fill="#333333" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle">Buying again + telling</text>
+        <text x="320" y="208" fill="#333333" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle">just 1 friend each.</text>
+
+        <!-- Path 3 -->
+        <rect x="434" y="108" width="194" height="122" rx="12" fill="#F6F6F4" stroke="#111111" stroke-width="2" />
+        <text x="531" y="134" fill="#111111" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="700" text-anchor="middle">HIGH-TICKET</text>
+        <text x="531" y="164" fill="#111111" font-family="Caveat, cursive" font-size="25" font-weight="700" text-anchor="middle">1,000 warm leads</text>
+        <text x="531" y="190" fill="#333333" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle">Real estate, agencies, B2B</text>
+        <text x="531" y="208" fill="#333333" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle">turning into big deals.</text>
+      </svg>
+      <div class="sketch-caption">You do not need to hunt 1,000 brand new strangers from scratch every single month!</div>
+    </div>
+
+    <p>
+      Look at how calm that becomes. Once you stop treating every month like a brand new hunt from zero, growth stops feeling stressful and starts feeling like simple math.
+    </p>
+
+    <div class="running-footer">
+      <span class="brand-mark">AJIRENIKE<span style="color:var(--orange);">.</span></span>
+      <span>IG: @ajirenikebabatope • Playbook 01</span>
+      <span class="page-num">04 / 24</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 5: THE 3-PART ENGINE ==================== -->
+  <section class="page page-white">
+    <div class="running-header">
+      <span>How to Get 1,000 Customers Monthly</span>
+      <span class="accent">The System Map</span>
+    </div>
+
+    <div class="eyebrow">How It All Connects</div>
+    <h2>Every growing business runs on one 3-Part Engine.</h2>
+
+    <p>
+      Most business owners stay exhausted because they put 100% of their effort into Part 1 (posting content or running ads), while Part 2 is leaking (slow replies, confusing buying steps) and Part 3 does not exist at all.
+    </p>
+
+    <div class="stack-card accent-left">
+      <span class="badge">Part 01 • Acquisition</span>
+      <h3>Bring The Right Buyers In</h3>
+      <p>Have an offer strangers understand in 5 seconds, and pick ONE reliable channel that puts it in front of ready buyers every week.</p>
+    </div>
+
+    <div class="stack-card dark-left">
+      <span class="badge dark">Part 02 • Conversion</span>
+      <h3>Turn Interest Into Payments</h3>
+      <p>Reply fast, answer doubts warmly like a real human, and make paying or booking effortless so ready buyers never slip away.</p>
+    </div>
+
+    <div class="stack-card accent-left">
+      <span class="badge">Part 03 • Retention</span>
+      <h3>Keep Every Good Lead Warm</h3>
+      <p>Follow up calmly with people who said "not today," check in on past buyers, and turn one happy customer into repeat sales and referrals.</p>
+    </div>
+
+    <p style="margin-top: 2mm;">
+      In the next four chapters, we will build all three parts for your exact business, one simple step at a time.
+    </p>
+
+    <div class="running-footer">
+      <span class="brand-mark">AJIRENIKE<span style="color:var(--orange);">.</span></span>
+      <span>IG: @ajirenikebabatope • Playbook 01</span>
+      <span class="page-num">05 / 24</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 6: CHAPTER 1 OPENER ==================== -->
   <section class="page page-dark" style="justify-content: center;">
     <div class="cover-glow"></div>
-
     <div style="position: relative; z-index: 2;">
       <div class="pill-dark" style="margin-bottom: 8mm;">Chapter One</div>
       <div class="chapter-big-num">01</div>
       <div class="chapter-title">Stop Selling What You Make. Start Selling What They Want.</div>
       <div class="chapter-sub">
-        Before you spend a single naira or dollar on ads, or post one more piece of content, you need an offer so clear that a tired stranger scrolling their phone understands it in five seconds.
+        Before you spend a single naira or dollar on ads, or post one more piece of content, you need an offer so clear that a tired stranger understands it in five seconds.
       </div>
-
       <div class="chapter-takeaways">
-        <div class="label">What You Will Walk Away With</div>
+        <div class="label">Inside This Chapter</div>
         <ul>
-          <li>Why people scroll past 95% of businesses (even when the product is great)</li>
-          <li>The 3-Question Offer Test anyone can use in five minutes</li>
-          <li>Real "Before &amp; After" examples across 5 completely different industries</li>
+          <li>Why people ignore 95% of businesses (even when the product is great)</li>
+          <li>The 3-Question Offer Framework you can fill out in five minutes</li>
+          <li>Clear "Before &amp; After" examples across everyday industries</li>
         </ul>
       </div>
     </div>
-
-    <div class="running-footer" style="position: absolute; bottom: 16mm; left: 18mm; right: 18mm;">
+    <div class="running-footer" style="position: absolute; bottom: 16mm; left: 16mm; right: 16mm;">
       <span class="brand-mark">AJIRENIKE<span style="color:var(--orange);">.</span></span>
       <span>Chapter 01 • The Clear Offer</span>
-      <span class="page-num">04 / 16</span>
+      <span class="page-num">06 / 24</span>
     </div>
   </section>
 
-  <!-- ==================== PAGE 5: CHAPTER 1 BODY ==================== -->
-  <section class="page page-paper">
-    <div class="running-header" style="margin-bottom: 4mm;">
+  <!-- ==================== PAGE 7: THE HEADACHE PRINCIPLE ==================== -->
+  <section class="page page-white">
+    <div class="running-header">
       <span>How to Get 1,000 Customers Monthly</span>
       <span class="accent">Chapter 01 • The Clear Offer</span>
     </div>
 
-    <div class="eyebrow" style="margin-bottom: 1.5mm;">The Foundation</div>
-    <h2 style="font-size: 17.5pt; margin-bottom: 2.5mm;">Nobody wakes up wanting your product. They wake up wanting their problem gone.</h2>
+    <div class="eyebrow">The First Rule Of Sales</div>
+    <h2>Nobody wakes up wanting your product. They wake up wanting their headache gone.</h2>
 
-    <p style="font-size: 9.6pt; margin-bottom: 2.2mm;">
-      Imagine you have a terrible headache at 3:00 PM. You do not care about the chemical formula inside the painkiller or the factory that made the bottle. You just want your head to stop pounding. Customers think the exact same way, yet most businesses list boring features (<em>"We sell quality shoes," "We bake delicious cakes"</em>) that everyone scrolls right past.
+    <p>
+      Imagine you have a pounding headache at 3:00 PM. You do not care about the chemical formula inside the painkiller or the factory that made the bottle. You just want your head to stop hurting so you can get back to your day.
     </p>
 
-    <div class="quote-dark" style="margin: 2.5mm 0; padding: 3.8mm 5.2mm;">
-      <p style="font-size: 10.4pt; margin-bottom: 1.2mm;">"If you're trying to persuade people to do something, or buy something, it seems to me you should use their language, the language they use every day, the language in which they think."</p>
+    <p>
+      Every customer in the world thinks the exact same way. Yet when most business owners talk about their work, they list boring features like <em>"We sell quality shoes," "We offer reliable real estate,"</em> or <em>"We bake delicious cakes."</em> Everyone says that. So nobody stops scrolling.
+    </p>
+
+    <div class="quote-dark">
+      <p>"If you're trying to persuade people to do something, or buy something, it seems to me you should use their language, the language they use every day, the language in which they think."</p>
       <div class="author">David Ogilvy, Father of Modern Advertising</div>
     </div>
 
-    <h3 style="font-size: 11.2pt; margin-bottom: 1.2mm;">The 3-Question Offer Test</h3>
-    <div class="grid-3" style="margin: 1.8mm 0 2.8mm 0; gap: 3.2mm;">
-      <div class="card" style="padding: 3mm 3.6mm;">
-        <span class="card-num" style="margin-bottom: 1.2mm;">Q1</span>
-        <h4 style="font-size: 9.8pt;">What annoys them now?</h4>
-        <p style="font-size: 8.5pt;">Name the exact headache they complain about to friends in plain words.</p>
-      </div>
-      <div class="card" style="padding: 3mm 3.6mm;">
-        <span class="card-num" style="margin-bottom: 1.2mm;">Q2</span>
-        <h4 style="font-size: 9.8pt;">What is life like after?</h4>
-        <p style="font-size: 8.5pt;">Paint the simple relief or result they get once they buy from you.</p>
-      </div>
-      <div class="card" style="padding: 3mm 3.6mm;">
-        <span class="card-num" style="margin-bottom: 1.2mm;">Q3</span>
-        <h4 style="font-size: 9.8pt;">Why is it safe today?</h4>
-        <p style="font-size: 8.5pt;">Remove the fear: clear price, fast delivery, proof, or a simple guarantee.</p>
-      </div>
-    </div>
-
-    <h3 style="font-size: 11.2pt; margin-bottom: 1.5mm;">How This Works In Any Industry</h3>
-    <table class="clean-table" style="margin: 1.5mm 0; font-size: 8.4pt;">
-      <thead>
-        <tr>
-          <th style="width: 21%; padding: 2.2mm 3mm;">Industry</th>
-          <th style="width: 33%; padding: 2.2mm 3mm;">What Most People Say (Ignored)</th>
-          <th style="width: 46%; padding: 2.2mm 3mm;">What Makes People Stop &amp; Buy</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td style="padding: 2mm 3mm;"><strong>Real Estate</strong><br/><span style="font-size:7.6pt;color:#666;">(Adeyemi Homes &amp; Locari)</span></td>
-          <td style="padding: 2mm 3mm;">"3-bedroom flat available in Lekki. DM for price."</td>
-          <td style="padding: 2mm 3mm;">"Tired of paying inspection fees for fake apartments? Watch a live virtual tour on WhatsApp before you leave home."</td>
-        </tr>
-        <tr>
-          <td style="padding: 2mm 3mm;"><strong>Skincare / Food</strong><br/><span style="font-size:7.6pt;color:#666;">(Soya Plus &amp; Cecile Etoile)</span></td>
-          <td style="padding: 2mm 3mm;">"100% organic natural cream. Order now!"</td>
-          <td style="padding: 2mm 3mm;">"Take a 60-second skin check on WhatsApp and get the exact 2-step routine for stubborn dark spots."</td>
-        </tr>
-        <tr>
-          <td style="padding: 2mm 3mm;"><strong>Barber / Salon</strong></td>
-          <td style="padding: 2mm 3mm;">"Fresh cuts every day. Walk in anytime."</td>
-          <td style="padding: 2mm 3mm;">"Book your exact chair time in 30 seconds. Zero waiting for 2 hours on Saturday morning."</td>
-        </tr>
-        <tr>
-          <td style="padding: 2mm 3mm;"><strong>Clothing Brand</strong></td>
-          <td style="padding: 2mm 3mm;">"New collection out now. Quality fabric."</td>
-          <td style="padding: 2mm 3mm;">"Linen shirts cut for tall shoulders that stay crisp in 35°C heat. Free exchange if the fit is off."</td>
-        </tr>
-        <tr>
-          <td style="padding: 2mm 3mm;"><strong>Service / Agency</strong></td>
-          <td style="padding: 2mm 3mm;">"We help brands grow with digital marketing."</td>
-          <td style="padding: 2mm 3mm;">"We build your ads and WhatsApp sales system so you stop losing late-night buyers while you sleep."</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="margin-note" style="margin-top: 2mm;">
-      <span class="hand" style="font-size: 13.5pt; white-space: nowrap;">Quick check:</span>
-      <span style="font-size: 8.5pt; color: var(--ink-muted); line-height: 1.38;">When we helped Adeyemi Homes close a <strong>₦75M property</strong>, we did not run a noisy listing flyer. We spoke directly to how a serious investor thinks about safety, location, and long term value.</span>
+    <div class="framework-box">
+      <div class="framework-title">Your 3-Question Offer Framework</div>
+      <p style="font-size: 13pt; margin-bottom: 2.5mm;"><strong>1. What annoying problem do they complain about right now?</strong> (Use their exact everyday words.)</p>
+      <p style="font-size: 13pt; margin-bottom: 2.5mm;"><strong>2. What does life look like after they buy from you?</strong> (Paint the simple relief or result.)</p>
+      <p style="font-size: 13pt; margin-bottom: 0;"><strong>3. Why is it safe to try you today?</strong> (Clear price, fast delivery, proof, or a simple guarantee.)</p>
     </div>
 
     <div class="running-footer">
       <span class="brand-mark">AJIRENIKE<span style="color:var(--orange);">.</span></span>
-      <span>IG: @ajirenikebabatope &nbsp;•&nbsp; Playbook 01</span>
-      <span class="page-num">05 / 16</span>
+      <span>IG: @ajirenikebabatope • Playbook 01</span>
+      <span class="page-num">07 / 24</span>
     </div>
   </section>
 
-  <!-- ==================== PAGE 6: CHAPTER 2 OPENER ==================== -->
+  <!-- ==================== PAGE 8: INDUSTRY EXAMPLES (CLEAR & LARGE) ==================== -->
+  <section class="page page-white">
+    <div class="running-header">
+      <span>How to Get 1,000 Customers Monthly</span>
+      <span class="accent">Chapter 01 • Offer Examples</span>
+    </div>
+
+    <div class="eyebrow">See The Difference</div>
+    <h2>How a clear offer transforms any industry.</h2>
+
+    <p>
+      Look at how changing what you say immediately makes the right buyer stop and listen:
+    </p>
+
+    <div class="stack-card accent-left" style="padding: 4.5mm 5.5mm;">
+      <span class="badge">Real Estate • Adeyemi Homes &amp; Locari</span>
+      <p style="font-size: 12.6pt; color: #666; margin-bottom: 1.5mm;"><strong>Ignored:</strong> "3-bedroom flat available in Lekki. DM for price."</p>
+      <p style="font-size: 13pt; margin-bottom: 0;"><strong>Stops Buyers:</strong> "Tired of paying inspection fees for fake apartments? Watch a live virtual tour on WhatsApp before you even leave home." (When we helped Adeyemi Homes close a <strong>₦75M property</strong>, we spoke directly to safety, location, and long term value instead of running a generic listing flyer.)</p>
+    </div>
+
+    <div class="stack-card dark-left" style="padding: 4.5mm 5.5mm;">
+      <span class="badge dark">Skincare &amp; Consumer • Cecile Etoile &amp; Soya Plus</span>
+      <p style="font-size: 12.6pt; color: #666; margin-bottom: 1.5mm;"><strong>Ignored:</strong> "100% organic natural cream. Order now!"</p>
+      <p style="font-size: 13pt; margin-bottom: 0;"><strong>Stops Buyers:</strong> "Take a 60-second skin check on WhatsApp and get the exact 2-step routine for stubborn dark spots."</p>
+    </div>
+
+    <div class="stack-card accent-left" style="padding: 4.5mm 5.5mm;">
+      <span class="badge">Local Service • Barber / Salon / Clothing</span>
+      <p style="font-size: 12.6pt; color: #666; margin-bottom: 1.5mm;"><strong>Ignored:</strong> "Fresh cuts every day. Walk in anytime."</p>
+      <p style="font-size: 13pt; margin-bottom: 0;"><strong>Stops Buyers:</strong> "Book your exact chair time in 30 seconds. Zero waiting for two hours on Saturday morning."</p>
+    </div>
+
+    <div class="running-footer">
+      <span class="brand-mark">AJIRENIKE<span style="color:var(--orange);">.</span></span>
+      <span>IG: @ajirenikebabatope • Playbook 01</span>
+      <span class="page-num">08 / 24</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 9: CHAPTER 2 OPENER ==================== -->
   <section class="page page-dark" style="justify-content: center;">
     <div class="cover-glow"></div>
-
     <div style="position: relative; z-index: 2;">
       <div class="pill-dark" style="margin-bottom: 8mm;">Chapter Two</div>
       <div class="chapter-big-num">02</div>
       <div class="chapter-title">How to Get Seen Every Day Without Acting Like an Influencer.</div>
       <div class="chapter-sub">
-        You do not need to dance, lip-sync, or chase every trending sound. You only need to pick ONE reliable way to put your clear offer in front of the exact people who already want it.
+        You do not need to dance, lip-sync, or chase trending sounds. You only need to pick ONE reliable channel and run it properly.
       </div>
-
       <div class="chapter-takeaways">
-        <div class="label">What You Will Walk Away With</div>
+        <div class="label">Inside This Chapter</div>
         <ul>
-          <li>The 4 quiet, repeatable channels that bring real buyers without viral luck</li>
-          <li>How we used real stories (Theecittii) to cross 100,000+ organic YouTube views for Locari</li>
-          <li>The 3-Post-a-Week Non-Dancing Formula you can film or write in 30 minutes</li>
+          <li>The 4 quiet traffic channels that bring buyers every week</li>
+          <li>How Theecittii crossed 100,000+ organic YouTube views for Locari</li>
+          <li>The 3-Post-a-Week Non-Dancing Formula &amp; fill-in-the-blank script</li>
         </ul>
       </div>
     </div>
-
-    <div class="running-footer" style="position: absolute; bottom: 16mm; left: 18mm; right: 18mm;">
+    <div class="running-footer" style="position: absolute; bottom: 16mm; left: 16mm; right: 16mm;">
       <span class="brand-mark">AJIRENIKE<span style="color:var(--orange);">.</span></span>
       <span>Chapter 02 • Non-Dancing Traffic</span>
-      <span class="page-num">06 / 16</span>
+      <span class="page-num">09 / 24</span>
     </div>
   </section>
 
-  <!-- ==================== PAGE 7: CHAPTER 2 - THE 4 CHANNELS ==================== -->
-  <section class="page page-paper">
+  <!-- ==================== PAGE 10: CHANNELS 1 & 2 ==================== -->
+  <section class="page page-white">
     <div class="running-header">
       <span>How to Get 1,000 Customers Monthly</span>
-      <span class="accent">Chapter 02 • Non-Dancing Traffic</span>
+      <span class="accent">Chapter 02 • Channels 1 &amp; 2</span>
     </div>
 
     <div class="eyebrow">Pick One Door &amp; Master It</div>
-    <h2>The 4 quiet ways real businesses get customers every single day.</h2>
+    <h2>Two quiet ways to put your offer in front of buyers daily.</h2>
 
     <p>
-      One big mistake founders make is trying to be everywhere at once (TikTok, X, YouTube, LinkedIn, flyers, radio), doing all of them halfway and quitting after three weeks. Instead, pick <strong>one</strong> of these four channels, make it work smoothly, and only add a second one later.
+      One big mistake founders make is trying to be on six platforms at once, doing all of them halfway, and quitting after three weeks. Pick <strong>one</strong> channel first.
     </p>
 
-    <div class="grid-2" style="margin-top: 3mm;">
-      <div class="card">
-        <span class="card-num">CHANNEL 01</span>
-        <h4>Story-First Content (Zero Dancing)</h4>
-        <p style="margin-bottom: 2mm;">Instead of begging people to buy, tell honest stories about their everyday world. You can talk calmly to camera, use simple voiceovers over everyday clips, or write clean text carousels.</p>
-        <p style="font-size: 8.5pt; color: var(--ink); background: var(--paper-warm); padding: 2mm 2.8mm; border-radius: 6px;">
-          <strong>Real Proof:</strong> While building <strong>Locari</strong>, we saw many renters were not moving that exact week. So we started <strong>Theecittii</strong>, telling real stories about city life, naturally sponsored by Locari. It crossed <strong>100,000+ organic views on YouTube alone</strong> and sends warm buyers every week.
-        </p>
-      </div>
-
-      <div class="card">
-        <span class="card-num">CHANNEL 02</span>
-        <h4>Direct-Intent Paid Ads (Meta &amp; Google)</h4>
-        <p style="margin-bottom: 2mm;">If you have a proven offer and a budget, paid ads are the fastest predictable tap. You do not need to wait for the algorithm. You simply pay to show your clear message directly to buyers.</p>
-        <p style="font-size: 8.5pt; color: var(--ink); background: var(--paper-warm); padding: 2mm 2.8mm; border-radius: 6px;">
-          <strong>Real Proof:</strong> When we aligned messaging, paid ads, and conversion for <strong>LeadDyamond</strong>, the business scaled to over <strong>₦500 million in revenue</strong> and <strong>30,000+ paying customers</strong>, without chasing viral trends.
-        </p>
-      </div>
-
-      <div class="card">
-        <span class="card-num">CHANNEL 03</span>
-        <h4>Borrowed Audiences (Partnerships)</h4>
-        <p style="margin-bottom: 2mm;">Someone else already spent years gathering your exact customers. Instead of starting from zero, partner with them! Offer a commission, a joint bundle, or a helpful workshop.</p>
-        <p style="font-size: 8.5pt; color: var(--ink); background: var(--paper-warm); padding: 2mm 2.8mm; border-radius: 6px;">
-          <strong>Example:</strong> A cake baker partners with 5 event planners. A skincare brand partners with 10 trusted estheticians. A web designer partners with a copywriter. Instant trust on day one.
-        </p>
-      </div>
-
-      <div class="card">
-        <span class="card-num">CHANNEL 04</span>
-        <h4>Search &amp; Local Discovery</h4>
-        <p style="margin-bottom: 2mm;">Every second, people type their exact problem into Google, Google Maps, YouTube, and Instagram search. Showing up when someone is actively looking beats interrupting someone who is bored.</p>
-        <p style="font-size: 8.5pt; color: var(--ink); background: var(--paper-warm); padding: 2mm 2.8mm; border-radius: 6px;">
-          <strong>Simple Start:</strong> Claim your Google Business Profile with 20 real customer reviews, and answer the top 10 questions buyers always ask you in short posts or videos.
-        </p>
-      </div>
+    <div class="stack-card accent-left">
+      <span class="badge">Channel 01 • Story-First Content</span>
+      <h3>Tell honest stories about their everyday world</h3>
+      <p style="margin-bottom: 2.5mm;">You do not need skits or dances. Talk calmly to camera, use simple voiceovers over everyday clips, or post clean text slides about the real problems your buyers face.</p>
+      <p style="font-size: 12.6pt; background: #F6F6F4; padding: 3.5mm 4.5mm; border-radius: 8px; margin-bottom: 0;">
+        <strong>For example, take Locari:</strong> Many renters discovering us were not moving that exact week. So we launched <strong>Theecittii</strong>, telling real stories about city life, naturally sponsored by Locari. It crossed <strong>100,000+ organic views on YouTube alone</strong> and sends warm buyers every week.
+      </p>
     </div>
 
-    <div class="quote-dark" style="margin-top: 4mm;">
+    <div class="stack-card dark-left">
+      <span class="badge dark">Channel 02 • Direct-Intent Paid Ads</span>
+      <h3>Pay to show your clear offer directly to ready buyers</h3>
+      <p style="margin-bottom: 2.5mm;">If you have a proven offer and a marketing budget, Meta and Google ads are the fastest predictable tap. You never have to wait for viral luck.</p>
+      <p style="font-size: 12.6pt; background: #F6F6F4; padding: 3.5mm 4.5mm; border-radius: 8px; margin-bottom: 0;">
+        <strong>Look at what happened with LeadDyamond:</strong> When we aligned their messaging, paid ads, and conversion system, the business scaled to over <strong>₦500 million in revenue</strong> and <strong>30,000+ paying customers</strong> without chasing viral trends.
+      </p>
+    </div>
+
+    <div class="running-footer">
+      <span class="brand-mark">AJIRENIKE<span style="color:var(--orange);">.</span></span>
+      <span>IG: @ajirenikebabatope • Playbook 01</span>
+      <span class="page-num">10 / 24</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 11: CHANNELS 3 & 4 ==================== -->
+  <section class="page page-white">
+    <div class="running-header">
+      <span>How to Get 1,000 Customers Monthly</span>
+      <span class="accent">Chapter 02 • Channels 3 &amp; 4</span>
+    </div>
+
+    <div class="eyebrow">Two More Reliable Doors</div>
+    <h2>Borrow trust, or show up right when they search.</h2>
+
+    <div class="stack-card accent-left">
+      <span class="badge">Channel 03 • Borrowed Audiences (Partnerships)</span>
+      <h3>Let trusted voices introduce you on day one</h3>
+      <p style="margin-bottom: 2.5mm;">Someone else has already spent years gathering your exact customers. Instead of starting from zero, partner with them through a commission, a joint bundle, or a helpful session.</p>
+      <p style="font-size: 12.6pt; background: #F6F6F4; padding: 3.5mm 4.5mm; border-radius: 8px; margin-bottom: 0;">
+        <strong>For example:</strong> A cake baker partners with 5 wedding planners. A skincare brand partners with 10 trusted estheticians. A web designer partners with a copywriter. You borrow years of trust overnight.
+      </p>
+    </div>
+
+    <div class="stack-card dark-left">
+      <span class="badge dark">Channel 04 • Search &amp; Local Discovery</span>
+      <h3>Show up when people actively type their problem</h3>
+      <p style="margin-bottom: 2.5mm;">Every minute, people type their exact problem into Google, Google Maps, YouTube, and Instagram Search. Answering someone who is actively searching beats interrupting someone who is bored.</p>
+      <p style="font-size: 12.6pt; background: #F6F6F4; padding: 3.5mm 4.5mm; border-radius: 8px; margin-bottom: 0;">
+        <strong>Simple start:</strong> Claim your Google Business Profile, collect 20 honest customer reviews, and answer the top 10 questions buyers always ask you in short posts.
+      </p>
+    </div>
+
+    <div class="quote-dark" style="margin-top: 3mm;">
       <p>"If you can get just one distribution channel to work, you have a great business. If you try for several but don't nail one, you're finished."</p>
       <div class="author">Peter Thiel, Zero to One</div>
     </div>
 
     <div class="running-footer">
       <span class="brand-mark">AJIRENIKE<span style="color:var(--orange);">.</span></span>
-      <span>IG: @ajirenikebabatope &nbsp;•&nbsp; Playbook 01</span>
-      <span class="page-num">07 / 16</span>
+      <span>IG: @ajirenikebabatope • Playbook 01</span>
+      <span class="page-num">11 / 24</span>
     </div>
   </section>
 
-  <!-- ==================== PAGE 8: CHAPTER 2 PRACTICAL FORMULA ==================== -->
-  <section class="page page-paper">
+  <!-- ==================== PAGE 12: THE 3-POST FORMULA ==================== -->
+  <section class="page page-white">
     <div class="running-header">
       <span>How to Get 1,000 Customers Monthly</span>
-      <span class="accent">Chapter 02 • The 3-Post Formula</span>
+      <span class="accent">Chapter 02 • Weekly Content Rhythm</span>
     </div>
 
     <div class="eyebrow">Simple Weekly Routine</div>
     <h2>The 3-Post-a-Week Non-Dancing Formula</h2>
 
     <p>
-      Even if you run paid ads, people will still check your page to see if you are real before they send you money. Here is a calm, adult way to post three times a week using plain words, simple slides, or a calm 60 second talk to camera:
+      Even if you run paid ads, serious buyers will still check your page to see if you are trustworthy before sending money. Here is a calm, adult rhythm you can film or write in 30 minutes a week:
     </p>
 
-    <div class="grid-3" style="margin: 3.5mm 0;">
-      <div class="card" style="border-top: 3px solid var(--orange);">
-        <span class="card-num">POST 1 • MONDAY</span>
-        <h4>The Real Problem</h4>
-        <p>Talk about one annoying mistake or headache your customer faces right now. Make them say, <em>"Wow, this person really understands my life."</em></p>
-      </div>
-      <div class="card" style="border-top: 3px solid var(--obsidian);">
-        <span class="card-num" style="background:var(--obsidian);">POST 2 • WEDNESDAY</span>
-        <h4>Proof &amp; Behind-the-Scenes</h4>
-        <p>Show your work in action: packing an order, fixing a client's problem, a customer review, or a short story of how a past buyer got a result.</p>
-      </div>
-      <div class="card" style="border-top: 3px solid var(--orange);">
-        <span class="card-num">POST 3 • FRIDAY</span>
-        <h4>The Clear Invitation</h4>
-        <p>Tell people plainly what you sell, who it is for, what it fixes, and the exact one step to order or message you today.</p>
-      </div>
+    <div class="stack-card accent-left">
+      <span class="badge">Monday • Post 1</span>
+      <h3>The Everyday Problem</h3>
+      <p>Talk about one annoying headache or mistake your buyer faces right now. Make them think, <em>"Wow, this person really understands my life."</em></p>
     </div>
 
-    <div class="callout-box" style="margin-top: 4mm;">
-      <div class="eyebrow" style="margin-bottom: 2mm;">Fill-In-The-Blank 60-Second Story Template</div>
-      <p style="font-size: 9.4pt; margin-bottom: 2.5mm;">
-        Use this exact flow for a short video, a LinkedIn post, a carousel, or an ad script. Notice there is zero hype, just warm, human conversation:
-      </p>
-      <div class="chat-step">
-        <div class="chat-badge">1</div>
-        <div class="chat-text">
-          <p><strong>The Relatable Hook (First 3 seconds):</strong> Call out the real-life moment.</p>
-          <div class="chat-example">"Have you ever noticed how [common frustrating thing] happens right when you need [desired outcome] the most?"</div>
-        </div>
-      </div>
-      <div class="chat-step">
-        <div class="chat-badge">2</div>
-        <div class="chat-text">
-          <p><strong>The Quick Story (Next 25 seconds):</strong> Walk them through what actually happened. Do not spoil the ending early.</p>
-          <div class="chat-example">"Last week, a customer messaged us after wasting money trying [old broken way]. And honestly, I see this happen every single week..."</div>
-        </div>
-      </div>
-      <div class="chat-step">
-        <div class="chat-badge">3</div>
-        <div class="chat-text">
-          <p><strong>The Simple Fix (Next 20 seconds):</strong> Explain the one clear thing that changed the result.</p>
-          <div class="chat-example">"Instead of doing [old way], we simply switched to [your clear approach/product]. Within [timeframe], [specific real result]."</div>
-        </div>
-      </div>
-      <div class="chat-step">
-        <div class="chat-badge">4</div>
-        <div class="chat-text">
-          <p><strong>The Calm Next Step (Last 5 seconds):</strong> Make it effortless to act.</p>
-          <div class="chat-example">"If you are dealing with this right now, send us the word '[KEYWORD]' on WhatsApp and we will send you the exact details."</div>
-        </div>
-      </div>
+    <div class="stack-card dark-left">
+      <span class="badge dark">Wednesday • Post 2</span>
+      <h3>Show Your Work &amp; Customer Results</h3>
+      <p>Show how you pack an order, how you solve a client's issue, a customer review, or a short story of a past buyer's result.</p>
     </div>
 
-    <div class="margin-note" style="margin-top: 3mm;">
-      <span class="hand" style="font-size: 15pt;">Remember:</span>
-      <span style="font-size: 9.2pt; color: var(--ink-muted);">You do not need 100,000 views from teenagers who will never buy. You need 500 views from the exact people who have the problem you solve.</span>
+    <div class="stack-card accent-left">
+      <span class="badge">Friday • Post 3</span>
+      <h3>The Clear Invitation</h3>
+      <p>Tell people plainly what you sell, who it is for, what problem it fixes, and the one simple step to order or message you today.</p>
+    </div>
+
+    <div class="hand" style="text-align: center; margin-top: 2mm;">
+      500 views from the right buyers beats 100,000 views from people who will never buy.
     </div>
 
     <div class="running-footer">
       <span class="brand-mark">AJIRENIKE<span style="color:var(--orange);">.</span></span>
-      <span>IG: @ajirenikebabatope &nbsp;•&nbsp; Playbook 01</span>
-      <span class="page-num">08 / 16</span>
+      <span>IG: @ajirenikebabatope • Playbook 01</span>
+      <span class="page-num">12 / 24</span>
     </div>
   </section>
 
-  <!-- ==================== PAGE 9: CHAPTER 3 OPENER ==================== -->
+  <!-- ==================== PAGE 13: 60-SECOND STORY TEMPLATE ==================== -->
+  <section class="page page-white">
+    <div class="running-header">
+      <span>How to Get 1,000 Customers Monthly</span>
+      <span class="accent">Chapter 02 • Fill-In-The-Blank Script</span>
+    </div>
+
+    <div class="eyebrow">Use This For Video, Carousels, Or Ads</div>
+    <h2>The 60-Second Calm Story Template</h2>
+
+    <p>
+      Whenever you sit down to write a post, record a short video, or launch an ad, follow these four simple beats. Notice there is zero hype, just warm human conversation:
+    </p>
+
+    <div class="framework-box" style="padding: 5mm 6mm;">
+      <div class="framework-title">Step 1 • The Relatable Hook (First 3 Seconds)</div>
+      <p style="font-size: 13pt; font-style: italic; margin-bottom: 4mm;">"Have you ever noticed how [common frustrating thing] happens right when you need [desired outcome] the most?"</p>
+
+      <div class="framework-title">Step 2 • The Short Story (Next 25 Seconds)</div>
+      <p style="font-size: 13pt; font-style: italic; margin-bottom: 4mm;">"Last week, a customer reached out after wasting money trying [old broken way]. And honestly, I see this happen every single week..."</p>
+
+      <div class="framework-title">Step 3 • The Simple Fix (Next 20 Seconds)</div>
+      <p style="font-size: 13pt; font-style: italic; margin-bottom: 4mm;">"Instead of doing [old way], we simply switched to [your clear approach or product]. Within [timeframe], [specific result]."</p>
+
+      <div class="framework-title">Step 4 • The Calm Next Step (Last 5 Seconds)</div>
+      <p style="font-size: 13pt; font-style: italic; margin-bottom: 0;">"If you are dealing with this right now, send us the word '[KEYWORD]' on WhatsApp and we will send you the exact details."</p>
+    </div>
+
+    <div class="running-footer">
+      <span class="brand-mark">AJIRENIKE<span style="color:var(--orange);">.</span></span>
+      <span>IG: @ajirenikebabatope • Playbook 01</span>
+      <span class="page-num">13 / 24</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 14: CHAPTER 3 OPENER ==================== -->
   <section class="page page-dark" style="justify-content: center;">
     <div class="cover-glow"></div>
-
     <div style="position: relative; z-index: 2;">
       <div class="pill-dark" style="margin-bottom: 8mm;">Chapter Three</div>
       <div class="chapter-big-num">03</div>
       <div class="chapter-title">The Silent Money Leak: Why Interested People Leave Without Buying.</div>
       <div class="chapter-sub">
-        Getting attention is only half the game. Most businesses already get enough messages and clicks to double their income, but they lose the buyer in the awkward gap between "How much?" and payment.
+        Most businesses already get enough messages and clicks to double their sales. They simply lose the buyer in the awkward gap between "How much?" and payment.
       </div>
-
       <div class="chapter-takeaways">
-        <div class="label">What You Will Walk Away With</div>
+        <div class="label">Inside This Chapter</div>
         <ul>
-          <li>Why replying 4 hours late quietly kills half of your sales</li>
-          <li>How automated WhatsApp systems (like Chatty &amp; Sarah) close sales in under 5 seconds</li>
-          <li>A copy-and-paste 4-Step DM Closing Script you can use today with zero software</li>
+          <li>The Speed-to-Reply chart that shows why late replies kill half your sales</li>
+          <li>How Chatty and Sarah close sales in under 5 seconds on WhatsApp</li>
+          <li>The 4-Step Chat Script you can copy and use today for free</li>
         </ul>
       </div>
     </div>
-
-    <div class="running-footer" style="position: absolute; bottom: 16mm; left: 18mm; right: 18mm;">
+    <div class="running-footer" style="position: absolute; bottom: 16mm; left: 16mm; right: 16mm;">
       <span class="brand-mark">AJIRENIKE<span style="color:var(--orange);">.</span></span>
       <span>Chapter 03 • Turning Interest Into Sales</span>
-      <span class="page-num">09 / 16</span>
+      <span class="page-num">14 / 24</span>
     </div>
   </section>
 
-  <!-- ==================== PAGE 10: CHAPTER 3 - THE 5-MINUTE RULE ==================== -->
-  <section class="page page-paper">
+  <!-- ==================== PAGE 15: SPEED-TO-REPLY BAR CHART ==================== -->
+  <section class="page page-white">
     <div class="running-header">
       <span>How to Get 1,000 Customers Monthly</span>
       <span class="accent">Chapter 03 • Plugging The Leak</span>
     </div>
 
     <div class="eyebrow">Speed &amp; Simplicity Win</div>
-    <h2>When someone asks "How much?" at 9 PM, they are ready to buy at 9 PM, not tomorrow afternoon.</h2>
+    <h2>When someone asks "How much?" at 9 PM, they want to buy at 9 PM.</h2>
 
     <p>
-      Think about your own life. You are lying on your bed at 9:15 PM scrolling your phone. You see something you really want. You send a message: <em>"Hi, is this available? How much?"</em>
-    </p>
-    <p>
-      If the business replies in 20 seconds, answers your two questions warmly, and sends a clean payment link, you pay right there. If they reply tomorrow at 1:30 PM while you are stuck in traffic or in a meeting, the feeling is gone. You tell yourself <em>"I will check later,"</em> and you never buy.
+      Think about your own life. You are resting at 9:15 PM scrolling your phone. You see something you love and message: <em>"Hi, is this available? How much?"</em> If they reply in 30 seconds, you pay right there. If they reply tomorrow at 1:30 PM while you are busy, the feeling is gone.
     </p>
 
-    <!-- SVG Comparison Diagram -->
-    <div class="svg-wrap" style="padding: 3.5mm;">
-      <svg viewBox="0 0 680 148" width="100%" xmlns="http://www.w3.org/2000/svg">
-        <!-- Broken Flow -->
-        <text x="12" y="18" fill="#888888" font-family="Instrument Sans, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1">THE LEAKY WAY (MOST BUSINESSES)</text>
-        <rect x="12" y="26" width="145" height="36" rx="7" fill="#EFECE5" stroke="#D5CFC4" />
-        <text x="84" y="48" fill="#333" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" text-anchor="middle">Buyer sends DM at 9 PM</text>
-        <line x1="160" y1="44" x2="184" y2="44" stroke="#B0A89C" stroke-width="1.8" />
-        <rect x="188" y="26" width="155" height="36" rx="7" fill="#EFECE5" stroke="#D5CFC4" />
-        <text x="265" y="48" fill="#333" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" text-anchor="middle">Reply comes 16 hours later</text>
-        <line x1="346" y1="44" x2="370" y2="44" stroke="#B0A89C" stroke-width="1.8" />
-        <rect x="374" y="26" width="142" height="36" rx="7" fill="#EFECE5" stroke="#D5CFC4" />
-        <text x="445" y="48" fill="#333" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" text-anchor="middle">Just drops a cold price</text>
-        <line x1="519" y1="44" x2="543" y2="44" stroke="#B0A89C" stroke-width="1.8" />
-        <rect x="547" y="26" width="121" height="36" rx="7" fill="#FCE8E6" stroke="#E8B4B0" />
-        <text x="607" y="48" fill="#A61C1C" font-family="Instrument Sans, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle">Buyer ghosts</text>
+    <!-- Visual Bar Chart: Speed to Reply vs Chance of Closing -->
+    <div class="sketch-box">
+      <svg viewBox="0 0 640 230" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <text x="320" y="22" fill="#111111" font-family="Instrument Sans, sans-serif" font-size="14" font-weight="700" text-anchor="middle">HOW FAST YOU REPLY VS. BUYER INTEREST</text>
 
-        <!-- Smooth Flow -->
-        <text x="12" y="88" fill="#FF5500" font-family="Instrument Sans, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1">THE SMOOTH SYSTEM (CONVERTS 24/7)</text>
-        <rect x="12" y="96" width="145" height="40" rx="7" fill="#0A0A0A" />
-        <text x="84" y="120" fill="#FAFAFA" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" text-anchor="middle">Buyer clicks or DMs</text>
-        <line x1="160" y1="116" x2="184" y2="116" stroke="#FF5500" stroke-width="2" />
-        <rect x="188" y="96" width="155" height="40" rx="7" fill="#0A0A0A" />
-        <text x="265" y="120" fill="#FAFAFA" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" text-anchor="middle">Warm reply in &lt; 60 sec</text>
-        <line x1="346" y1="116" x2="370" y2="116" stroke="#FF5500" stroke-width="2" />
-        <rect x="374" y="96" width="142" height="40" rx="7" fill="#0A0A0A" />
-        <text x="445" y="120" fill="#FAFAFA" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" text-anchor="middle">Guided match + answers</text>
-        <line x1="519" y1="116" x2="543" y2="116" stroke="#FF5500" stroke-width="2" />
-        <rect x="547" y="96" width="121" height="40" rx="7" fill="#FF5500" />
-        <text x="607" y="120" fill="#FFFFFF" font-family="Instrument Sans, sans-serif" font-size="9.8" font-weight="700" text-anchor="middle">Paid in 2 mins</text>
+        <!-- Axes -->
+        <line x1="60" y1="185" x2="600" y2="185" stroke="#111111" stroke-width="2.5" />
+        <line x1="60" y1="45" x2="60" y2="185" stroke="#111111" stroke-width="2.5" />
+
+        <!-- Bar 1: Under 5 mins -->
+        <rect x="95" y="55" width="95" height="130" rx="6" fill="#FF5500" />
+        <text x="142" y="47" fill="#FF5500" font-family="Caveat, cursive" font-size="21" font-weight="700" text-anchor="middle">Highest!</text>
+        <text x="142" y="206" fill="#111111" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">&lt; 5 Mins</text>
+
+        <!-- Bar 2: 30 mins -->
+        <rect x="230" y="102" width="95" height="83" rx="6" fill="#111111" />
+        <text x="277" y="94" fill="#333333" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Cooling off</text>
+        <text x="277" y="206" fill="#111111" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">30 Mins</text>
+
+        <!-- Bar 3: 3 Hours -->
+        <rect x="365" y="142" width="95" height="43" rx="6" fill="#888888" />
+        <text x="412" y="134" fill="#666666" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Distracted</text>
+        <text x="412" y="206" fill="#111111" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">3 Hours</text>
+
+        <!-- Bar 4: Next Day -->
+        <rect x="500" y="168" width="95" height="17" rx="4" fill="#D5D2CA" />
+        <text x="547" y="159" fill="#A61C1C" font-family="Caveat, cursive" font-size="19" font-weight="700" text-anchor="middle">Ghosted :(</text>
+        <text x="547" y="206" fill="#111111" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Next Day</text>
       </svg>
-    </div>
-
-    <h3>How We Fixed This In Real Businesses</h3>
-    <div class="grid-2" style="margin-top: 2.5mm;">
-      <div class="card">
-        <span class="card-num">REAL ESTATE • CHATTY</span>
-        <h4>Under 5 Seconds on WhatsApp</h4>
-        <p>For <strong>Locari</strong>, renters hated waiting hours for agents. We built <strong>Chatty</strong> inside WhatsApp to greet them in seconds, show verified apartments with walkthrough videos, book live virtual tours, and process safe escrow payments 24/7.</p>
-      </div>
-      <div class="card">
-        <span class="card-num">SKINCARE • SARAH</span>
-        <h4>Personal Advice Without Burnout</h4>
-        <p>For <strong>Cecile Etoile</strong> skincare, buyers always had personal skin questions before ordering. We built <strong>Sarah</strong> to run a quick skin check on WhatsApp, recommend the right routine, answer ingredient questions, and take orders while the founder sleeps.</p>
-      </div>
-    </div>
-
-    <div class="callout-orange" style="margin-top: 3mm;">
-      <div style="font-family: var(--font-display); font-weight: 700; font-size: 9.5pt; color: var(--orange); margin-bottom: 1mm;">NO FANCY TECH BUDGET YET? START FREE TODAY:</div>
-      <p style="font-size: 9.1pt;">
-        Download the free <strong>WhatsApp Business</strong> app, set up an instant warm greeting message, save your top 5 answers as Quick Replies (<code>/price</code>, <code>/delivery</code>, <code>/pay</code>), and put a clear 1-page order or booking link in your bio. You just plugged 60% of your leak in 20 minutes.
-      </p>
+      <div class="sketch-caption">Every hour you wait gives your buyer time to forget you or pay your competitor.</div>
     </div>
 
     <div class="running-footer">
       <span class="brand-mark">AJIRENIKE<span style="color:var(--orange);">.</span></span>
-      <span>IG: @ajirenikebabatope &nbsp;•&nbsp; Playbook 01</span>
-      <span class="page-num">10 / 16</span>
+      <span>IG: @ajirenikebabatope • Playbook 01</span>
+      <span class="page-num">15 / 24</span>
     </div>
   </section>
 
-  <!-- ==================== PAGE 11: CHAPTER 3 - 4-STEP DM SCRIPT ==================== -->
-  <section class="page page-paper">
+  <!-- ==================== PAGE 16: AUTOMATION & ZERO-BUDGET FIX ==================== -->
+  <section class="page page-white">
+    <div class="running-header">
+      <span>How to Get 1,000 Customers Monthly</span>
+      <span class="accent">Chapter 03 • Fast Conversion</span>
+    </div>
+
+    <div class="eyebrow">How Businesses Fix This</div>
+    <h2>Attend to buyers in seconds, even when you are busy or asleep.</h2>
+
+    <div class="example-box">
+      <div class="ex-label">For example, look at Chatty (Locari) &amp; Sarah (Cecile Etoile):</div>
+      <p style="font-size: 13pt; margin-bottom: 2.5mm;">
+        For <strong>Locari</strong>, renters hated waiting hours for property agents. So we built <strong>Chatty</strong> inside WhatsApp to greet them in under 5 seconds, match them to verified apartments with walkthrough videos, book live virtual tours, and process safe escrow payments 24/7.
+      </p>
+      <p style="font-size: 13pt; margin-bottom: 0;">
+        For <strong>Cecile Etoile</strong> skincare, buyers always had personal skin questions before ordering. We built <strong>Sarah</strong> to run a quick skin check on WhatsApp, recommend the right routine, answer questions, and take orders while the founder sleeps.
+      </p>
+    </div>
+
+    <div class="framework-box">
+      <div class="framework-title">No Tech Budget Yet? Do This Free In 20 Minutes Today</div>
+      <ul class="big-list" style="margin-bottom: 0;">
+        <li>Download the free <strong>WhatsApp Business</strong> app and turn on an instant warm Greeting Message.</li>
+        <li>Save your top 5 answers as Quick Replies (<code>/price</code>, <code>/delivery</code>, <code>/pay</code>) so replying takes 3 taps.</li>
+        <li>Put one clean order or booking link right in your bio so ready buyers can pay without waiting for you.</li>
+      </ul>
+    </div>
+
+    <div class="running-footer">
+      <span class="brand-mark">AJIRENIKE<span style="color:var(--orange);">.</span></span>
+      <span>IG: @ajirenikebabatope • Playbook 01</span>
+      <span class="page-num">16 / 24</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 17: THE 4-STEP CHAT SCRIPT ==================== -->
+  <section class="page page-white">
     <div class="running-header">
       <span>How to Get 1,000 Customers Monthly</span>
       <span class="accent">Chapter 03 • The Closing Script</span>
     </div>
 
-    <div class="eyebrow">Copy-And-Paste Conversation Flow</div>
+    <div class="eyebrow">Copy &amp; Use Today</div>
     <h2>The 4-Step Chat Script That Turns "How Much?" Into Paid Orders</h2>
 
-    <p>
-      Never reply to <em>"How much is this?"</em> with just a number like <em>"₦45,000."</em> A number with no context makes people feel like they are talking to a wall. Instead, guide them like a helpful friend behind the counter:
+    <p style="margin-bottom: 3mm;">
+      Never reply to <em>"How much?"</em> with just a cold number like <em>"₦45,000."</em> Guide them warmly like a helpful friend behind the counter:
     </p>
 
-    <div class="chat-box">
-      <div class="chat-step">
-        <div class="chat-badge">1</div>
-        <div class="chat-text">
-          <p><strong>Step 1: Warm Greeting + One Quick Question</strong> (Show you actually care about getting it right for them)</p>
-          <div class="chat-example">"Hi [Name], glad you reached out! Quick question so I recommend the best option for you: are you getting this for [use case A] or [use case B]?"</div>
-        </div>
-      </div>
-
-      <div class="chat-step">
-        <div class="chat-badge">2</div>
-        <div class="chat-text">
-          <p><strong>Step 2: Match + Price Together</strong> (Tie the price directly to what they just told you)</p>
-          <div class="chat-example">"Got it! In that case, the [Option Name] is the exact one you need because [1-line benefit]. It is [Price] and includes [delivery/bonus]."</div>
-        </div>
-      </div>
-
-      <div class="chat-step">
-        <div class="chat-badge">3</div>
-        <div class="chat-text">
-          <p><strong>Step 3: Kill The Quiet Fear Early</strong> (Answer the doubt they are shy to ask)</p>
-          <div class="chat-example">"Just so you know, we deliver within [timeframe], and if [common worry, like size or quality] is not right, we [simple guarantee/fix]."</div>
-        </div>
-      </div>
-
-      <div class="chat-step">
-        <div class="chat-badge">4</div>
-        <div class="chat-text">
-          <p><strong>Step 4: One Effortless Next Step</strong> (Never leave the chat hanging)</p>
-          <div class="chat-example">"Would you like me to reserve one for you today? Here is the quick link / account details to lock it in."</div>
-        </div>
-      </div>
+    <div class="stack-card accent-left" style="padding: 3.8mm 5mm; margin-bottom: 3mm;">
+      <p style="font-size: 12.8pt; margin-bottom: 1mm;"><strong>1. Warm Greeting + 1 Quick Question:</strong></p>
+      <p style="font-size: 12.2pt; font-style: italic; color: #333; margin-bottom: 0;">"Hi [Name], glad you reached out! Quick question so I recommend the best option for you: are you getting this for [use A] or [use B]?"</p>
     </div>
 
-    <div class="quote-dark" style="margin-top: 4.5mm;">
-      <p>"The point of good writing is for the reader to understand. The point of good persuasion is for the prospect to feel understood."</p>
+    <div class="stack-card dark-left" style="padding: 3.8mm 5mm; margin-bottom: 3mm;">
+      <p style="font-size: 12.8pt; margin-bottom: 1mm;"><strong>2. Match + Price Together:</strong></p>
+      <p style="font-size: 12.2pt; font-style: italic; color: #333; margin-bottom: 0;">"Got it! Then [Option] is the exact one you need because [1-line benefit]. It is [Price] and includes [delivery/bonus]."</p>
+    </div>
+
+    <div class="stack-card accent-left" style="padding: 3.8mm 5mm; margin-bottom: 3mm;">
+      <p style="font-size: 12.8pt; margin-bottom: 1mm;"><strong>3. Remove The Quiet Fear Early:</strong></p>
+      <p style="font-size: 12.2pt; font-style: italic; color: #333; margin-bottom: 0;">"Just so you know, we deliver within [timeframe], and if [worry] is not right, we [simple fix/guarantee]."</p>
+    </div>
+
+    <div class="stack-card dark-left" style="padding: 3.8mm 5mm; margin-bottom: 3mm;">
+      <p style="font-size: 12.8pt; margin-bottom: 1mm;"><strong>4. One Simple Next Step:</strong></p>
+      <p style="font-size: 12.2pt; font-style: italic; color: #333; margin-bottom: 0;">"Would you like me to reserve one for you today? Here is the quick link / account details to lock it in."</p>
+    </div>
+
+    <div class="quote-dark" style="margin: 2.5mm 0 0 0; padding: 4mm 5.5mm;">
+      <p style="font-size: 12.8pt; margin-bottom: 1mm;">"The point of good writing is for the reader to understand. The point of good persuasion is for the prospect to feel understood."</p>
       <div class="author">Alex Hormozi, Founder of Acquisition.com</div>
-    </div>
-
-    <p>
-      When we used this exact simple, human flow for consumer brands like <strong>Soya Plus</strong>, turning everyday interest into hundreds of paying customers and over ₦1M+ in direct sales did not require aggressive pushing. It just required making buying feel easy, clear, and safe.
-    </p>
-
-    <div class="margin-note">
-      <span class="hand" style="font-size: 14.5pt;">Try this tonight:</span>
-      <span style="font-size: 9pt; color: var(--ink-muted);">Look at the last 10 people who asked for your price and went quiet. Did you just drop a number, or did you guide them through Steps 1 to 4?</span>
     </div>
 
     <div class="running-footer">
       <span class="brand-mark">AJIRENIKE<span style="color:var(--orange);">.</span></span>
-      <span>IG: @ajirenikebabatope &nbsp;•&nbsp; Playbook 01</span>
-      <span class="page-num">11 / 16</span>
+      <span>IG: @ajirenikebabatope • Playbook 01</span>
+      <span class="page-num">17 / 24</span>
     </div>
   </section>
 
-  <!-- ==================== PAGE 12: CHAPTER 4 OPENER ==================== -->
+  <!-- ==================== PAGE 18: CHAPTER 4 OPENER ==================== -->
   <section class="page page-dark" style="justify-content: center;">
     <div class="cover-glow"></div>
-
     <div style="position: relative; z-index: 2;">
       <div class="pill-dark" style="margin-bottom: 8mm;">Chapter Four</div>
       <div class="chapter-big-num">04</div>
       <div class="chapter-title">The Easiest Customers You Will Ever Get: People Who Already Know You.</div>
       <div class="chapter-sub">
-        Most people who say nothing today are not saying "no forever." They are just busy, waiting for payday, or still deciding. A calm follow-up system quietly doubles your sales without spending one extra dime on ads.
+        Most people who stay quiet today are not saying "no forever." They are just busy or waiting for payday. Calm follow-up quietly doubles your income.
       </div>
-
       <div class="chapter-takeaways">
-        <div class="label">What You Will Walk Away With</div>
+        <div class="label">Inside This Chapter</div>
         <ul>
+          <li>The Compounding Curve: Why hunting strangers every month keeps you tired</li>
           <li>The 3-Touch Warm Follow-Up Calendar (zero begging, zero spam)</li>
-          <li>How a university printing business taught me the secret of repeat buyers</li>
-          <li>The simplest way to turn every happy customer into 2 new referrals</li>
+          <li>The University Printing Business lesson on repeat buyers &amp; referrals</li>
         </ul>
       </div>
     </div>
-
-    <div class="running-footer" style="position: absolute; bottom: 16mm; left: 18mm; right: 18mm;">
+    <div class="running-footer" style="position: absolute; bottom: 16mm; left: 16mm; right: 16mm;">
       <span class="brand-mark">AJIRENIKE<span style="color:var(--orange);">.</span></span>
       <span>Chapter 04 • Follow-Up &amp; Repeat Buyers</span>
-      <span class="page-num">12 / 16</span>
+      <span class="page-num">18 / 24</span>
     </div>
   </section>
 
-  <!-- ==================== PAGE 13: CHAPTER 4 BODY ==================== -->
-  <section class="page page-paper">
+  <!-- ==================== PAGE 19: THE COMPOUNDING GROWTH GRAPH ==================== -->
+  <section class="page page-white">
     <div class="running-header">
       <span>How to Get 1,000 Customers Monthly</span>
-      <span class="accent">Chapter 04 • Follow-Up &amp; Repeat Buyers</span>
+      <span class="accent">Chapter 04 • The Compounding Loop</span>
     </div>
 
     <div class="eyebrow">Stop Starting From Zero Every Month</div>
-    <h2>Why "not today" is actually your hidden goldmine.</h2>
+    <h2>Look at what happens over 6 months when you keep past buyers warm.</h2>
 
     <p>
-      Back in university, I ran a printing business on campus. It became widely successful, not because I shouted louder than everyone else, but because students who printed their assignments with me once came back every single week and brought their roommates with them.
-    </p>
-    <p>
-      In business today, most owners suffer from amnesia: they fight hard to get a new customer, collect their money, and then completely disappear from that customer's life. Next month, they wake up at zero and have to hunt brand-new strangers all over again.
+      Back in university, I ran a printing business on campus. It grew quickly not because I shouted louder than everyone else, but because students who printed with me once came back every week and brought their roommates.
     </p>
 
-    <h3>The 3-Touch Warm Follow-Up (For People Who Asked But Did Not Buy Yet)</h3>
-    <p>Save every lead's name and WhatsApp/email in a simple Google Sheet or CRM. Then follow up like a respectful human:</p>
+    <!-- Line Chart: Hunting Strangers vs Repeat + Follow-Up Loop -->
+    <div class="sketch-box">
+      <svg viewBox="0 0 640 230" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <text x="320" y="22" fill="#111111" font-family="Instrument Sans, sans-serif" font-size="14" font-weight="700" text-anchor="middle">MONTHLY CUSTOMERS: STARTING FROM ZERO VS. RETENTION LOOP</text>
 
-    <div class="grid-3" style="margin: 2.5mm 0 3.5mm 0;">
-      <div class="card">
-        <span class="card-num">DAY 2</span>
-        <h4>The Gentle Check-In</h4>
-        <p><em>"Hey [Name], just checking in. Did you have any questions about [Product] that I can help clear up?"</em></p>
-      </div>
-      <div class="card">
-        <span class="card-num">DAY 7</span>
-        <h4>The Helpful Proof</h4>
-        <p>Share one quick customer result, photo, or useful tip with no hard pitch. Just remind them you are legit and helpful.</p>
-      </div>
-      <div class="card">
-        <span class="card-num">DAY 21</span>
-        <h4>The Payday Invite</h4>
-        <p><em>"Hey [Name], we just restocked / opened 3 new slots this week. Let me know if you want me to keep one for you."</em></p>
-      </div>
+        <!-- Axes -->
+        <line x1="60" y1="185" x2="600" y2="185" stroke="#111111" stroke-width="2.5" />
+        <line x1="60" y1="45" x2="60" y2="185" stroke="#111111" stroke-width="2.5" />
+
+        <!-- Flat/Exhausting Line (No Follow-up) -->
+        <path d="M 80 155 L 180 148 L 280 160 L 380 150 L 480 158 L 570 152" fill="none" stroke="#999999" stroke-width="3" stroke-dasharray="7,5" />
+        <text x="480" y="175" fill="#666666" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">No Follow-Up (Flat &amp; Tiring)</text>
+
+        <!-- Compounding Orange Curve -->
+        <path d="M 80 155 Q 230 135 360 95 T 575 48" fill="none" stroke="#FF5500" stroke-width="4.5" stroke-linecap="round" />
+        <circle cx="575" cy="48" r="6" fill="#FF5500" />
+        <text x="355" y="70" fill="#FF5500" font-family="Caveat, cursive" font-size="22" font-weight="700" text-anchor="middle">With Follow-Up + Repeats!</text>
+
+        <!-- Month Labels -->
+        <text x="80" y="206" fill="#111" font-family="Instrument Sans, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Mo 1</text>
+        <text x="180" y="206" fill="#111" font-family="Instrument Sans, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Mo 2</text>
+        <text x="280" y="206" fill="#111" font-family="Instrument Sans, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Mo 3</text>
+        <text x="380" y="206" fill="#111" font-family="Instrument Sans, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Mo 4</text>
+        <text x="480" y="206" fill="#111" font-family="Instrument Sans, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Mo 5</text>
+        <text x="575" y="206" fill="#111" font-family="Instrument Sans, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Mo 6</text>
+      </svg>
+      <div class="sketch-caption">When past buyers come back and refer friends, every month starts higher than the last.</div>
     </div>
-
-    <div class="quote-dark" style="margin: 3.5mm 0;">
-      <p>"The first role of marketing is not actually getting preference... it's getting someone non-anxious about buying."</p>
-      <div class="author">Rory Sutherland, Vice Chairman of Ogilvy UK</div>
-    </div>
-
-    <h3>The 2-Step Repeat &amp; Referral Habit (For People Who Already Bought)</h3>
-    <ul class="clean-list">
-      <li><strong>The 7-Day Care Check:</strong> One week after delivery, send a short message: <em>"Hey [Name], just checking in. How are you enjoying your [Product]?"</em> Almost no business does this. People immediately remember you and trust you.</li>
-      <li><strong>The Natural Refill / Next-Step Reminder:</strong> If your product finishes in 30 days (skincare, food, haircuts, retainers), check in on Day 25 before they run out. And add one simple line: <em>"If you know one friend who needs this too, send them my way and I will take care of both of you."</em></li>
-    </ul>
 
     <div class="running-footer">
       <span class="brand-mark">AJIRENIKE<span style="color:var(--orange);">.</span></span>
-      <span>IG: @ajirenikebabatope &nbsp;•&nbsp; Playbook 01</span>
-      <span class="page-num">13 / 16</span>
+      <span>IG: @ajirenikebabatope • Playbook 01</span>
+      <span class="page-num">19 / 24</span>
     </div>
   </section>
 
-  <!-- ==================== PAGE 14: THE 30-DAY ROADMAP ==================== -->
-  <section class="page page-paper">
+  <!-- ==================== PAGE 20: THE 3-TOUCH FOLLOW-UP & CARE HABIT ==================== -->
+  <section class="page page-white">
     <div class="running-header">
       <span>How to Get 1,000 Customers Monthly</span>
-      <span class="accent">Your 30-Day Execution Plan</span>
+      <span class="accent">Chapter 04 • Follow-Up System</span>
+    </div>
+
+    <div class="eyebrow">Zero Begging, Zero Spam</div>
+    <h2>The 3-Touch Warm Follow-Up Calendar</h2>
+
+    <p>
+      Save every inquiry in a simple Google Sheet or WhatsApp label. When someone asks and goes quiet, check in like a respectful human:
+    </p>
+
+    <div class="stack-card accent-left" style="padding: 4mm 5.5mm; margin-bottom: 3.2mm;">
+      <p style="font-size: 13pt; margin-bottom: 0;"><strong>Day 2 (Gentle Check-In):</strong> <em>"Hey [Name], just checking in. Did you have any questions about [Product] I can clear up?"</em></p>
+    </div>
+
+    <div class="stack-card dark-left" style="padding: 4mm 5.5mm; margin-bottom: 3.2mm;">
+      <p style="font-size: 13pt; margin-bottom: 0;"><strong>Day 7 (Helpful Proof):</strong> Share one short customer result or useful tip with zero hard pitch. Simply remind them you are legit.</p>
+    </div>
+
+    <div class="stack-card accent-left" style="padding: 4mm 5.5mm; margin-bottom: 4mm;">
+      <p style="font-size: 13pt; margin-bottom: 0;"><strong>Day 21 (Payday Invite):</strong> <em>"Hey [Name], we just restocked / opened 3 slots this week. Let me know if you want me to keep one for you."</em></p>
+    </div>
+
+    <div class="framework-box" style="padding: 4.5mm 5.5mm;">
+      <div class="framework-title">For Past Buyers: The 7-Day Care Check</div>
+      <p style="font-size: 13pt; margin-bottom: 0;">
+        One week after delivery, send a short note: <em>"Hey [Name], just checking in. How are you enjoying your [Product]?"</em> Almost no business does this. People immediately trust you, buy again, and send their friends your way.
+      </p>
+    </div>
+
+    <div class="running-footer">
+      <span class="brand-mark">AJIRENIKE<span style="color:var(--orange);">.</span></span>
+      <span>IG: @ajirenikebabatope • Playbook 01</span>
+      <span class="page-num">20 / 24</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 21: YOUR 30-DAY ROADMAP ==================== -->
+  <section class="page page-white">
+    <div class="running-header">
+      <span>How to Get 1,000 Customers Monthly</span>
+      <span class="accent">30-Day Execution Plan</span>
     </div>
 
     <div class="eyebrow">Do Not Overthink It</div>
     <h2>Your 30-Day Roadmap to Consistent Customers</h2>
 
+    <div class="stack-card accent-left" style="padding: 4.2mm 5.5mm; margin-bottom: 3.5mm;">
+      <span class="badge">Week 01</span>
+      <h3>Fix Your Offer &amp; Buying Path</h3>
+      <p style="font-size: 13pt;">Fill out the 3 Offer Questions. Rewrite your bio and headline in plain English. Set up WhatsApp Quick Replies and a clean payment or booking link.</p>
+    </div>
+
+    <div class="stack-card dark-left" style="padding: 4.2mm 5.5mm; margin-bottom: 3.5mm;">
+      <span class="badge dark">Week 02</span>
+      <h3>Turn On ONE Traffic Channel</h3>
+      <p style="font-size: 13pt;">Pick ONE door from Chapter 2 (3-Post Formula, Paid Ads, Partnerships, or Search). Commit to running it properly for 30 days straight.</p>
+    </div>
+
+    <div class="stack-card accent-left" style="padding: 4.2mm 5.5mm; margin-bottom: 3.5mm;">
+      <span class="badge">Week 03</span>
+      <h3>Use The 4-Step Script &amp; Save Every Lead</h3>
+      <p style="font-size: 13pt;">Reply fast using the 4-Step Chat Script. Write down every buyer and every "not yet" lead in one simple sheet.</p>
+    </div>
+
+    <div class="stack-card dark-left" style="padding: 4.2mm 5.5mm; margin-bottom: 0;">
+      <span class="badge dark">Week 04</span>
+      <h3>Follow Up &amp; Scale What Worked</h3>
+      <p style="font-size: 13pt;">Send your Day 2 and Day 7 follow-ups. Check your 4 numbers on the next page, fix the biggest leak, and double down on what brought buyers.</p>
+    </div>
+
+    <div class="running-footer">
+      <span class="brand-mark">AJIRENIKE<span style="color:var(--orange);">.</span></span>
+      <span>IG: @ajirenikebabatope • Playbook 01</span>
+      <span class="page-num">21 / 24</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 22: THE 4-NUMBER STICKY NOTE ==================== -->
+  <section class="page page-white">
+    <div class="running-header">
+      <span>How to Get 1,000 Customers Monthly</span>
+      <span class="accent">Track What Matters</span>
+    </div>
+
+    <div class="eyebrow">Keep Tracking Dead Simple</div>
+    <h2>The Only 4 Numbers You Need on a Sticky Note</h2>
+
     <p>
-      Reading feels good, but execution pays the bills. Here is the exact 4-week rhythm to install this entire system in your business without getting overwhelmed:
+      You do not need complicated software to know why your sales are up or down. Every Friday afternoon, write down these four numbers:
     </p>
 
-    <div class="grid-2" style="margin: 3.5mm 0;">
-      <div class="card" style="border-left: 3.5px solid var(--orange);">
-        <span class="card-num">WEEK 01</span>
-        <h4>Fix Your Offer &amp; Buying Path</h4>
-        <p>Answer the 3 Offer Questions. Rewrite your bio and website headline in plain English. Set up WhatsApp Quick Replies and a clean, fast way to pay or book.</p>
-      </div>
-      <div class="card" style="border-left: 3.5px solid var(--obsidian);">
-        <span class="card-num" style="background:var(--obsidian);">WEEK 02</span>
-        <h4>Turn On One Traffic Channel</h4>
-        <p>Pick ONE door from Chapter 2 (3-Post Formula, Direct Paid Ads, Partnerships, or Search). Commit to running it properly for 30 days straight with no jumping around.</p>
-      </div>
-      <div class="card" style="border-left: 3.5px solid var(--obsidian);">
-        <span class="card-num" style="background:var(--obsidian);">WEEK 03</span>
-        <h4>Use The 4-Step Script &amp; Track 4 Numbers</h4>
-        <p>Reply fast using the 4-Step Chat Script. Start writing down every buyer and every "not yet" lead in one simple sheet so nobody slips through the cracks.</p>
-      </div>
-      <div class="card" style="border-left: 3.5px solid var(--orange);">
-        <span class="card-num">WEEK 04</span>
-        <h4>Follow Up &amp; Scale What Worked</h4>
-        <p>Send your Day 2 / Day 7 warm follow-ups. Check your 4 numbers below, find the single biggest drop-off, fix it, and put more fuel into the message that brought buyers.</p>
-      </div>
+    <!-- Visual Whiteboard Sticky Note Funnel -->
+    <div class="sketch-box">
+      <svg viewBox="0 0 640 165" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="20" width="144" height="125" rx="10" fill="#FFF5F0" stroke="#FF5500" stroke-width="2.5" />
+        <text x="80" y="54" fill="#FF5500" font-family="Instrument Sans, sans-serif" font-size="14" font-weight="700" text-anchor="middle">01. REACHED</text>
+        <text x="80" y="85" fill="#111111" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" text-anchor="middle">Right people who</text>
+        <text x="80" y="102" fill="#111111" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" text-anchor="middle">saw your offer</text>
+
+        <rect x="168" y="20" width="144" height="125" rx="10" fill="#F6F6F4" stroke="#111111" stroke-width="2" />
+        <text x="240" y="54" fill="#111111" font-family="Instrument Sans, sans-serif" font-size="14" font-weight="700" text-anchor="middle">02. REPLIED</text>
+        <text x="240" y="85" fill="#111111" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" text-anchor="middle">People who DM'd,</text>
+        <text x="240" y="102" fill="#111111" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" text-anchor="middle">clicked, or booked</text>
+
+        <rect x="328" y="20" width="144" height="125" rx="10" fill="#0A0A0A" />
+        <text x="400" y="54" fill="#FF5500" font-family="Instrument Sans, sans-serif" font-size="14" font-weight="700" text-anchor="middle">03. BOUGHT</text>
+        <text x="400" y="85" fill="#FAFAFA" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" text-anchor="middle">People who</text>
+        <text x="400" y="102" fill="#FAFAFA" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" text-anchor="middle">actually paid you</text>
+
+        <rect x="488" y="20" width="144" height="125" rx="10" fill="#FF5500" />
+        <text x="560" y="54" fill="#FFFFFF" font-family="Instrument Sans, sans-serif" font-size="14" font-weight="700" text-anchor="middle">04. RETURNED</text>
+        <text x="560" y="85" fill="#FFF5F0" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" text-anchor="middle">Bought again or</text>
+        <text x="560" y="102" fill="#FFF5F0" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" text-anchor="middle">referred a friend</text>
+      </svg>
     </div>
 
-    <h3>The Only 4 Numbers You Need on a Sticky Note</h3>
-    <p style="margin-bottom: 2.5mm;">You do not need a complicated dashboard. Check these four numbers every Friday afternoon:</p>
-
-    <div class="callout-box" style="padding: 4mm 5mm;">
-      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm; text-align: center;">
-        <div style="background: var(--paper-warm); padding: 3mm 2mm; border-radius: 7px;">
-          <div style="font-family:var(--font-display); font-weight:700; font-size:11pt; color:var(--orange);">01. REACHED</div>
-          <div style="font-size:8.4pt; color:#444; margin-top:1mm;">How many right people saw my offer?</div>
-        </div>
-        <div style="background: var(--paper-warm); padding: 3mm 2mm; border-radius: 7px;">
-          <div style="font-family:var(--font-display); font-weight:700; font-size:11pt; color:var(--ink);">02. REPLIED</div>
-          <div style="font-size:8.4pt; color:#444; margin-top:1mm;">How many clicked, DM'd, or booked?</div>
-        </div>
-        <div style="background: var(--paper-warm); padding: 3mm 2mm; border-radius: 7px;">
-          <div style="font-family:var(--font-display); font-weight:700; font-size:11pt; color:var(--ink);">03. BOUGHT</div>
-          <div style="font-size:8.4pt; color:#444; margin-top:1mm;">How many actually paid?</div>
-        </div>
-        <div style="background: var(--paper-warm); padding: 3mm 2mm; border-radius: 7px;">
-          <div style="font-family:var(--font-display); font-weight:700; font-size:11pt; color:var(--orange);">04. RETURNED</div>
-          <div style="font-size:8.4pt; color:#444; margin-top:1mm;">How many came back or referred?</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="quote-ajirenike" style="margin-top: 4mm;">
+    <div class="quote-ajirenike">
       <p>"You do not have a marketing problem until you have a simple system you can actually see and measure. Once you can see where people drop off, fixing it becomes calm, predictable work."</p>
       <div class="sig">Tope Ajirenike</div>
     </div>
 
     <div class="running-footer">
       <span class="brand-mark">AJIRENIKE<span style="color:var(--orange);">.</span></span>
-      <span>IG: @ajirenikebabatope &nbsp;•&nbsp; Playbook 01</span>
-      <span class="page-num">14 / 16</span>
+      <span>IG: @ajirenikebabatope • Playbook 01</span>
+      <span class="page-num">22 / 24</span>
     </div>
   </section>
 
-  <!-- ==================== PAGE 15: 1-PAGE ACTION WORKSHEET ==================== -->
-  <section class="page page-paper">
+  <!-- ==================== PAGE 23: PRINTABLE WORKSHEET ==================== -->
+  <section class="page page-white">
     <div class="running-header">
       <span>How to Get 1,000 Customers Monthly</span>
       <span class="accent">Printable Action Blueprint</span>
     </div>
 
-    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3mm;">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4mm;">
       <div>
-        <div class="eyebrow" style="margin-bottom: 1mm;">Your 1-Page Worksheet</div>
-        <h2 style="font-size: 17pt; margin-bottom: 0;">My 1,000-Customer Blueprint</h2>
+        <div class="eyebrow" style="margin-bottom: 1mm;">Your 1-Page Blueprint</div>
+        <h2 style="font-size: 21pt; margin-bottom: 0;">My 1,000-Customer Plan</h2>
       </div>
-      <div class="hand" style="font-size: 14pt;">Fill this out in 15 mins!</div>
+      <div class="hand" style="font-size: 18pt;">Fill this out in 15 mins!</div>
     </div>
 
-    <div class="ws-block">
-      <div class="ws-title"><span>01.</span> MY CLEAR OFFER (In plain everyday English)</div>
-      <div style="font-size: 8.5pt; color: var(--ink-muted);">I help [who] solve [annoying everyday problem] so they can [clear result], without [their biggest fear]:</div>
+    <div class="framework-box" style="padding: 4.5mm 5.5mm; margin: 2.5mm 0;">
+      <div class="framework-title">01. My Clear Offer (In Plain English)</div>
+      <p style="font-size: 11.5pt; color: #555; margin-bottom: 1.5mm;">I help [who] solve [annoying problem] so they get [clear result], without [biggest fear]:</p>
       <div class="ws-line"></div>
       <div class="ws-line"></div>
     </div>
 
-    <div class="ws-block">
-      <div class="ws-title"><span>02.</span> MY ONE PRIMARY TRAFFIC CHANNEL FOR THE NEXT 30 DAYS (Check one)</div>
-      <div class="ws-check-row">
-        <span class="ws-check"><span class="ws-box"></span> Story-First Content (3x/wk)</span>
-        <span class="ws-check"><span class="ws-box"></span> Direct Paid Ads (Meta/Google)</span>
-        <span class="ws-check"><span class="ws-box"></span> Borrowed Audiences / Partners</span>
-        <span class="ws-check"><span class="ws-box"></span> Search &amp; Local Reviews</span>
+    <div class="framework-box" style="padding: 4.5mm 5.5mm; margin: 3mm 0;">
+      <div class="framework-title">02. My One Traffic Channel For The Next 30 Days</div>
+      <div>
+        <span class="ws-check"><span class="ws-box"></span> Story Content (3x/wk)</span>
+        <span class="ws-check"><span class="ws-box"></span> Paid Ads (Meta/Google)</span>
+        <span class="ws-check"><span class="ws-box"></span> Partnerships</span>
+        <span class="ws-check"><span class="ws-box"></span> Search / Reviews</span>
       </div>
-      <div style="font-size: 8.5pt; color: var(--ink-muted); margin-top: 2mm;">My exact weekly commitment (e.g. "Publish Mon/Wed/Fri + pitch 3 partners every Tuesday"):</div>
       <div class="ws-line"></div>
     </div>
 
-    <div class="ws-block">
-      <div class="ws-title"><span>03.</span> MY FAST CONVERSION PATH (Plugging the 5-Minute Leak)</div>
-      <div style="font-size: 8.5pt; color: var(--ink-muted);">Where do buyers go when interested? (WhatsApp link / Booking page / Checkout URL):</div>
+    <div class="framework-box" style="padding: 4.5mm 5.5mm; margin: 3mm 0;">
+      <div class="framework-title">03. My Fast Buying Path &amp; Follow-Up</div>
+      <p style="font-size: 11.5pt; color: #555; margin-bottom: 1.5mm;">My WhatsApp / Booking / Checkout Link:</p>
       <div class="ws-line"></div>
-      <div class="ws-check-row" style="margin-top: 2mm;">
-        <span class="ws-check"><span class="ws-box"></span> Instant greeting set up</span>
-        <span class="ws-check"><span class="ws-box"></span> 4-Step DM script saved</span>
-        <span class="ws-check"><span class="ws-box"></span> 1-click payment link ready</span>
-      </div>
-    </div>
-
-    <div class="ws-block">
-      <div class="ws-title"><span>04.</span> MY WARM FOLLOW-UP &amp; REPEAT LOOP</div>
-      <div style="font-size: 8.5pt; color: var(--ink-muted);">Where I will track every lead &amp; customer (Google Sheet / CRM / WhatsApp Labels):</div>
-      <div class="ws-line"></div>
-      <div style="font-size: 8.5pt; color: var(--ink-muted); margin-top: 1.5mm;">My 7-Day Care Check &amp; Repeat Offer message:</div>
-      <div class="ws-line"></div>
-    </div>
-
-    <div class="ws-block" style="margin-bottom: 0;">
-      <div class="ws-title"><span>05.</span> MY WEEKLY GOAL FOR THE NEXT 30 DAYS</div>
-      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 1.5mm; font-size: 8.4pt;">
-        <div><strong>Reached:</strong><div class="ws-line"></div></div>
-        <div><strong>Inquiries:</strong><div class="ws-line"></div></div>
-        <div><strong>New Sales:</strong><div class="ws-line"></div></div>
-        <div><strong>Repeats:</strong><div class="ws-line"></div></div>
+      <div style="margin-top: 2mm;">
+        <span class="ws-check"><span class="ws-box"></span> Instant greeting on</span>
+        <span class="ws-check"><span class="ws-box"></span> 4-Step script saved</span>
+        <span class="ws-check"><span class="ws-box"></span> Lead sheet ready</span>
       </div>
     </div>
 
     <div class="running-footer">
       <span class="brand-mark">AJIRENIKE<span style="color:var(--orange);">.</span></span>
-      <span>IG: @ajirenikebabatope &nbsp;•&nbsp; Playbook 01</span>
-      <span class="page-num">15 / 16</span>
+      <span>IG: @ajirenikebabatope • Playbook 01</span>
+      <span class="page-num">23 / 24</span>
     </div>
   </section>
 
-  <!-- ==================== PAGE 16: BACK COVER & SOFT CTA ==================== -->
+  <!-- ==================== PAGE 24: BACK COVER ==================== -->
   <section class="page page-dark" style="justify-content: space-between;">
     <div class="cover-glow"></div>
-    <div class="cover-glow-bottom"></div>
 
     <div style="position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center;">
-      <div style="font-family: var(--font-display); font-weight: 700; font-size: 13pt;">
+      <div style="font-family: var(--font-display); font-weight: 700; font-size: 15pt;">
         AJIRENIKE<span style="color: var(--orange);">.</span>
       </div>
       <div class="pill-dark">What To Do Next</div>
     </div>
 
-    <div style="position: relative; z-index: 2; max-width: 158mm;">
-      <div class="hand" style="font-size: 20pt; margin-bottom: 4mm;">Glad you made it to the end.</div>
-      <h1 style="font-size: 31pt; color: var(--white); margin-bottom: 6mm;">
-        You now have everything you need to start bringing customers in consistently.
+    <div style="position: relative; z-index: 2;">
+      <div class="hand" style="font-size: 23pt; margin-bottom: 4mm;">Glad you made it to the end.</div>
+      <h1 style="font-size: 34pt; color: #FAFAFA; margin-bottom: 6mm;">
+        You now have everything you need to bring customers in consistently.
       </h1>
-      <p style="font-size: 11.2pt; line-height: 1.65; color: var(--white-muted); margin-bottom: 5mm;">
+      <p style="font-size: 13.8pt; line-height: 1.6; color: rgba(250,250,250,0.8); margin-bottom: 5mm;">
         I genuinely hate seeing energetic, ambitious business owners pour their savings and their best years into a great product, only to struggle because nobody showed them how to build a calm, predictable customer system.
       </p>
-      <p style="font-size: 11.2pt; line-height: 1.65; color: var(--white-muted); margin-bottom: 8mm;">
-        Take the worksheet on page 15 and actually put it to work this week. And if you reach the point where your business is growing and you want me and my team to build your entire <strong>Acquisition, Conversion, and Retention</strong> engine for you so it runs smoothly while you live your life, you can book a Strategy Session with us anytime.
+      <p style="font-size: 13.8pt; line-height: 1.6; color: rgba(250,250,250,0.8); margin-bottom: 8mm;">
+        Fill out page 23 and put it to work this week. And if you ever want me and my team to build your entire <strong>Acquisition, Conversion, and Retention</strong> engine for you so it runs smoothly while you live your life, you can book a Strategy Session with us anytime.
       </p>
 
-      <div style="background: var(--obsidian-card); border: 1px solid rgba(255, 85, 0, 0.4); border-radius: 14px; padding: 6.5mm 7.5mm;">
-        <div style="font-family: var(--font-display); font-size: 8.2pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); margin-bottom: 2mm;">
+      <div style="background: var(--obsidian-card); border: 1.5px solid rgba(255, 85, 0, 0.5); border-radius: 14px; padding: 6.5mm 7.5mm;">
+        <div style="font-family: var(--font-display); font-size: 9.5pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); margin-bottom: 2mm;">
           Work With Ajirenike
         </div>
-        <div style="font-family: var(--font-display); font-size: 16pt; font-weight: 700; color: var(--white); margin-bottom: 2.5mm;">
+        <div style="font-family: var(--font-display); font-size: 19pt; font-weight: 700; color: #FAFAFA; margin-bottom: 2.5mm;">
           Book a 1-on-1 Growth Strategy Session
         </div>
-        <p style="font-size: 9.6pt; color: var(--white-muted); margin-bottom: 4mm;">
-          We audit your offer, your traffic, your WhatsApp/website conversion flow, and map out the exact system to scale your revenue predictably.
+        <p style="font-size: 12.2pt; color: rgba(250,250,250,0.78); margin-bottom: 4.5mm;">
+          We audit your offer, your traffic, and your WhatsApp or website conversion flow, then map out the exact system to scale your revenue predictably.
         </p>
-        <div style="display: inline-block; background: var(--orange); color: #FFFFFF; font-family: var(--font-display); font-weight: 700; font-size: 10pt; padding: 3mm 6mm; border-radius: 999px;">
-          cal.com/bajirenike/growth-audit &nbsp;→
+        <div style="display: inline-block; background: var(--orange); color: #FFFFFF; font-family: var(--font-display); font-weight: 700; font-size: 12pt; padding: 3.5mm 7mm; border-radius: 999px;">
+          cal.com/bajirenike/growth-audit →
         </div>
       </div>
     </div>
 
-    <div style="position: relative; z-index: 2; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 5.5mm; display: flex; justify-content: space-between; align-items: center;">
+    <div style="position: relative; z-index: 2; border-top: 1px solid rgba(255,255,255,0.16); padding-top: 5mm; display: flex; justify-content: space-between; align-items: center;">
       <div>
-        <div style="font-family: var(--font-display); font-size: 11pt; font-weight: 700; color: var(--white);">Stay Connected With Tope</div>
-        <div style="font-size: 9pt; color: var(--white-muted); margin-top: 1mm;">
-          Instagram: <strong style="color:#fff;">@ajirenikebabatope</strong> &nbsp;•&nbsp; LinkedIn &amp; YouTube: <strong style="color:#fff;">@bajirenike</strong> &nbsp;•&nbsp; <strong style="color:#fff;">hello@bajirenike.com</strong>
+        <div style="font-family: var(--font-display); font-size: 12.5pt; font-weight: 700; color: #FAFAFA;">Stay Connected With Tope</div>
+        <div style="font-size: 10.5pt; color: rgba(250,250,250,0.78); margin-top: 1mm;">
+          Instagram: <strong style="color:#fff;">@ajirenikebabatope</strong> • LinkedIn &amp; YouTube: <strong style="color:#fff;">@bajirenike</strong> • <strong style="color:#fff;">hello@bajirenike.com</strong>
         </div>
       </div>
-      <div style="font-family: var(--font-display); font-weight: 700; font-size: 9pt; color: rgba(255,255,255,0.5);">16 / 16</div>
+      <div style="font-family: var(--font-display); font-weight: 700; font-size: 10pt; color: rgba(255,255,255,0.55);">24 / 24</div>
     </div>
   </section>
 

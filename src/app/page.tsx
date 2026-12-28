@@ -263,7 +263,7 @@ export default function HomePage() {
           <div className="glass-dark rounded-2xl p-7 sm:p-10 lg:p-14">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <HandwrittenNote rotate={-1}>
-                Your first step with Ajirenike...
+                Let us talk about your brand...
               </HandwrittenNote>
               <span className="whitespace-nowrap rounded-lg bg-[#FF5500] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white">
                 {priceNGN} ({priceUSD}) | 100% Credited
@@ -317,11 +317,11 @@ export default function HomePage() {
 
             <div className="mt-9 flex flex-col items-start justify-between gap-6 border-t border-white/12 pt-8 sm:flex-row sm:items-center">
               <p className="text-sm leading-relaxed text-white/75">
-                Short qualification required (minimum ₦500k monthly marketing
-                budget). Pay in Naira (Paystack) or USD (Stripe).
+                I only work with 5 brands every month. Pay in Naira (Paystack)
+                or USD (Stripe).
               </p>
               <MagneticButton href="/book" variant="primary">
-                Apply for Strategy Session
+                Apply to Work With Me
                 <ArrowRight className="h-4 w-4 shrink-0" />
               </MagneticButton>
             </div>
