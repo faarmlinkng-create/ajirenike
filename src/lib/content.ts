@@ -41,7 +41,7 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
       "Offer creation, audience psychology, content and paid ads, automated WhatsApp sales, and customer follow-up working together while you live your life.",
     metrics: [
       { stat: "₦2B+", label: "Client revenue driven" },
-      { stat: "70,000+", label: "Paying customers acquired" },
+      { stat: "100,000+", label: "Paying customers acquired" },
       { stat: "3.2x", label: "Average 6-month revenue lift" },
     ],
     heroStory: [

@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
 
@@ -63,14 +64,18 @@ const STEPS: StepItem[] = [
   },
 ];
 
-const VP = { once: true, amount: 0.35 as const };
-
-function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
+function HandDrawnSketch({
+  stepIndex,
+  isInView,
+}: {
+  stepIndex: number;
+  isInView: boolean;
+}) {
   if (stepIndex === 0) {
     return (
       <svg
         viewBox="0 0 460 245"
-        className="h-auto w-full"
+        className="block h-auto w-full min-h-[180px]"
         fill="none"
         role="img"
         aria-label="Hand-drawn sketch of Offer and Buyer Psychology"
@@ -81,8 +86,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           strokeWidth="2.8"
           strokeLinecap="round"
           initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={VP}
+          animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
           transition={{ duration: 0.65 }}
         />
         <motion.text
@@ -93,8 +97,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           textAnchor="middle"
           className="font-hand"
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={VP}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: 0.35 }}
         >
           Your Buyer
@@ -107,8 +110,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           textAnchor="middle"
           className="font-hand"
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={VP}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: 0.5 }}
         >
           (real needs)
@@ -120,8 +122,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           strokeWidth="3"
           strokeLinecap="round"
           initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={VP}
+          animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
           transition={{ duration: 0.5, delay: 0.55 }}
         />
         <motion.path
@@ -131,8 +132,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           strokeLinecap="round"
           strokeLinejoin="round"
           initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={VP}
+          animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
           transition={{ duration: 0.25, delay: 1.0 }}
         />
 
@@ -143,8 +143,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           strokeLinecap="round"
           strokeLinejoin="round"
           initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={VP}
+          animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
           transition={{ duration: 0.6, delay: 1.05 }}
         />
         <motion.text
@@ -155,8 +154,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           textAnchor="middle"
           className="font-hand"
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={VP}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: 1.4 }}
         >
           Offer 01: Easy First Yes
@@ -169,8 +167,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           textAnchor="middle"
           className="font-hand"
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={VP}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: 1.5 }}
         >
           Builds instant trust
@@ -183,8 +180,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           strokeLinecap="round"
           strokeLinejoin="round"
           initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={VP}
+          animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
           transition={{ duration: 0.6, delay: 1.55 }}
         />
         <motion.text
@@ -195,8 +191,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           textAnchor="middle"
           className="font-hand"
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={VP}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: 1.9 }}
         >
           Offer 02: Core Lifestyle Offer
@@ -209,8 +204,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           textAnchor="middle"
           className="font-hand"
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={VP}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: 2.05 }}
         >
           Beats cheaper competitors!
@@ -222,8 +216,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           strokeWidth="2.5"
           strokeLinecap="round"
           initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={VP}
+          animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
           transition={{ duration: 0.45, delay: 2.15 }}
         />
         <motion.text
@@ -234,8 +227,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           textAnchor="middle"
           className="font-hand"
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={VP}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: 2.1 }}
         >
           Zero cheap discounts
@@ -248,7 +240,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
     return (
       <svg
         viewBox="0 0 460 245"
-        className="h-auto w-full"
+        className="block h-auto w-full min-h-[180px]"
         fill="none"
         role="img"
         aria-label="Hand-drawn sketch of Story and Buyer Discovery"
@@ -265,8 +257,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
               strokeWidth="2.2"
               strokeLinecap="round"
               initial={{ pathLength: 0 }}
-              whileInView={{ pathLength: 1 }}
-              viewport={VP}
+              animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
               transition={{ duration: 0.4, delay: idx * 0.25 }}
             />
             <motion.text
@@ -277,8 +268,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
               textAnchor="middle"
               className="font-hand"
               initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={VP}
+              animate={isInView ? { opacity: 1 } : { opacity: 0 }}
               transition={{ delay: idx * 0.25 + 0.2 }}
             >
               {item.label}
@@ -289,8 +279,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
               strokeWidth="2.6"
               strokeLinecap="round"
               initial={{ pathLength: 0 }}
-              whileInView={{ pathLength: 1 }}
-              viewport={VP}
+              animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
               transition={{ duration: 0.45, delay: 0.8 + idx * 0.14 }}
             />
           </g>
@@ -303,8 +292,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           strokeLinecap="round"
           strokeLinejoin="round"
           initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={VP}
+          animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
           transition={{ duration: 0.25, delay: 1.35 }}
         />
 
@@ -314,8 +302,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           strokeWidth="3.2"
           strokeLinecap="round"
           initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={VP}
+          animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
           transition={{ duration: 0.65, delay: 1.45 }}
         />
         <motion.text
@@ -326,8 +313,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           textAnchor="middle"
           className="font-hand"
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={VP}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: 1.85 }}
         >
           Your Brand
@@ -340,8 +326,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           textAnchor="middle"
           className="font-hand"
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={VP}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: 2.0 }}
         >
           Warm buyers weekly!
@@ -354,7 +339,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
     return (
       <svg
         viewBox="0 0 460 245"
-        className="h-auto w-full"
+        className="block h-auto w-full min-h-[180px]"
         fill="none"
         role="img"
         aria-label="Hand-drawn sketch of Automated WhatsApp Conversion"
@@ -366,8 +351,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           strokeLinecap="round"
           strokeLinejoin="round"
           initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={VP}
+          animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
           transition={{ duration: 0.6 }}
         />
         <motion.text
@@ -378,8 +362,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           textAnchor="middle"
           className="font-hand"
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={VP}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: 0.35 }}
         >
           Buyer (11:14 PM):
@@ -392,8 +375,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           textAnchor="middle"
           className="font-hand"
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={VP}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: 0.5 }}
         >
           &ldquo;How much &amp; can I order?&rdquo;
@@ -405,8 +387,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           strokeWidth="2.8"
           strokeLinecap="round"
           initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={VP}
+          animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
           transition={{ duration: 0.45, delay: 0.6 }}
         />
         <motion.text
@@ -416,8 +397,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           fontSize="15"
           className="font-hand"
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={VP}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: 0.8 }}
         >
           3 sec reply!
@@ -430,8 +410,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           strokeLinecap="round"
           strokeLinejoin="round"
           initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={VP}
+          animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
           transition={{ duration: 0.65, delay: 1.0 }}
         />
         <motion.text
@@ -442,8 +421,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           textAnchor="middle"
           className="font-hand"
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={VP}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: 1.4 }}
         >
           AI Assistant (Chatty / Sarah style)
@@ -456,8 +434,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           textAnchor="middle"
           className="font-hand"
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={VP}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: 1.55 }}
         >
           Sends price, answers doubts &amp; checkout link
@@ -470,8 +447,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           strokeLinecap="round"
           strokeLinejoin="round"
           initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={VP}
+          animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
           transition={{ duration: 0.45, delay: 1.85 }}
         />
         <motion.text
@@ -482,8 +458,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           textAnchor="middle"
           className="font-hand"
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={VP}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: 2.0 }}
         >
           PAID while away!
@@ -496,7 +471,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
     return (
       <svg
         viewBox="0 0 460 245"
-        className="h-auto w-full"
+        className="block h-auto w-full min-h-[180px]"
         fill="none"
         role="img"
         aria-label="Hand-drawn sketch of Retention and Repeat Revenue Loop"
@@ -507,8 +482,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           strokeWidth="3"
           strokeLinecap="round"
           initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={VP}
+          animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
           transition={{ duration: 0.9 }}
         />
         <motion.path
@@ -518,8 +492,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           strokeLinecap="round"
           strokeLinejoin="round"
           initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={VP}
+          animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
           transition={{ duration: 0.25, delay: 0.85 }}
         />
         <motion.text
@@ -530,8 +503,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           textAnchor="middle"
           className="font-hand"
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={VP}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: 0.55 }}
         >
           Follow-Up Loop
@@ -544,8 +516,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           textAnchor="middle"
           className="font-hand"
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={VP}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: 0.75 }}
         >
           Day 1 -&gt; Day 7 -&gt; Day 30
@@ -557,8 +528,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           strokeWidth="2"
           strokeLinecap="round"
           initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={VP}
+          animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
           transition={{ duration: 0.4, delay: 1.05 }}
         />
         <motion.path
@@ -567,8 +537,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           strokeWidth="2"
           strokeLinecap="round"
           initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={VP}
+          animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
           transition={{ duration: 0.4, delay: 1.05 }}
         />
         <motion.path
@@ -577,8 +546,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           strokeWidth="3.5"
           strokeLinecap="round"
           initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={VP}
+          animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
           transition={{ duration: 0.8, delay: 1.35 }}
         />
         <motion.text
@@ -589,8 +557,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
           textAnchor="middle"
           className="font-hand"
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={VP}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: 1.95 }}
         >
           Repeat Buyers = Steady Growth
@@ -621,8 +588,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
         textAnchor="middle"
         className="font-hand"
         initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={VP}
+        animate={isInView ? { opacity: 1 } : { opacity: 0 }}
         transition={{ duration: 0.35 }}
       >
         The Full 8-Figure System (Start to Finish)
@@ -636,8 +602,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
             strokeWidth={idx === 3 ? "2.8" : "2.2"}
             strokeLinecap="round"
             initial={{ pathLength: 0 }}
-            whileInView={{ pathLength: 1 }}
-            viewport={VP}
+            animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
             transition={{ duration: 0.4, delay: idx * 0.3 }}
           />
           <motion.text
@@ -648,8 +613,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
             textAnchor="middle"
             className="font-hand"
             initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={VP}
+            animate={isInView ? { opacity: 1 } : { opacity: 0 }}
             transition={{ delay: idx * 0.3 + 0.15 }}
           >
             {node.label}
@@ -662,8 +626,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
             textAnchor="middle"
             className="font-hand"
             initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={VP}
+            animate={isInView ? { opacity: 1 } : { opacity: 0 }}
             transition={{ delay: idx * 0.3 + 0.25 }}
           >
             {node.sub}
@@ -676,8 +639,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
               strokeWidth="2.8"
               strokeLinecap="round"
               initial={{ pathLength: 0 }}
-              whileInView={{ pathLength: 1 }}
-              viewport={VP}
+              animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
               transition={{ duration: 0.25, delay: idx * 0.3 + 0.28 }}
             />
           )}
@@ -691,8 +653,7 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
         strokeDasharray="6 6"
         strokeLinecap="round"
         initial={{ pathLength: 0 }}
-        whileInView={{ pathLength: 1 }}
-        viewport={VP}
+        animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
         transition={{ duration: 0.85, delay: 1.35 }}
       />
       <motion.text
@@ -703,13 +664,46 @@ function HandDrawnSketch({ stepIndex }: { stepIndex: number }) {
         textAnchor="middle"
         className="font-hand"
         initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={VP}
+        animate={isInView ? { opacity: 1 } : { opacity: 0 }}
         transition={{ delay: 1.95 }}
       >
         Compounding sales even when you step away!
       </motion.text>
     </svg>
+  );
+}
+
+function SketchBoard({
+  stepIndex,
+  caption,
+}: {
+  stepIndex: number;
+  caption: string;
+}) {
+  const boardRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(boardRef, { once: true, amount: 0.08 });
+
+  return (
+    <div
+      ref={boardRef}
+      className="relative overflow-hidden rounded-xl border border-white/12 bg-[#0B0B0B] p-4 sm:p-6"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-25"
+        style={{
+          backgroundImage:
+            "radial-gradient(rgba(255,255,255,0.22) 1px, transparent 1px)",
+          backgroundSize: "20px 20px",
+        }}
+      />
+      <div className="relative z-10">
+        <HandDrawnSketch stepIndex={stepIndex} isInView={isInView} />
+        <p className="font-hand mt-1 text-center text-lg text-[#FF8C52] sm:text-xl">
+          {caption}
+        </p>
+      </div>
+    </div>
   );
 }
 
@@ -793,23 +787,7 @@ export function EightFigureSystemSection() {
 
                 {/* Inline Hand-Drawn Sketchboard Immediately Next to / Below Each Step */}
                 <div className="lg:col-span-7">
-                  <div className="relative overflow-hidden rounded-xl border border-white/12 bg-[#0B0B0B] p-4 sm:p-6">
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 opacity-25"
-                      style={{
-                        backgroundImage:
-                          "radial-gradient(rgba(255,255,255,0.22) 1px, transparent 1px)",
-                        backgroundSize: "20px 20px",
-                      }}
-                    />
-                    <div className="relative z-10">
-                      <HandDrawnSketch stepIndex={idx} />
-                      <p className="font-hand mt-1 text-center text-lg text-[#FF8C52] sm:text-xl">
-                        {step.caption}
-                      </p>
-                    </div>
-                  </div>
+                  <SketchBoard stepIndex={idx} caption={step.caption} />
                 </div>
               </div>
             );
