@@ -2,9 +2,9 @@ export type CurrencyCode = "NGN" | "USD";
 
 export const SITE_CONFIG = {
   brandName: "Ajirenike",
-  handle: "@bajirenike",
-  email: "hello@bajirenike.com",
-  location: "Global",
+  handle: "@Ajirenikebabatope",
+  email: "bajirenike@gmail.com",
+  location: "Lagos & Global",
   // Paid Strategy Session pricing (₦50,000 / $35 USD)
   auditPricing: {
     NGN: Number(process.env.NEXT_PUBLIC_AUDIT_PRICE_NGN || 50000),
@@ -20,9 +20,7 @@ export const SITE_CONFIG = {
     process.env.NEXT_PUBLIC_CALCOM_LINK ||
     "https://cal.com/bajirenike/growth-audit",
   socials: {
-    instagram: "https://instagram.com/bajirenike",
-    linkedin: "https://linkedin.com/in/bajirenike",
-    youtube: "https://youtube.com/@bajirenike",
+    instagram: "https://instagram.com/Ajirenikebabatope",
   },
 } as const;
 

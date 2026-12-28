@@ -1,154 +1,140 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/config";
 import { BrandLogo } from "./BrandLogo";
 
 export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#0A0A0A] text-white">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-        <div className="grid gap-12 lg:grid-cols-12">
-          {/* Left Column */}
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+          {/* Brand Summary + Direct Contact Pills */}
           <div className="lg:col-span-5">
-            <BrandLogo size="lg" theme="light" />
-            <p className="mt-5 max-w-md text-base leading-relaxed text-white/65">
-              Marketing strategy, branded media, and complete Acquisition,
-              Conversion, and Retention systems built by Ajirenike for ambitious
-              brands ready to scale with clarity.
+            <BrandLogo size="md" theme="light" />
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/65">
+              Marketing strategy, branded media, and complete growth systems
+              built by Ajirenike for founders ready to scale with clarity.
             </p>
-            <p className="font-hand mt-4 text-2xl text-[#FF5500]">
-              When your story and your system work together, growth stops
-              feeling random.
-            </p>
+
+            {/* Clean Inline Contact & Instagram Pills */}
+            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+              <a
+                href={SITE_CONFIG.socials.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:border-[#FF5500] hover:text-[#FF8C52]"
+              >
+                Instagram ({SITE_CONFIG.handle})
+                <ArrowUpRight className="h-3.5 w-3.5 text-[#FF5500]" />
+              </a>
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-white/85 transition-colors hover:border-[#FF5500] hover:text-white"
+              >
+                <Mail className="h-3.5 w-3.5 text-[#FF5500]" />
+                {SITE_CONFIG.email}
+              </a>
+            </div>
           </div>
 
-          {/* Services Links */}
-          <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#FF5500]">
-              Services
-            </h3>
-            <ul className="mt-4 space-y-3 text-sm text-white/75">
-              <li>
-                <Link
-                  href="/services/growth-system"
-                  className="transition-colors hover:text-white"
-                >
-                  The Eight-Figure System
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/campaigns"
-                  className="transition-colors hover:text-white"
-                >
-                  Brand Campaigns
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/creatives"
-                  className="transition-colors hover:text-white"
-                >
-                  Marketing Creatives
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/whatsapp-ai"
-                  className="transition-colors hover:text-white"
-                >
-                  AI WhatsApp Sales Assistant
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/web-and-apps"
-                  className="transition-colors hover:text-white"
-                >
-                  Websites &amp; Apps
-                </Link>
-              </li>
-            </ul>
-          </div>
+          {/* Neat 2-Column Grid on Mobile & Desktop (Half the Vertical Height) */}
+          <div className="grid grid-cols-2 gap-6 border-t border-white/10 pt-6 lg:col-span-7 lg:border-t-0 lg:pt-0">
+            <div>
+              <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF5500]">
+                Services
+              </h3>
+              <ul className="mt-3 space-y-2 text-xs text-white/75 sm:text-sm">
+                <li>
+                  <Link
+                    href="/services/growth-system"
+                    className="transition-colors hover:text-white"
+                  >
+                    Eight-Figure System
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/services/campaigns"
+                    className="transition-colors hover:text-white"
+                  >
+                    Brand Campaigns
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/services/creatives"
+                    className="transition-colors hover:text-white"
+                  >
+                    Marketing Creatives
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/services/whatsapp-ai"
+                    className="transition-colors hover:text-white"
+                  >
+                    AI WhatsApp Sales
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/services/web-and-apps"
+                    className="transition-colors hover:text-white"
+                  >
+                    Websites &amp; Apps
+                  </Link>
+                </li>
+              </ul>
+            </div>
 
-          {/* Explore */}
-          <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#FF5500]">
-              Explore
-            </h3>
-            <ul className="mt-4 space-y-3 text-sm text-white/75">
-              <li>
-                <Link
-                  href="/work"
-                  className="transition-colors hover:text-white"
-                >
-                  Work &amp; Results
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/about"
-                  className="transition-colors hover:text-white"
-                >
-                  About Ajirenike
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/book"
-                  className="font-semibold text-white transition-colors hover:text-[#FF5500]"
-                >
-                  Book a Growth Audit
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Connect */}
-          <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#FF5500]">
-              Connect
-            </h3>
-            <ul className="mt-4 space-y-3 text-sm text-white/75">
-              <li>
-                <a
-                  href={SITE_CONFIG.socials.instagram}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 transition-colors hover:text-white"
-                >
-                  Instagram <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={SITE_CONFIG.socials.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 transition-colors hover:text-white"
-                >
-                  LinkedIn <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={SITE_CONFIG.socials.youtube}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 transition-colors hover:text-white"
-                >
-                  YouTube <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </li>
-            </ul>
+            <div>
+              <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF5500]">
+                Explore
+              </h3>
+              <ul className="mt-3 space-y-2 text-xs text-white/75 sm:text-sm">
+                <li>
+                  <Link
+                    href="/work"
+                    className="transition-colors hover:text-white"
+                  >
+                    Work &amp; Results
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/about"
+                    className="transition-colors hover:text-white"
+                  >
+                    About Ajirenike
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/book"
+                    className="font-semibold text-white transition-colors hover:text-[#FF5500]"
+                  >
+                    Work With Me
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-white/45 sm:flex-row sm:items-center">
-          <p>
-            © {new Date().getFullYear()} Ajirenike. All rights reserved.
-          </p>
-          <p>{SITE_CONFIG.handle}</p>
+        {/* Compact Single-Line Bottom Bar */}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5 text-[11px] text-white/45 sm:text-xs">
+          <p>© {new Date().getFullYear()} Ajirenike. All rights reserved.</p>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/privacy"
+              className="transition-colors hover:text-white"
+            >
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="transition-colors hover:text-white">
+              Terms
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

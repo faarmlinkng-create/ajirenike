@@ -15,6 +15,9 @@ import { BrandLogoStrip } from "@/components/BrandLogoStrip";
 import { EightFigureSystemSection } from "@/components/EightFigureSystemSection";
 import { GrowthChartsSection } from "@/components/GrowthChartsSection";
 import { ClientReviewsSection } from "@/components/ClientReviewsSection";
+import { ProofReceiptsSection } from "@/components/ProofReceiptsSection";
+import { FitFilterSection } from "@/components/FitFilterSection";
+import { FaqSection } from "@/components/FaqSection";
 import { LeadMagnetPopup } from "@/components/LeadMagnetPopup";
 
 const SERVICE_CARDS = [
@@ -122,6 +125,13 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* =========================================================
+          VERIFIED RESULTS SNAPSHOTS, FIT FILTER & FAQ
+         ========================================================= */}
+      <ProofReceiptsSection />
+      <FitFilterSection />
+      <FaqSection />
 
       {/* =========================================================
           SECTION 8: THE 90-DAY GROWTH STRATEGY SESSION
