@@ -8,7 +8,6 @@ import {
   ShieldCheck,
   Video,
 } from "lucide-react";
-import { SITE_CONFIG, formatCurrency } from "@/lib/config";
 import { SERVICES } from "@/lib/content";
 import { MagneticButton } from "@/components/MagneticButton";
 import {
@@ -30,9 +29,6 @@ const SERVICE_CARDS = [
 ];
 
 export default function HomePage() {
-  const priceNGN = formatCurrency(SITE_CONFIG.auditPricing.NGN, "NGN");
-  const priceUSD = formatCurrency(SITE_CONFIG.auditPricing.USD, "USD");
-
   return (
     <div className="overflow-x-clip">
       <LeadMagnetPopup />
@@ -249,7 +245,7 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================
-          SECTION 8: MAJOR PRODUCT — THE ₦50,000 ($35) STRATEGY SESSION
+          SECTION 8: THE 90-DAY GROWTH STRATEGY SESSION
          ========================================================= */}
       <section className="relative overflow-hidden bg-[#0A0A0A] py-14 text-white sm:py-20">
         <img
@@ -261,14 +257,9 @@ export default function HomePage() {
 
         <div className="relative z-10 mx-auto max-w-5xl px-6 sm:px-8">
           <div className="glass-dark rounded-2xl p-7 sm:p-10 lg:p-14">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <HandwrittenNote rotate={-1}>
-                Let us talk about your brand...
-              </HandwrittenNote>
-              <span className="whitespace-nowrap rounded-lg bg-[#FF5500] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white">
-                {priceNGN} ({priceUSD}) | 100% Credited
-              </span>
-            </div>
+            <HandwrittenNote rotate={-1}>
+              Let us talk about your brand...
+            </HandwrittenNote>
 
             <h2 className="font-display mt-4 text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-white sm:text-5xl">
               The 90-Day Growth Strategy Session.
@@ -309,16 +300,16 @@ export default function HomePage() {
                   Do-It-Yourself Execution Guide
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-white/70">
-                  A step-by-step PDF guide you can run on your own, or credit
-                  100% of {priceNGN} toward working with me.
+                  A clear step-by-step PDF guide you can take straight to your
+                  team and run on your own right away.
                 </p>
               </div>
             </div>
 
             <div className="mt-9 flex flex-col items-start justify-between gap-6 border-t border-white/12 pt-8 sm:flex-row sm:items-center">
               <p className="text-sm leading-relaxed text-white/75">
-                I only work with 5 brands every month. Pay in Naira (Paystack)
-                or USD (Stripe).
+                I only work with 5 brands every single month so I can actually
+                give your business my full attention.
               </p>
               <MagneticButton href="/book" variant="primary">
                 Apply to Work With Me
