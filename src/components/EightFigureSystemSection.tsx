@@ -8,7 +8,7 @@ import {
   ChevronDown,
   Pause,
   Play,
-  Sparkles,
+  RotateCcw,
 } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
 
@@ -18,7 +18,7 @@ interface StepItem {
   title: string;
   story: string;
   outcome: string;
-  image: string;
+  caption: string;
 }
 
 const STEPS: StepItem[] = [
@@ -29,7 +29,7 @@ const STEPS: StepItem[] = [
     story:
       "Before spending a single naira on ads, I study your product and the real psychology of your buyers. Together, I help you build at least two clear offers people actually want to buy from you instead of a competitor.",
     outcome: "Clear positioning & 2+ irresistible offers",
-    image: "/images/story-studio.jpg",
+    caption: "Psychology first -> 2 offers buyers actually want",
   },
   {
     number: "02",
@@ -38,7 +38,7 @@ const STEPS: StepItem[] = [
     story:
       "You do not need to dance on TikTok or slap 'buy now' on random photos. I map out your storytelling content, paid ads, and media angles in the exact language your market understands so warm buyers find you consistently.",
     outcome: "Consistent weekly buyer attention",
-    image: "/images/stage-acquisition.jpg",
+    caption: "Stories + Ads + Media -> pulling warm buyers straight in",
   },
   {
     number: "03",
@@ -47,7 +47,7 @@ const STEPS: StepItem[] = [
     story:
       "When volume picks up, replying manually from morning to night burns you out. I connect your website and AI-powered WhatsApp assistant so buyers get prices, answers, and checkout links in seconds, even while you travel.",
     outcome: "Under 4-second replies & 24/7 sales",
-    image: "/images/stage-conversion.jpg",
+    caption: "Message arrives -> 3s AI reply -> Paid order while you rest",
   },
   {
     number: "04",
@@ -56,158 +56,555 @@ const STEPS: StepItem[] = [
     story:
       "Most people do not buy the very first time they see you, and past buyers forget you if nobody checks in. I automate your follow-up so your brand stays warmly in their life and revenue compounds month after month.",
     outcome: "Compounding repeat revenue (₦2B+ proven)",
-    image: "/images/stage-retention.jpg",
+    caption: "Warm follow-up loop -> buyers keep coming back",
   },
 ];
 
-function AnimatedStoryboardScene({ stepIndex }: { stepIndex: number }) {
+function HandDrawnSketch({
+  stepIndex,
+  drawKey,
+}: {
+  stepIndex: number;
+  drawKey: number;
+}) {
+  // STEP 01: Buyer Head / Psychology -> Curved Arrow -> Offer 1 + Offer 2
   if (stepIndex === 0) {
     return (
-      <div className="space-y-3">
-        <motion.div
-          initial={{ opacity: 0, x: -16 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.35 }}
-          className="rounded-xl border border-white/15 bg-black/75 p-4 backdrop-blur-md"
+      <svg
+        key={`sketch-0-${drawKey}`}
+        viewBox="0 0 460 250"
+        className="h-auto w-full"
+        fill="none"
+        role="img"
+        aria-label="Hand-drawn sketch of Offer and Buyer Psychology"
+      >
+        {/* Hand-drawn Buyer Circle */}
+        <motion.path
+          d="M 78 68 C 102 64, 118 82, 116 106 C 114 132, 92 146, 68 142 C 44 138, 34 116, 38 92 C 42 72, 58 66, 78 68 Z"
+          stroke="#FFFFFF"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.7 }}
+        />
+        <motion.text
+          x="76"
+          y="102"
+          fill="#FFFFFF"
+          fontSize="16"
+          textAnchor="middle"
+          className="font-hand"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.4 }}
         >
-          <p className="text-[10px] font-bold uppercase tracking-widest text-[#FF5500]">
-            Offer 01 | Entry Offer
-          </p>
-          <p className="mt-1 text-sm font-semibold text-white">
-            Low-friction offer that wins first-time buyer trust fast
-          </p>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, x: 16 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.35, delay: 0.25 }}
-          className="rounded-xl border border-[#FF5500]/50 bg-black/80 p-4 backdrop-blur-md"
+          Your Buyer
+        </motion.text>
+        <motion.text
+          x="76"
+          y="122"
+          fill="#FF5500"
+          fontSize="14"
+          textAnchor="middle"
+          className="font-hand"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.55 }}
         >
-          <p className="text-[10px] font-bold uppercase tracking-widest text-[#FF5500]">
-            Offer 02 | Core High-Value Offer
-          </p>
-          <p className="mt-1 text-sm font-semibold text-white">
-            Positioned around buyer lifestyle so people choose you over cheaper
-            competitors
-          </p>
-        </motion.div>
-      </div>
+          (real needs)
+        </motion.text>
+
+        {/* Curved Hand-Drawn Orange Arrow */}
+        <motion.path
+          d="M 124 106 C 165 88, 195 88, 232 98"
+          stroke="#FF5500"
+          strokeWidth="3"
+          strokeLinecap="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.55, delay: 0.65 }}
+        />
+        <motion.path
+          d="M 222 88 L 236 99 L 220 108"
+          stroke="#FF5500"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.25, delay: 1.15 }}
+        />
+
+        {/* Offer 1 Sketch Box */}
+        <motion.path
+          d="M 250 42 L 424 38 L 428 104 L 248 108 Z"
+          stroke="#FFFFFF"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.65, delay: 1.25 }}
+        />
+        <motion.text
+          x="338"
+          y="68"
+          fill="#FF5500"
+          fontSize="17"
+          textAnchor="middle"
+          className="font-hand"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.65 }}
+        >
+          Offer 01: Easy First Yes
+        </motion.text>
+        <motion.text
+          x="338"
+          y="90"
+          fill="rgba(255,255,255,0.75)"
+          fontSize="13"
+          textAnchor="middle"
+          className="font-hand"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.75 }}
+        >
+          Builds instant trust
+        </motion.text>
+
+        {/* Offer 2 Sketch Box */}
+        <motion.path
+          d="M 252 134 L 426 130 L 424 202 L 248 204 Z"
+          stroke="#FF5500"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.65, delay: 1.85 }}
+        />
+        <motion.text
+          x="338"
+          y="162"
+          fill="#FFFFFF"
+          fontSize="18"
+          textAnchor="middle"
+          className="font-hand"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2.25 }}
+        >
+          Offer 02: Core Lifestyle Offer
+        </motion.text>
+        <motion.text
+          x="338"
+          y="186"
+          fill="#FF8C52"
+          fontSize="14"
+          textAnchor="middle"
+          className="font-hand"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2.4 }}
+        >
+          Beats cheaper competitors!
+        </motion.text>
+
+        {/* Bottom Handwritten Underline */}
+        <motion.path
+          d="M 42 198 C 102 190, 158 190, 212 196"
+          stroke="#FF5500"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.45, delay: 2.5 }}
+        />
+        <motion.text
+          x="126"
+          y="186"
+          fill="rgba(255,255,255,0.8)"
+          fontSize="15"
+          textAnchor="middle"
+          className="font-hand"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2.45 }}
+        >
+          Zero cheap discounts
+        </motion.text>
+      </svg>
     );
   }
 
+  // STEP 02: 3 Channels (Stories, Paid Ads, Media) -> Converging Arrows -> Your Brand Magnet
   if (stepIndex === 1) {
-    const channels = [
-      { label: "Storytelling Reels & Video", stat: "Warm Trust" },
-      { label: "Meta & Google Ads", stat: "Daily Reach" },
-      { label: "Owned Media & Interviews", stat: "100k+ Views" },
-    ];
     return (
-      <div className="space-y-2.5">
-        {channels.map((ch, idx) => (
-          <motion.div
-            key={ch.label}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: idx * 0.16 }}
-            className="flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-black/75 px-4 py-3 backdrop-blur-md"
-          >
-            <div className="flex items-center gap-2.5">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-[#FF5500]" />
-              <span className="text-xs font-semibold text-white sm:text-sm">
-                {ch.label}
-              </span>
-            </div>
-            <span className="whitespace-nowrap rounded-md bg-[#FF5500]/20 px-2.5 py-1 text-[11px] font-bold text-[#FF8C52]">
-              {ch.stat}
-            </span>
-          </motion.div>
+      <svg
+        key={`sketch-1-${drawKey}`}
+        viewBox="0 0 460 250"
+        className="h-auto w-full"
+        fill="none"
+        role="img"
+        aria-label="Hand-drawn sketch of Story and Buyer Discovery"
+      >
+        {[
+          { y: 54, label: "Storytelling Content" },
+          { y: 126, label: "Meta & Google Ads" },
+          { y: 198, label: "Media & Interviews" },
+        ].map((item, idx) => (
+          <g key={item.label}>
+            <motion.path
+              d={`M 26 ${item.y - 22} L 178 ${item.y - 24} L 180 ${item.y + 20} L 24 ${item.y + 22} Z`}
+              stroke="#FFFFFF"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 0.45, delay: idx * 0.3 }}
+            />
+            <motion.text
+              x="102"
+              y={item.y + 5}
+              fill="#FFFFFF"
+              fontSize="16"
+              textAnchor="middle"
+              className="font-hand"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: idx * 0.3 + 0.25 }}
+            >
+              {item.label}
+            </motion.text>
+            <motion.path
+              d={`M 188 ${item.y} C 228 ${item.y}, 244 126, 286 126`}
+              stroke="#FF5500"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 0.5, delay: 0.95 + idx * 0.15 }}
+            />
+          </g>
         ))}
-      </div>
+
+        {/* Arrowhead */}
+        <motion.path
+          d="M 276 116 L 290 126 L 276 136"
+          stroke="#FF5500"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.25, delay: 1.55 }}
+        />
+
+        {/* Target Brand Hand-Drawn Circle */}
+        <motion.path
+          d="M 366 64 C 414 60, 438 92, 434 130 C 430 170, 396 194, 356 188 C 314 182, 296 150, 302 114 C 308 80, 334 66, 366 64 Z"
+          stroke="#FF5500"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.7, delay: 1.65 }}
+        />
+        <motion.text
+          x="368"
+          y="122"
+          fill="#FFFFFF"
+          fontSize="19"
+          textAnchor="middle"
+          className="font-hand"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2.05 }}
+        >
+          Your Brand
+        </motion.text>
+        <motion.text
+          x="368"
+          y="146"
+          fill="#FF8C52"
+          fontSize="14"
+          textAnchor="middle"
+          className="font-hand"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2.2 }}
+        >
+          Warm buyers weekly!
+        </motion.text>
+      </svg>
     );
   }
 
+  // STEP 03: Incoming Buyer Msg -> 3s AI Reply -> Paid Order Box
   if (stepIndex === 2) {
     return (
-      <div className="space-y-2.5">
-        <motion.div
-          initial={{ opacity: 0, x: -12 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.3 }}
-          className="max-w-[85%] rounded-xl border border-white/15 bg-black/80 px-4 py-3 text-xs text-white/90 backdrop-blur-md"
+      <svg
+        key={`sketch-2-${drawKey}`}
+        viewBox="0 0 460 250"
+        className="h-auto w-full"
+        fill="none"
+        role="img"
+        aria-label="Hand-drawn sketch of Automated WhatsApp Conversion"
+      >
+        {/* Chat Bubble 1 (Buyer) */}
+        <motion.path
+          d="M 28 38 L 210 34 L 214 96 L 70 98 L 44 114 L 48 98 L 26 98 Z"
+          stroke="#FFFFFF"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.65 }}
+        />
+        <motion.text
+          x="120"
+          y="62"
+          fill="#FFFFFF"
+          fontSize="15"
+          textAnchor="middle"
+          className="font-hand"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.4 }}
         >
-          <span className="block text-[10px] font-bold uppercase text-white/50">
-            Buyer (11:14 PM)
-          </span>
-          Hi, how much is this and can I get it delivered this week?
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, x: 12 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.35, delay: 0.35 }}
-          className="ml-auto max-w-[90%] rounded-xl border border-[#FF5500]/60 bg-[#FF5500]/20 px-4 py-3 text-xs text-white backdrop-blur-md"
+          Buyer (11:14 PM):
+        </motion.text>
+        <motion.text
+          x="120"
+          y="82"
+          fill="rgba(255,255,255,0.75)"
+          fontSize="14"
+          textAnchor="middle"
+          className="font-hand"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.55 }}
         >
-          <span className="block text-[10px] font-bold uppercase text-[#FF8C52]">
-            AI WhatsApp Assistant (3 sec later)
-          </span>
-          Fetches live product price from your site, answers delivery timing,
-          and sends checkout link immediately.
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.3, delay: 0.7 }}
-          className="inline-flex items-center gap-2 rounded-lg bg-green-500/20 px-3 py-1.5 text-[11px] font-bold text-green-300"
+          &ldquo;How much &amp; can I order?&rdquo;
+        </motion.text>
+
+        {/* Down-Right Orange Arrow */}
+        <motion.path
+          d="M 222 72 C 254 80, 266 98, 266 118"
+          stroke="#FF5500"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.45, delay: 0.7 }}
+        />
+        <motion.text
+          x="292"
+          y="86"
+          fill="#FF5500"
+          fontSize="15"
+          className="font-hand"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.9 }}
         >
-          <Sparkles className="h-3.5 w-3.5" />
-          Payment Confirmed While You Were Away
-        </motion.div>
-      </div>
+          3 sec reply!
+        </motion.text>
+
+        {/* Chat Bubble 2 (AI Assistant) */}
+        <motion.path
+          d="M 164 126 L 426 122 L 428 190 L 398 190 L 404 208 L 374 190 L 162 192 Z"
+          stroke="#FF5500"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.7, delay: 1.15 }}
+        />
+        <motion.text
+          x="295"
+          y="152"
+          fill="#FFFFFF"
+          fontSize="16"
+          textAnchor="middle"
+          className="font-hand"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.55 }}
+        >
+          AI Assistant (Chatty / Sarah style)
+        </motion.text>
+        <motion.text
+          x="295"
+          y="174"
+          fill="#FF8C52"
+          fontSize="14"
+          textAnchor="middle"
+          className="font-hand"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.7 }}
+        >
+          Sends price, answers doubts &amp; checkout link
+        </motion.text>
+
+        {/* Paid Checkmark Badge */}
+        <motion.path
+          d="M 38 176 L 54 192 L 88 156"
+          stroke="#4ADE80"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.45, delay: 2.0 }}
+        />
+        <motion.text
+          x="64"
+          y="218"
+          fill="#4ADE80"
+          fontSize="16"
+          textAnchor="middle"
+          className="font-hand"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2.2 }}
+        >
+          PAID while away!
+        </motion.text>
+      </svg>
     );
   }
 
-  const timeline = [
-    { day: "Day 1", text: "Warm welcome & first order or inquiry logged" },
-    { day: "Day 7", text: "Helpful check-in & story educating undecided leads" },
-    { day: "Day 30", text: "New offer drop bringing past buyers back again" },
-  ];
+  // STEP 04: Circular Retention Loop + Upward Compounding Curve
   return (
-    <div className="space-y-2.5">
-      {timeline.map((t, idx) => (
-        <motion.div
-          key={t.day}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, delay: idx * 0.18 }}
-          className="flex items-center gap-3 rounded-xl border border-white/15 bg-black/75 px-4 py-3 backdrop-blur-md"
-        >
-          <span className="whitespace-nowrap rounded-md bg-[#FF5500] px-2.5 py-1 text-[11px] font-bold text-white">
-            {t.day}
-          </span>
-          <span className="text-xs font-medium text-white/90 sm:text-sm">
-            {t.text}
-          </span>
-        </motion.div>
-      ))}
-    </div>
+    <svg
+      key={`sketch-3-${drawKey}`}
+      viewBox="0 0 460 250"
+      className="h-auto w-full"
+      fill="none"
+      role="img"
+      aria-label="Hand-drawn sketch of Retention and Repeat Revenue Loop"
+    >
+      {/* Circular Hand-Drawn Loop */}
+      <motion.path
+        d="M 135 58 C 188 54, 224 90, 220 138 C 216 186, 174 214, 124 210 C 74 206, 44 166, 50 120 C 56 80, 88 60, 128 58"
+        stroke="#FF5500"
+        strokeWidth="3"
+        strokeLinecap="round"
+        initial={{ pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ duration: 1.0 }}
+      />
+      <motion.path
+        d="M 118 48 L 132 58 L 118 68"
+        stroke="#FF5500"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        initial={{ pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ duration: 0.25, delay: 0.95 }}
+      />
+      <motion.text
+        x="135"
+        y="124"
+        fill="#FFFFFF"
+        fontSize="18"
+        textAnchor="middle"
+        className="font-hand"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.6 }}
+      >
+        Follow-Up Loop
+      </motion.text>
+      <motion.text
+        x="135"
+        y="146"
+        fill="#FF8C52"
+        fontSize="14"
+        textAnchor="middle"
+        className="font-hand"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.85 }}
+      >
+        Day 1 -&gt; Day 7 -&gt; Day 30
+      </motion.text>
+
+      {/* Upward Compounding Sketch Graph */}
+      <motion.path
+        d="M 264 196 L 428 196"
+        stroke="rgba(255,255,255,0.4)"
+        strokeWidth="2"
+        strokeLinecap="round"
+        initial={{ pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ duration: 0.4, delay: 1.15 }}
+      />
+      <motion.path
+        d="M 264 196 L 264 62"
+        stroke="rgba(255,255,255,0.4)"
+        strokeWidth="2"
+        strokeLinecap="round"
+        initial={{ pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ duration: 0.4, delay: 1.15 }}
+      />
+      <motion.path
+        d="M 272 184 C 310 176, 344 146, 376 108 C 396 84, 412 68, 426 56"
+        stroke="#FF5500"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        initial={{ pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ duration: 0.85, delay: 1.45 }}
+      />
+      <motion.text
+        x="354"
+        y="46"
+        fill="#FFFFFF"
+        fontSize="17"
+        textAnchor="middle"
+        className="font-hand"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 2.15 }}
+      >
+        Repeat Buyers = Steady Growth
+      </motion.text>
+    </svg>
   );
 }
 
 export function EightFigureSystemSection() {
   const [active, setActive] = useState(0);
   const [autoPlay, setAutoPlay] = useState(true);
+  const [drawKey, setDrawKey] = useState(0);
   const current = STEPS[active];
 
   useEffect(() => {
     if (!autoPlay) return;
     const timer = setInterval(() => {
       setActive((prev) => (prev + 1) % STEPS.length);
-    }, 6500);
+      setDrawKey((k) => k + 1);
+    }, 5500);
     return () => clearInterval(timer);
   }, [autoPlay]);
 
   const handleSelectStep = (idx: number) => {
     setActive(idx);
+    setDrawKey((k) => k + 1);
     setAutoPlay(false);
+  };
+
+  const handleReplay = () => {
+    setDrawKey((k) => k + 1);
   };
 
   return (
@@ -223,32 +620,44 @@ export function EightFigureSystemSection() {
               THE EIGHT-FIGURE SYSTEM (8FS)
             </p>
             <h2 className="font-display mt-2.5 text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-white sm:text-5xl">
-              How I take a brand from scattered sales to calm, steady growth.
+              Let me sketch how I take your brand to steady growth.
             </h2>
           </div>
 
-          <div className="flex items-center gap-3">
+          {/* Real Interactive Sketch Controls */}
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
-              onClick={() => setAutoPlay((prev) => !prev)}
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-white/85 transition-colors hover:border-[#FF5500]"
+              onClick={handleReplay}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-white/90 transition-colors hover:border-[#FF5500]"
+            >
+              <RotateCcw className="h-3.5 w-3.5 text-[#FF5500]" />
+              Redraw Sketch
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setAutoPlay((prev) => !prev);
+                setDrawKey((k) => k + 1);
+              }}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-white/90 transition-colors hover:border-[#FF5500]"
             >
               {autoPlay ? (
                 <>
                   <Pause className="h-3.5 w-3.5 text-[#FF5500]" />
-                  Pause Storyboard
+                  Pause Auto-Draw
                 </>
               ) : (
                 <>
                   <Play className="h-3.5 w-3.5 text-[#FF5500]" />
-                  Play Storyboard
+                  Auto-Draw All 4
                 </>
               )}
             </button>
           </div>
         </div>
 
-        {/* Interactive 4-Step Storyboard Grid */}
+        {/* Interactive 4-Step Storyboard + Live Hand-Drawn Sketchboard */}
         <div className="mt-10 grid gap-6 lg:grid-cols-12 lg:items-stretch">
           {/* Left: 4 Clickable Expandable Step Cards With Clear Chevron Arrows */}
           <div className="space-y-3 lg:col-span-6">
@@ -313,24 +722,21 @@ export function EightFigureSystemSection() {
             })}
           </div>
 
-          {/* Right: Animated Narrated Storyboard Panel (Sharper Architectural Corners) */}
+          {/* Right: Live Hand-Drawn Blackboard Sketch Panel */}
           <div className="lg:col-span-6">
             <div className="relative flex h-full min-h-[420px] flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-[#121212] p-6 sm:min-h-[490px] sm:p-8">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={current.image}
-                  src={current.image}
-                  alt={current.title}
-                  initial={{ opacity: 0, scale: 1.04 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.45 }}
-                  className="absolute inset-0 h-full w-full object-cover opacity-50"
-                />
-              </AnimatePresence>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/75 to-black/50" />
+              {/* Subtle notebook dot grid */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-30"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(rgba(255,255,255,0.22) 1px, transparent 1px)",
+                  backgroundSize: "22px 22px",
+                }}
+              />
 
-              {/* Top Single-Line Aligned Badges (Zero Wrapping / Zero Touching) */}
+              {/* Top Single-Line Aligned Badges */}
               <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
                 <span className="whitespace-nowrap rounded-lg bg-[#FF5500] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white">
                   STEP {current.number} OF 04
@@ -340,24 +746,16 @@ export function EightFigureSystemSection() {
                 </span>
               </div>
 
-              {/* Animated Visual Storyboard Scene */}
-              <div className="relative z-10 my-6">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={active}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <AnimatedStoryboardScene stepIndex={active} />
-                  </motion.div>
-                </AnimatePresence>
+              {/* Live Hand-Drawn SVG Marker Sketch */}
+              <div className="relative z-10 my-4 flex flex-1 flex-col items-center justify-center">
+                <HandDrawnSketch stepIndex={active} drawKey={drawKey} />
+                <p className="font-hand mt-2 text-center text-xl text-[#FF8C52]">
+                  {current.caption}
+                </p>
               </div>
 
-              {/* Bottom Progress + CTA */}
+              {/* Bottom Step Progress + CTA */}
               <div className="relative z-10 space-y-4">
-                {/* 4-Step Animated Progress Indicator */}
                 <div className="grid grid-cols-4 gap-2">
                   {STEPS.map((s, idx) => (
                     <button
@@ -369,11 +767,7 @@ export function EightFigureSystemSection() {
                     >
                       <div
                         className={`h-full rounded-full bg-[#FF5500] transition-all duration-300 ${
-                          idx < active
-                            ? "w-full"
-                            : idx === active
-                            ? "w-full"
-                            : "w-0"
+                          idx <= active ? "w-full" : "w-0"
                         }`}
                       />
                     </button>
