@@ -396,10 +396,10 @@
 </head>
 <body>
 
-  <!-- ==================== PAGE 1: SPLIT EDITORIAL COVER (DISTINCT FROM PDF 1!) ==================== -->
+  <!-- ==================== PAGE 1: SPLIT EDITORIAL COVER (BALANCED WITH CENTERPIECE VISUAL!) ==================== -->
   <section class="page" style="background: var(--paper);">
     <!-- Top Warm Paper Half -->
-    <div style="padding: 16mm 16mm 10mm 18mm; position: relative; flex: 1; display: flex; flex-direction: column; justify-content: space-between; border-left: 6mm solid var(--orange);">
+    <div style="padding: 15mm 16mm 9mm 18mm; position: relative; flex: 1; display: flex; flex-direction: column; justify-content: space-between; border-left: 6mm solid var(--orange);">
       <div style="display: flex; justify-content: space-between; align-items: center;">
         <div style="font-family: var(--font-display); font-weight: 700; font-size: 15pt; color: var(--ink);">
           AJIRENIKE<span style="color: var(--orange);">.</span>
@@ -409,12 +409,50 @@
         </div>
       </div>
 
-      <div style="margin: 10mm 0 6mm 0;">
-        <div class="hand" style="font-size: 24pt; margin-bottom: 3mm;">Why people happily choose you over cheaper options</div>
-        <h1 style="font-size: 46pt; color: var(--ink); margin-bottom: 6mm;">
+      <!-- Iconic Brand Psychology Centerpiece Visual (Fills upper hero purposefully!) -->
+      <div style="margin: 4mm 0 2mm 0; display: flex; justify-content: center;">
+        <svg viewBox="0 0 640 205" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <!-- Subtle Editorial Orbit Rings -->
+          <ellipse cx="320" cy="102" rx="250" ry="78" fill="none" stroke="#DDD5C7" stroke-width="1.6" stroke-dasharray="6,6" />
+          <ellipse cx="320" cy="102" rx="158" ry="52" fill="none" stroke="#E5DEC9" stroke-width="1.4" />
+
+          <!-- Connecting Spokes -->
+          <line x1="320" y1="102" x2="96" y2="54" stroke="#BDB5A8" stroke-width="1.5" />
+          <line x1="320" y1="102" x2="544" y2="54" stroke="#BDB5A8" stroke-width="1.5" />
+          <line x1="320" y1="102" x2="108" y2="154" stroke="#BDB5A8" stroke-width="1.5" />
+          <line x1="320" y1="102" x2="532" y2="154" stroke="#BDB5A8" stroke-width="1.5" />
+          <line x1="320" y1="102" x2="320" y2="24" stroke="#FF5500" stroke-width="1.8" />
+
+          <!-- 5 Trigger Pills Around The Core -->
+          <rect x="255" y="6" width="130" height="32" rx="16" fill="#FFFFFF" stroke="#FF5500" stroke-width="2" />
+          <text x="320" y="27" fill="#FF5500" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">01. FEAR OF LOSS</text>
+
+          <rect x="22" y="38" width="136" height="32" rx="16" fill="#FFFFFF" stroke="#141414" stroke-width="1.8" />
+          <text x="90" y="59" fill="#141414" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">02. DESIRE</text>
+
+          <rect x="482" y="38" width="136" height="32" rx="16" fill="#FFFFFF" stroke="#141414" stroke-width="1.8" />
+          <text x="550" y="59" fill="#141414" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">03. BELONGING</text>
+
+          <rect x="34" y="138" width="146" height="32" rx="16" fill="#FFFFFF" stroke="#141414" stroke-width="1.8" />
+          <text x="107" y="159" fill="#141414" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">04. QUIET STATUS</text>
+
+          <rect x="466" y="138" width="140" height="32" rx="16" fill="#FFFFFF" stroke="#141414" stroke-width="1.8" />
+          <text x="536" y="159" fill="#141414" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">05. RELIEF</text>
+
+          <!-- Center Brand Gravity Core -->
+          <circle cx="320" cy="102" r="54" fill="#0F0F0F" />
+          <circle cx="320" cy="102" r="46" fill="none" stroke="#FF5500" stroke-width="2" />
+          <text x="320" y="96" fill="#FF5500" font-family="Instrument Sans, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" letter-spacing="1.2">A BRAND</text>
+          <text x="320" y="116" fill="#FAFAFA" font-family="Caveat, cursive" font-size="22" font-weight="700" text-anchor="middle">People Love</text>
+        </svg>
+      </div>
+
+      <div style="margin: 2mm 0 2mm 0;">
+        <div class="hand" style="font-size: 22pt; margin-bottom: 2.5mm;">Why people happily choose you over cheaper options</div>
+        <h1 style="font-size: 44pt; color: var(--ink); margin-bottom: 4.5mm;">
           How to Build a <span style="color: var(--orange);">Brand People Love</span>.
         </h1>
-        <p style="font-size: 14.8pt; line-height: 1.55; color: #33312E; max-width: 162mm;">
+        <p style="font-size: 14.2pt; line-height: 1.5; color: #33312E; max-width: 162mm;">
           A plain English guide to human psychology: how fear, desire, belonging, status, and relief turn an ordinary business into a brand people remember, trust, and proudly tell their friends about.
         </p>
       </div>
