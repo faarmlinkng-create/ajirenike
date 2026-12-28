@@ -113,7 +113,7 @@ export default function HomePage() {
 
             {/* Right Clean Founder Portrait / 60-Second Intro Video Focal Frame */}
             <div className="lg:col-span-5">
-              <div className="relative flex aspect-[4/4.8] flex-col justify-between overflow-hidden rounded-[2rem] border border-[#0A0A0A]/12 bg-[#111111] p-6 text-white shadow-2xl">
+              <div className="relative flex aspect-[4/4.8] flex-col justify-between overflow-hidden rounded-2xl border border-[#0A0A0A]/12 bg-[#111111] p-6 text-white shadow-2xl">
                 <img
                   src="/images/hero-city.jpg"
                   alt="Ajirenike brand backdrop"
@@ -121,11 +121,11 @@ export default function HomePage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/50 to-transparent" />
 
-                <div className="relative z-10 flex items-center justify-between">
-                  <span className="glass-dark rounded-full px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white/85">
-                    Founder Portrait / Video Slot
+                <div className="relative z-10 flex items-center justify-between gap-3">
+                  <span className="glass-dark whitespace-nowrap rounded-lg px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/85">
+                    Founder Portrait / Video
                   </span>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FF5500] text-white shadow-lg">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FF5500] text-white shadow-lg">
                     <Play className="h-4 w-4 fill-current" />
                   </span>
                 </div>
@@ -210,7 +210,7 @@ export default function HomePage() {
               <Link
                 key={service.slug}
                 href={`/services/${service.slug}`}
-                className="group relative flex min-h-[360px] w-[82vw] max-w-[320px] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-[1.75rem] bg-[#0A0A0A] p-6 text-white shadow-lg transition-transform duration-300 hover:-translate-y-1.5 lg:min-h-[390px] lg:w-auto lg:max-w-none"
+                className="group relative flex min-h-[360px] w-[82vw] max-w-[320px] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-2xl bg-[#0A0A0A] p-6 text-white shadow-lg transition-transform duration-300 hover:-translate-y-1.5 lg:min-h-[390px] lg:w-auto lg:max-w-none"
               >
                 <img
                   src={service.image}
@@ -219,11 +219,11 @@ export default function HomePage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/55 to-black/25 transition-opacity duration-300 group-hover:via-[#0A0A0A]/65" />
 
-                <div className="relative z-10 flex items-center justify-between">
-                  <span className="glass-dark rounded-full px-3 py-1 text-[11px] font-semibold tracking-wider text-white/90">
+                <div className="relative z-10 flex items-center justify-between gap-2">
+                  <span className="glass-dark rounded-lg px-2.5 py-1 text-[11px] font-semibold tracking-wider text-white/90">
                     0{index + 1}
                   </span>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md transition-colors group-hover:bg-[#FF5500]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15 text-white backdrop-blur-md transition-colors group-hover:bg-[#FF5500]">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>
@@ -260,12 +260,12 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/80 to-[#0A0A0A]/85" />
 
         <div className="relative z-10 mx-auto max-w-5xl px-6 sm:px-8">
-          <div className="glass-dark rounded-[2rem] p-7 sm:p-12 lg:p-16">
-            <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="glass-dark rounded-2xl p-7 sm:p-10 lg:p-14">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <HandwrittenNote rotate={-1}>
                 Your first step with Ajirenike...
               </HandwrittenNote>
-              <span className="rounded-full bg-[#FF5500] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white">
+              <span className="whitespace-nowrap rounded-lg bg-[#FF5500] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white">
                 {priceNGN} ({priceUSD}) | 100% Credited
               </span>
             </div>

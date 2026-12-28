@@ -75,7 +75,7 @@ export function GrowthChartsSection() {
 
         <div className="mt-6 grid gap-6 lg:grid-cols-12">
           {/* Chart 1: Compounding Revenue Line Graph */}
-          <div className="rounded-[1.75rem] border border-white/12 bg-[#111111] p-6 sm:p-8 lg:col-span-7">
+          <div className="rounded-2xl border border-white/12 bg-[#111111] p-6 sm:p-8 lg:col-span-7">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#FF5500]">
@@ -196,7 +196,7 @@ export function GrowthChartsSection() {
 
           {/* Right Column Charts */}
           <div className="grid gap-6 lg:col-span-5">
-            <div className="rounded-[1.75rem] border border-white/12 bg-[#111111] p-6 sm:p-7">
+            <div className="rounded-2xl border border-white/12 bg-[#111111] p-6 sm:p-7">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#FF5500]">
                 <Zap className="h-4 w-4" />
                 Speed To Buyer
@@ -244,7 +244,7 @@ export function GrowthChartsSection() {
               </div>
             </div>
 
-            <div className="rounded-[1.75rem] border border-white/12 bg-[#111111] p-6 sm:p-7">
+            <div className="rounded-2xl border border-white/12 bg-[#111111] p-6 sm:p-7">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#FF5500]">

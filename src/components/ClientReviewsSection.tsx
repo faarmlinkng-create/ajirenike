@@ -67,7 +67,7 @@ export function ClientReviewsSection() {
             <Link
               key={item.id}
               href={`/work/${item.id}`}
-              className="group flex w-[84vw] max-w-[360px] shrink-0 snap-center flex-col justify-between rounded-[1.75rem] border border-[#0A0A0A]/10 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#FF5500] hover:shadow-xl lg:w-auto lg:max-w-none"
+              className="group flex w-[84vw] max-w-[360px] shrink-0 snap-center flex-col justify-between rounded-2xl border border-[#0A0A0A]/10 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#FF5500] hover:shadow-xl lg:w-auto lg:max-w-none"
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
