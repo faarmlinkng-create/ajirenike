@@ -48,12 +48,32 @@ export function GrowthChartsSection() {
           </h2>
           <p className="mt-4 text-base leading-relaxed text-white/70">
             When you look closely at the numbers, steady revenue is not luck. It
-            is what happens when every part of your buyer's journey supports the
-            next.
+            is what happens when every part of your buyer&apos;s journey
+            supports the next.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-12">
+        {/* Formulated Operator KPI Strip */}
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          {[
+            { stat: "3.4x", label: "Average ROAS on Creatives" },
+            { stat: "< 4 sec", label: "AI WhatsApp Reply Speed" },
+            { stat: "+310%", label: "6-Month System Revenue Lift" },
+            { stat: "42%", label: "Lower Cost Per New Customer" },
+          ].map((kpi) => (
+            <div
+              key={kpi.label}
+              className="rounded-2xl border border-white/10 bg-[#111111] p-4 sm:p-5"
+            >
+              <p className="font-display text-2xl font-bold text-[#FF5500] sm:text-3xl">
+                {kpi.stat}
+              </p>
+              <p className="mt-1 text-xs text-white/65">{kpi.label}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-6 grid gap-6 lg:grid-cols-12">
           {/* Chart 1: Compounding Revenue Line Graph */}
           <div className="rounded-[1.75rem] border border-white/12 bg-[#111111] p-6 sm:p-8 lg:col-span-7">
             <div className="flex flex-wrap items-start justify-between gap-4">

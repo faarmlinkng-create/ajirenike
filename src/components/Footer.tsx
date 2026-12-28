@@ -46,10 +46,18 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/services/branded-media"
+                  href="/services/creatives"
                   className="transition-colors hover:text-white"
                 >
-                  Marketing &amp; Sales Automation
+                  Marketing Creatives
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/whatsapp-ai"
+                  className="transition-colors hover:text-white"
+                >
+                  AI WhatsApp Sales Assistant
                 </Link>
               </li>
               <li>

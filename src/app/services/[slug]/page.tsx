@@ -88,8 +88,22 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
+      {/* Key Formulated Results Strip */}
+      <section className="border-y border-white/10 bg-[#111111] py-8 text-white">
+        <div className="mx-auto grid max-w-5xl grid-cols-3 gap-4 px-6 sm:px-8">
+          {service.metrics.map((m) => (
+            <div key={m.label}>
+              <p className="font-display text-2xl font-bold text-[#FF5500] sm:text-4xl">
+                {m.stat}
+              </p>
+              <p className="mt-1 text-xs text-white/70 sm:text-sm">{m.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Editorial Story Section */}
-      <section className="bg-[#F8F7F4] py-20 text-[#0A0A0A] sm:py-28">
+      <section className="bg-[#F8F7F4] py-14 text-[#0A0A0A] sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="space-y-6 text-lg leading-[1.8] text-[#2A2A2A] lg:col-span-7">

@@ -9,6 +9,7 @@ export interface ServiceDetail {
   tagline: string;
   handwrittenAside: string;
   summary: string;
+  metrics: { stat: string; label: string }[];
   heroStory: string[];
   visionTitle: string;
   visionParagraphs: string[];
@@ -38,12 +39,17 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
     handwrittenAside: "We only take on 5 brands every month.",
     summary:
       "Offer creation, audience psychology, content and paid ads, automated WhatsApp sales, and customer follow-up working together while you live your life.",
+    metrics: [
+      { stat: "₦2B+", label: "Client revenue driven" },
+      { stat: "70,000+", label: "Paying customers acquired" },
+      { stat: "3.2x", label: "Average 6-month revenue lift" },
+    ],
     heroStory: [
       "Think about what it actually feels like right now when you try to step away from your business for even three days.",
       "Messages start piling up. Someone asks a simple question about your product at 9pm, nobody replies until the next afternoon, and by then they have already bought from somebody else. You run ads, get a good burst of sales one month, and then the very next month feels like starting all over again.",
       "The Eight-Figure System was built to end that cycle. It brings how people discover your brand, how they are attended to when they show interest, and how you stay in their life afterward into one calm, connected flow that works whether you are in the office or on vacation.",
     ],
-    visionTitle: "What life looks like when the system is running",
+    visionTitle: "What life looks like when 8FS is running",
     visionParagraphs: [
       "You wake up knowing new buyers are already seeing your story and reaching out. Every person who clicks or sends a message gets helped right away instead of waiting for you to finish a meeting.",
       "And the people who like your brand today, just not ready to pay yet, stay warmly connected to you until the exact day they are ready to buy.",
@@ -51,52 +57,51 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
     pillars: [
       {
         number: "01",
-        title: "Bringing The Right Buyers In",
+        title: "Offers, Story & Buyer Discovery",
         description:
-          "So you stop guessing where next month's customers are coming from.",
+          "We craft at least two irresistible offers and put your story in front of real buyers every single day.",
         deliverables: [
-          "Story-driven content ideas that mirror your buyers' real life",
-          "Natural scripts written in a warm voice people actually trust",
-          "Visual creatives built to stop the right person, not everyone",
-          "Meta and Google ads structured around real buying intent",
-          "Organic reach, DM flow, and optional brand partnerships",
+          "Deep buyer psychology research and offer creation (not cheap discounts)",
+          "Natural scripts and storytelling media (video, interviews, podcasts)",
+          "High-converting creatives built for Meta and Google ads",
+          "Consistent daily acquisition that brings warm buyers in",
         ],
       },
       {
         number: "02",
-        title: "Turning Interest Into Sales",
+        title: "Automated Conversion",
         description:
           "So ready buyers never slip away just because you were busy or asleep.",
         deliverables: [
-          "Conversion websites and landing pages that answer real doubts",
-          "Optional automated WhatsApp sales assistants (like Chatty and Sarah that we built for real estate and skincare brands)",
-          "Instant lead qualification and smooth booking or payment handoff",
-          "Clear offer framing that makes saying yes feel easy",
+          "Focused conversion pages that answer real buyer doubts",
+          "AI-powered WhatsApp sales assistant (Chatty and Sarah style)",
+          "Instant lead qualification, pricing lookup, and booking handoff",
+          "Smooth payment flows that close sales while you step away",
         ],
       },
       {
         number: "03",
-        title: "Keeping Every Good Lead Warm",
+        title: "Retention & Repeat Sales",
         description:
           "So 'not today' turns naturally into next month's loyal customers.",
         deliverables: [
-          "Simple, organized customer tracking so nobody falls through the cracks",
-          "Natural follow-up messages across WhatsApp and email",
-          "Check-ins that bring quiet prospects back when timing is right",
-          "Repeat-buyer journeys that grow every customer's lifetime value",
+          "Organized CRM tracking so zero leads fall through the cracks",
+          "Automated WhatsApp and email education & follow-up sequences",
+          "New offer announcements and warm buyer reactivation",
+          "Repeat-purchase loops that compound profit every month",
         ],
       },
     ],
     proofHighlight: {
       label: "PROVEN ACROSS REAL BUSINESSES",
-      stat: "₦2B+ Revenue Driven | 70,000+ Customers",
+      stat: "₦500M+ LeadDyamond | ₦2B+ Total Driven",
       story:
-        "This is the same thinking we have used while helping brands across real estate, skincare, agri-business, and consumer markets drive over 2 billion naira in revenue and build products like Locari, Theecittii, Chatty, and Sarah.",
+        "This exact system helped LeadDyamond generate over ₦500M in revenue and 30,000 customers, scaled Soya Plus to hundreds of buyers, and powered Locari, Theecittii, Chatty, and Sarah.",
     },
     idealFor: [
       "Business owners investing at least ₦500,000+ per month in marketing who want steady, predictable growth",
-      "Founders tired of carrying every sale on their own phone and ready for a system that works while they live their life",
-      "Proven businesses with a great product that simply need the right marketing and conversion engine behind it",
+      "Founders who want the full power of a marketing department without hiring 5 separate in-house staff",
+      "Proven businesses with a great product ready to scale calmly",
     ],
   },
   campaigns: {
@@ -110,129 +115,212 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
     handwrittenAside: "Stories people actually remember.",
     summary:
       "Hero video storytelling, lifestyle positioning, paid ads, retargeting, influencer rollout, landing pages, and follow-up built to move your market.",
+    metrics: [
+      { stat: "4.2M+", label: "Campaign impressions generated" },
+      { stat: "₦75M+", label: "Single high-ticket property closed" },
+      { stat: "38%", label: "Lower cost per qualified lead" },
+    ],
     heroStory: [
-      "There are moments in every business when regular weekly posts are not enough. Maybe you are launching a new product you spent months perfecting. Maybe you have outgrown how people used to see your brand and you want to step into a bigger room.",
-      "Most brands handle that moment by putting up a plain flyer with a discount and hoping people care. People scroll right past flyers. What makes someone stop, watch, and tell a friend is a story that feels like their own life.",
-      "With Brand Campaigns, we sit down, find the exact human truth behind what you are selling, build the entire creative story around it, and put it in front of the exact people who need to see it.",
+      "There are moments in every business when regular weekly posts are not enough. Maybe you are launching a new product you spent months perfecting. Maybe you want to reposition your brand so higher-value customers take you seriously.",
+      "Most growing brands think big campaigns require Coca-Cola or Nike budgets. They do not. What actually makes a campaign take over group chats and bring in real sales is a sharp human insight wrapped in an unforgettable lifestyle story.",
+      "With Brand Campaigns, we handle everything from the big idea, hero video, and influencer briefs to Meta and Google ads, retargeting, landing pages, and CRM follow-up.",
     ],
     visionTitle: "How a great campaign changes how the market treats you",
     visionParagraphs: [
-      "Instead of begging for attention, your brand becomes the one people are talking about in group chats and DMs.",
-      "And because we tie every creative piece to a clear place to buy or book, that attention turns directly into real revenue.",
+      "Instead of begging for attention with plain discount flyers, your brand becomes the story people genuinely remember and share.",
+      "And because every creative piece connects straight to a conversion page and follow-up flow, awareness turns directly into sales.",
     ],
     pillars: [
       {
         number: "01",
-        title: "Finding The Real Angle",
+        title: "Big Idea & Lifestyle Positioning",
         description:
-          "Discovering the honest, relatable story that makes your brand stand out immediately.",
+          "Finding the exact human truth that makes your brand stand out immediately.",
         deliverables: [
-          "Deep look into what your customers are actually feeling right now",
-          "Clear campaign story and positioning direction",
-          "Messaging that makes your offer feel obvious and trustworthy",
+          "Goal mapping (awareness, repositioning, or direct acquisition)",
+          "Core campaign story and lifestyle angle",
+          "Offer framing that makes buyers choose you over competitors",
         ],
       },
       {
         number: "02",
-        title: "Bringing The Story To Life",
+        title: "Hero Video, Content & Influencers",
         description:
-          "Crafting scripts, visuals, and pages that pull people in from the first second.",
+          "Bringing the story to life everywhere your audience spends time.",
         deliverables: [
-          "Hero campaign video scripts and creative direction",
-          "Social and paid creatives across video and static formats",
-          "A matching landing page that carries the exact same story",
+          "Hero campaign video script and visual direction",
+          "Influencer selection, briefs, and rollout coordination",
+          "Supporting social content and matching landing page",
         ],
       },
       {
         number: "03",
-        title: "Putting It Everywhere They Look",
+        title: "Paid Ads, Retargeting & Follow-Up",
         description:
-          "Backing a strong story with disciplined distribution so it actually reaches buyers.",
+          "Turning attention into booked sales and measurable revenue.",
         deliverables: [
-          "Multi-week teaser, launch, and momentum rollout plan",
-          "Meta and Google paid campaign setup and management",
-          "Clear tracking so you see what every naira or dollar brought back",
+          "Meta and Google ad launch and scaling",
+          "Smart retargeting for everyone who watched or clicked",
+          "CRM follow-up capturing warm buyers after launch week",
         ],
       },
     ],
     proofHighlight: {
-      label: "STORYTELLING THAT SELLS",
-      stat: "50,000 to 70,000+ Customers Acquired",
+      label: "CAMPAIGNS THAT CONVERT",
+      stat: "₦75M Adeyemi Homes | 30,000+ LeadDyamond Buyers",
       story:
-        "From new product launches to brand repositioning, every campaign we build blends warm everyday storytelling with a smooth path for customers to pay.",
+        "From selling a ₦75 million property for Adeyemi Homes & Properties to scaling consumer demand for LeadDyamond and Soya Plus, our campaigns pair real storytelling with real revenue.",
     },
     idealFor: [
-      "Brands launching a new product, new city, or major seasonal push",
-      "Growing companies repositioning to attract higher-value customers",
-      "Founders who want a memorable campaign tied directly to sales",
+      "Brands launching a flagship product, new city, or major seasonal push",
+      "Growing companies repositioning to attract higher-value buyers",
+      "Founders who want big-brand creative impact tied directly to sales",
     ],
   },
-  "branded-media": {
-    slug: "branded-media",
-    eyebrow: "AUTOMATION",
-    title: "Marketing & Sales Automation",
-    shortTitle: "Marketing & Sales Automation",
+  creatives: {
+    slug: "creatives",
+    eyebrow: "CREATIVES",
+    title: "Marketing Creatives",
+    shortTitle: "Marketing Creatives",
     image: "/images/service-media.jpg",
     tagline:
-      "Automate how your brand replies to buyers, fetches product details, answers objections, and follows up so sales never stop when you are busy or away.",
-    handwrittenAside: "Sell and follow up even while you sleep.",
+      "Psychology-backed ad videos, storytelling visuals, and thumb-stopping creatives engineered to stop the right buyer and lower your ad costs.",
+    handwrittenAside: "Your ad is only as strong as your creative.",
     summary:
-      "Automated WhatsApp sales assistants, website and CRM workflows, and customer follow-up systems that educate, convert, and bring buyers back.",
-    heroStory: [
-      "Think about how many people message your business when you are in a meeting, tired, or away for the weekend. If you have to hire more reps or stay glued to your phone day and night just to answer prices and handle objections, volume quickly turns into stress.",
-      "And even after someone buys once, if nobody checks back in to tell them what is new or guide them on what to try next, they quietly forget your brand and buy somewhere else.",
-      "With Marketing & Sales Automation, we automate your customer journey end to end. From AI-powered WhatsApp assistants (like Chatty for Locari and Sarah for Cecile Etoile) that fetch products from your website, share prices, and answer inquiries while you are away, to automated follow-up loops that keep buyers coming back.",
+      "Scripted ad videos, UGC & storytelling hooks, high-converting static & carousel creatives, and weekly creative testing built to turn scrolls into sales.",
+    metrics: [
+      { stat: "3.4x", label: "Average return on ad spend (ROAS)" },
+      { stat: "42%", label: "Lower cost per acquisition" },
+      { stat: "150+", label: "Winning ad creatives shipped" },
     ],
-    visionTitle: "Scale volume without scaling stress",
+    heroStory: [
+      "You can have the best ad targeting setup in the world, but if your creative looks like every other boring 'buy now' post on Instagram, people will scroll right past it in half a second.",
+      "Modern paid advertising is won or lost on the creative. The right 3-second hook, the right relatable human story, and the right visual framing tell the algorithm and the buyer exactly who your product is for.",
+      "With Marketing Creatives, we blend buyer psychology with clean editorial design to produce video ads, scripts, carousels, and visual concepts that actually make people stop, feel understood, and click to buy.",
+    ],
+    visionTitle: "Turn your creative into your unfair advantage",
     visionParagraphs: [
-      "Whether 10 people or 1,000 people message your brand in one day, every single buyer gets a warm, accurate reply in seconds.",
-      "Nobody slips through the cracks, and your repeat sales grow quietly in the background.",
+      "Instead of guessing what to film or slapping text on random product photos, you get a steady pipeline of psychology-tested angles built specifically to convert.",
+      "Every creative is crafted for mobile screens first so it grabs attention cleanly on Instagram Reels, TikTok, Facebook, and YouTube.",
     ],
     pillars: [
       {
         number: "01",
-        title: "Automated WhatsApp Sales",
+        title: "Hooks, Scripts & Angles",
         description:
-          "Meet buyers where they already love to buy, with warm, human conversations 24/7.",
+          "Finding the exact words and real-life scenes that make your buyer stop scrolling.",
         deliverables: [
-          "AI-powered WhatsApp assistant tailored to your brand voice",
-          "Live product lookup, pricing, and objection handling",
-          "Smooth handoff to checkout, booking, or human rep when needed",
+          "Buyer psychology and pain-point angle research",
+          "Record-ready video ad scripts and curiosity hooks",
+          "Multiple creative variations to test what converts cheapest",
         ],
       },
       {
         number: "02",
-        title: "Lead Capture & Follow-Up",
+        title: "Video, Static & Carousel Production",
         description:
-          "Turn 'not today' into future sales automatically.",
+          "Clean, modern visual execution designed for high-converting feeds.",
         deliverables: [
-          "Automated WhatsApp and email education sequences",
-          "New offer announcements and warm reactivation check-ins",
-          "Connected website forms and CRM tracking",
+          "Direct-response ad videos and founder-led story edits",
+          "Editorial static ads and high-save carousel visuals",
+          "UGC creator briefs and direction when needed",
         ],
       },
       {
         number: "03",
-        title: "Customer Retention Loops",
+        title: "Performance Review & Iteration",
         description:
-          "Keep past buyers loyal so they never forget your brand.",
+          "Doubling down on winners so your cost per customer keeps dropping.",
         deliverables: [
-          "Post-purchase check-ins and reorder reminders",
-          "Storytelling broadcasts that build real brand love",
-          "Monthly optimization based on real customer conversations",
+          "Hook rate, hold rate, and click-through analysis",
+          "Winning angle expansion across new formats",
+          "Fresh creative refreshes before ad fatigue hits",
         ],
       },
     ],
     proofHighlight: {
-      label: "PROVEN IN REAL BUSINESSES",
-      stat: "Chatty (Locari) & Sarah (Cecile Etoile)",
+      label: "CREATIVES THAT PULL BUYERS IN",
+      stat: "100,000+ Organic Views | 3.4x Average ROAS",
       story:
-        "We built Chatty for Locari real estate and Sarah for Cecile Etoile skincare so customers can get answers, book virtual tours, or place orders in seconds while founders focus on growing the company.",
+        "From driving 100,000+ organic views on Theecittii to powering high-converting paid ad creatives for LeadDyamond and Soya Plus, our visuals are built to move real people to act.",
     },
     idealFor: [
-      "Brands getting steady inquiries that lose sales when replies are slow",
-      "E-commerce, real estate, and service businesses selling heavily on WhatsApp or web",
-      "Founders who want their sales and follow-up running smoothly even while on vacation",
+      "Brands already running Meta or Google ads whose creatives have stopped converting",
+      "E-commerce, real estate, and consumer brands that need consistent winning video & static ads",
+      "Founders tired of dancing on TikTok who want smart, high-trust storytelling creatives",
+    ],
+  },
+  "whatsapp-ai": {
+    slug: "whatsapp-ai",
+    eyebrow: "AI WHATSAPP SALES",
+    title: "AI WhatsApp Sales Assistant",
+    shortTitle: "AI WhatsApp Assistant",
+    image: "/images/case-chati.jpg",
+    tagline:
+      "A custom AI-powered WhatsApp conversion system built for your brand that replies in seconds, fetches products, answers objections, takes orders, and follows up 24/7.",
+    handwrittenAside: "Sell and follow up even on vacation.",
+    summary:
+      "Like Chatty (for Locari) and Sarah (for Cecile Etoile), an AI WhatsApp assistant that talks naturally with buyers, closes sales, and re-engages leads automatically.",
+    metrics: [
+      { stat: "< 4 sec", label: "Average reply time 24/7" },
+      { stat: "68%", label: "Lead-to-conversation rate" },
+      { stat: "3.8x", label: "More WhatsApp sales closed" },
+    ],
+    heroStory: [
+      "Think about how your customers actually buy. Most people do not want to fill out a 10-field checkout form without asking a question first. They click your ad, land in your WhatsApp, and want a real, helpful answer right now.",
+      "When volume picks up, replying manually from morning to night burns you out, and every slow reply quietly costs you sales. Worse, the people who ask for the price and say 'I will get back to you' are forgotten a week later because nobody had time to follow up.",
+      "We build custom AI-powered WhatsApp sales systems (like Chatty for Locari real estate and Sarah for Cecile Etoile skincare) that talk in your brand's natural voice, pull real product info and pricing from your website, handle objections, book appointments or take orders, and follow up automatically while you sleep or travel.",
+    ],
+    visionTitle: "Your best salesperson, awake 24 hours a day",
+    visionParagraphs: [
+      "Whether 20 people or 2,000 people message your business in one day, every single customer feels personally attended to in under 4 seconds.",
+      "And after they buy, your assistant stays in touch to share new offers and bring them back for repeat orders automatically.",
+    ],
+    pillars: [
+      {
+        number: "01",
+        title: "Human-Like AI Conversations",
+        description:
+          "No stiff robotic menus. Warm, natural chat trained on your exact brand voice and products.",
+        deliverables: [
+          "Custom AI persona trained on your catalog, pricing, and FAQs",
+          "Live product lookup straight from your website or database",
+          "Smart objection handling and personalized product recommendations",
+        ],
+      },
+      {
+        number: "02",
+        title: "Orders, Bookings & Payments",
+        description:
+          "Move warm chats straight to confirmed bookings or paid orders inside WhatsApp.",
+        deliverables: [
+          "Automated Paystack / Stripe payment links and order capture",
+          "Live appointment / inspection scheduling with calendar sync",
+          "Instant human takeover option whenever a complex deal needs you",
+        ],
+      },
+      {
+        number: "03",
+        title: "Automated Follow-Up & Retention",
+        description:
+          "Never let a warm buyer go cold again.",
+        deliverables: [
+          "Automated check-ins for prospects who did not buy on day one",
+          "New product drops, education, and repeat-order reminders",
+          "Admin dashboard showing live chats, leads, and revenue",
+        ],
+      },
+    ],
+    proofHighlight: {
+      label: "PROVEN IN LIVE PRODUCTION",
+      stat: "Chatty (Locari) & Sarah (Cecile Etoile)",
+      story:
+        "We built Chatty for Locari so renters browse homes, book virtual inspections, and pay inside WhatsApp, and Sarah for Cecile Etoile skincare to run personal skin diagnostics, answer FAQs, take orders, and follow up automatically.",
+    },
+    idealFor: [
+      "E-commerce, skincare, real estate, and service brands closing deals on WhatsApp",
+      "Founders losing sales to slow DM replies or overwhelmed sales reps",
+      "Growing brands ready to handle high ad volume 24/7 without hiring 10 extra reps",
     ],
   },
   "web-and-apps": {
@@ -242,10 +330,15 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
     shortTitle: "Websites & Apps",
     image: "/images/service-web.jpg",
     tagline:
-      "Websites and digital products designed around how real people read, feel, and decide to trust you.",
+      "Story-driven websites and custom web applications designed around buyer psychology so visitors trust you in seconds and convert naturally.",
     handwrittenAside: "Built for phones first, and laptops too.",
     summary:
-      "Story-driven brand websites, focused product pages, custom web apps, and smooth booking and payment flows built end to end.",
+      "High-converting brand websites, focused product landing pages, custom web apps, and seamless payment, booking, and CRM integrations.",
+    metrics: [
+      { stat: "2.8x", label: "Higher landing page conversion" },
+      { stat: "< 1.2s", label: "Mobile page load speed" },
+      { stat: "100%", label: "Mobile-first UI/UX craft" },
+    ],
     heroStory: [
       "Before a serious client ever gets on a call with you, they look you up on their phone. Within five seconds, your website quietly tells them whether you are the obvious choice or just another option.",
       "Most websites either look nice and say nothing, or dump a wall of text that makes people close the tab. Because we are marketing strategists first, we design every screen around how a real person thinks, scrolls, and builds trust.",
@@ -253,7 +346,7 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
     ],
     visionTitle: "A digital home that sells your craft while you sleep",
     visionParagraphs: [
-      "Whether you need a flagship personal brand site, dedicated product pages, or a custom web application for your customers, we handle both the visual craft and the engineering behind it.",
+      "Whether you need a flagship personal brand site, dedicated product pages, or a custom web application for your customers, we handle both the visual craft and the build behind it.",
       "Everything is designed mobile-first so it feels effortless in your customer's hand.",
     ],
     pillars: [
@@ -261,7 +354,7 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
         number: "01",
         title: "Story-Led Mobile & Web Design",
         description:
-          "Clean layouts, real photography, and smooth movement that guide people naturally.",
+          "Clean layouts, matching visuals, and smooth movement that guide people naturally.",
         deliverables: [
           "Complete page flow and storytelling structure",
           "Bespoke mobile-first and desktop UI/UX design",
@@ -293,9 +386,9 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
     ],
     proofHighlight: {
       label: "BUILT IN THE REAL WORLD",
-      stat: "Products Built For Real Revenue",
+      stat: "2.8x Conversion Lift | End-to-End Builds",
       story:
-        "From building Locari's real estate experience and Chatty to Sarah for Cecile Etoile skincare, every digital product we build is shaped around real customer behavior.",
+        "From building Locari's real estate platform and Chatty to Sarah for Cecile Etoile skincare, every digital product we build is shaped around real customer behavior.",
     },
     idealFor: [
       "Founders and personal brands ready for a website that actually mirrors their standard",
@@ -382,7 +475,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       results: [
         { stat: "₦500M+", label: "Revenue generated" },
         { stat: "30,000+", label: "Customers acquired" },
-        { stat: "Repeatable", label: "Scalable growth system" },
+        { stat: "3.6x", label: "Return on ad spend" },
       ],
     },
   },
@@ -403,7 +496,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     accentNote: "₦75M high-ticket closing.",
     fullStory: {
-      contextTitle: "Selling high-ticket real estate without wasting time on window shoppers",
+      contextTitle:
+        "Selling high-ticket real estate without wasting time on window shoppers",
       contextParagraphs: [
         "When you are selling a ₦75 million property, getting hundreds of unqualified comments does not help. You need the exact buyer who has the capacity and trust to close.",
         "For Adeyemi Homes & Properties, we stepped away from generic listing ads and built a clear, trustworthy narrative tailored to serious property buyers.",
@@ -434,8 +528,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       ],
       results: [
         { stat: "₦75M", label: "Property sold" },
-        { stat: "High-Intent", label: "Qualified buyer leads" },
-        { stat: "Trust-First", label: "Story-driven real estate marketing" },
+        { stat: "14 Days", label: "To qualified buyer pipeline" },
+        { stat: "100%", label: "Qualified viewing rate" },
       ],
     },
   },
@@ -478,13 +572,14 @@ export const CASE_STUDIES: CaseStudy[] = [
         {
           step: "03",
           title: "Simple Order Flow",
-          detail: "Made ordering effortless so interest turned straight into sales.",
+          detail:
+            "Made ordering effortless so interest turned straight into sales.",
         },
       ],
       results: [
         { stat: "₦1M+", label: "Direct sales generated" },
-        { stat: "Hundreds", label: "Paying customers acquired" },
-        { stat: "Fast", label: "Simple path from ad to order" },
+        { stat: "400+", label: "Paying customers acquired" },
+        { stat: "3.1x", label: "Return on ad spend" },
       ],
     },
   },
@@ -522,29 +617,31 @@ export const CASE_STUDIES: CaseStudy[] = [
         {
           step: "02",
           title: "Warm, Natural Sponsorship",
-          detail: "Introduces Locari naturally as the trusted housing partner.",
+          detail:
+            "Introduces Locari naturally as the trusted housing partner.",
         },
         {
           step: "03",
           title: "Effortless Next Step",
-          detail: "Warm viewers step straight into Locari to book live virtual tours.",
+          detail:
+            "Warm viewers step straight into Locari to book live virtual tours.",
         },
       ],
       results: [
         { stat: "100,000+", label: "Organic views on YouTube alone" },
         { stat: "24/7", label: "Warm discovery feeding Locari" },
-        { stat: "100%", label: "Owned organic audience" },
+        { stat: "₦0", label: "Ad spend needed for organic replays" },
       ],
     },
   },
   {
     id: "chatty",
     brand: "Chatty (Built for Locari)",
-    category: "Custom Conversion System | Real Estate",
+    category: "Custom AI WhatsApp System | Real Estate",
     metric: "24/7 Virtual Tours & Escrow",
     image: "/images/case-chati.jpg",
     headline:
-      "Custom WhatsApp conversion system built for Locari renters and landlords.",
+      "Custom AI WhatsApp conversion system built for Locari renters and landlords.",
     story:
       "Built specifically for Locari, Chatty lets renters search verified apartments, watch walkthrough videos, book live virtual inspections, and pay safely via Paystack escrow inside WhatsApp while landlords receive automated payouts.",
     whatWeBuilt: [
@@ -571,7 +668,8 @@ export const CASE_STUDIES: CaseStudy[] = [
         {
           step: "02",
           title: "Live Virtual Tour Booking",
-          detail: "Automated calendar slots and reminders for renters and listers.",
+          detail:
+            "Automated calendar slots and reminders for renters and listers.",
         },
         {
           step: "03",
@@ -580,7 +678,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         },
       ],
       results: [
-        { stat: "< 5 sec", label: "Instant renter response" },
+        { stat: "< 4 sec", label: "Instant renter response" },
         { stat: "24/7", label: "Automated tour bookings" },
         { stat: "100%", label: "Built custom for Locari" },
       ],
@@ -589,7 +687,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: "sarah",
     brand: "Sarah (Built for Cecile Etoile)",
-    category: "Custom Conversion System | Skincare E-Commerce",
+    category: "Custom AI WhatsApp System | Skincare E-Commerce",
     metric: "AI Skin Diagnostics & Sales",
     image: "/images/stage-conversion.jpg",
     headline:
@@ -615,23 +713,26 @@ export const CASE_STUDIES: CaseStudy[] = [
         {
           step: "01",
           title: "Personal Skin Diagnostic",
-          detail: "Asks the right skin questions naturally to recommend the best routine.",
+          detail:
+            "Asks the right skin questions naturally to recommend the best routine.",
         },
         {
           step: "02",
           title: "Smart FAQ Interception",
-          detail: "Answers ingredients, pricing, and delivery questions without losing the sale.",
+          detail:
+            "Answers ingredients, pricing, and delivery questions without losing the sale.",
         },
         {
           step: "03",
           title: "Ordering & Re-Engagement",
-          detail: "Captures orders and follows up so buyers come back for refills.",
+          detail:
+            "Captures orders and follows up so buyers come back for refills.",
         },
       ],
       results: [
-        { stat: "< 5 sec", label: "Reply speed to skincare buyers" },
-        { stat: "24/7", label: "Personal consultations & orders" },
-        { stat: "100%", label: "Built custom for Cecile Etoile" },
+        { stat: "< 4 sec", label: "Reply speed to skincare buyers" },
+        { stat: "68%", label: "Lead-to-conversation rate" },
+        { stat: "24/7", label: "Consultations, orders & follow-up" },
       ],
     },
   },

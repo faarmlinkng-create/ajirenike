@@ -109,8 +109,12 @@ const SERVICE_OPTIONS = [
     label: "Brand Campaigns",
   },
   {
-    value: "branded-media",
-    label: "Marketing & Sales Automation",
+    value: "creatives",
+    label: "Marketing Creatives",
+  },
+  {
+    value: "whatsapp-ai",
+    label: "AI WhatsApp Sales Assistant",
   },
   {
     value: "web-and-apps",

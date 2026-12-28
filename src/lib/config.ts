@@ -36,7 +36,8 @@ export function formatCurrency(amount: number, currency: CurrencyCode): string {
 export const SERVICE_SLUGS = [
   "growth-system",
   "campaigns",
-  "branded-media",
+  "creatives",
+  "whatsapp-ai",
   "web-and-apps",
 ] as const;
 

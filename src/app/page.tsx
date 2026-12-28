@@ -24,7 +24,8 @@ import { LeadMagnetPopup } from "@/components/LeadMagnetPopup";
 const SERVICE_CARDS = [
   SERVICES["growth-system"],
   SERVICES["campaigns"],
-  SERVICES["branded-media"],
+  SERVICES["creatives"],
+  SERVICES["whatsapp-ai"],
   SERVICES["web-and-apps"],
 ];
 
@@ -191,7 +192,7 @@ export default function HomePage() {
                 OUR OFFERS
               </p>
               <h2 className="font-display mt-3 text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-[#0A0A0A] sm:text-5xl">
-                Four ways we partner with your brand.
+                Five ways we partner with your brand.
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-[#525252] sm:text-base">
@@ -204,7 +205,7 @@ export default function HomePage() {
             Swipe across offers →
           </p>
 
-          <div className="-mx-6 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 no-scrollbar lg:mx-0 lg:mt-12 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0">
+          <div className="-mx-6 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 no-scrollbar lg:mx-0 lg:mt-10 lg:grid lg:grid-cols-5 lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0">
             {SERVICE_CARDS.map((service, index) => (
               <Link
                 key={service.slug}
@@ -234,8 +235,11 @@ export default function HomePage() {
                   <h3 className="font-display mt-2 text-2xl font-bold leading-tight text-white">
                     {service.title}
                   </h3>
-                  <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-white/75">
+                  <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-white/75 sm:text-sm">
                     {service.summary}
+                  </p>
+                  <p className="mt-3 inline-block rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold text-[#FF5500]">
+                    {service.metrics[0].stat} {service.metrics[0].label}
                   </p>
                 </div>
               </Link>

@@ -10,8 +10,8 @@ import { BrandLogo } from "./BrandLogo";
 const SERVICE_LINKS = [
   {
     href: "/services/growth-system",
-    label: "The Eight-Figure System",
-    desc: "Our flagship product for steady buyers, sales & follow-up",
+    label: "The Eight-Figure System (8FS)",
+    desc: "End-to-end offers, ads, sales automation & retention",
   },
   {
     href: "/services/campaigns",
@@ -19,9 +19,14 @@ const SERVICE_LINKS = [
     desc: "Product launches, repositioning and getting noticed",
   },
   {
-    href: "/services/branded-media",
-    label: "Marketing & Sales Automation",
-    desc: "Automated WhatsApp sales, CRM & customer follow-up",
+    href: "/services/creatives",
+    label: "Marketing Creatives",
+    desc: "Ad videos, hooks & visuals that lower ad costs",
+  },
+  {
+    href: "/services/whatsapp-ai",
+    label: "AI WhatsApp Sales Assistant",
+    desc: "24/7 AI WhatsApp sales, product lookup & follow-up",
   },
   {
     href: "/services/web-and-apps",
