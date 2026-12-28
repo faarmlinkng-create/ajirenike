@@ -351,7 +351,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF5500]">
-              We only work with 5 brands every month
+              I only take on 5 brands every month
             </p>
             <span className="text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
               {stepLabelMap[stage]}
@@ -405,7 +405,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
             className="rounded-[1.75rem] border border-[#0A0A0A]/12 bg-white p-6 shadow-xl sm:p-8"
           >
             <h2 className="font-display text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
-              Let us get to know your brand.
+              Tell me about your brand.
             </h2>
 
             <div className="mt-6 space-y-4">
@@ -496,7 +496,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
             className="rounded-[1.75rem] border border-[#0A0A0A]/12 bg-white p-6 shadow-xl sm:p-8"
           >
             <h2 className="font-display text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
-              Where should we send your calendar invite?
+              Where should I send your calendar invite?
             </h2>
 
             <div className="mt-6 space-y-4">

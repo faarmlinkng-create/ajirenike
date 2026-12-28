@@ -16,7 +16,7 @@ import {
   HandwrittenUnderline,
 } from "@/components/HandwrittenNote";
 import { BrandLogoStrip } from "@/components/BrandLogoStrip";
-import { CoffeeScrollJourney } from "@/components/CoffeeScrollJourney";
+import { EightFigureSystemSection } from "@/components/EightFigureSystemSection";
 import { GrowthChartsSection } from "@/components/GrowthChartsSection";
 import { ClientReviewsSection } from "@/components/ClientReviewsSection";
 import { LeadMagnetPopup } from "@/components/LeadMagnetPopup";
@@ -70,16 +70,16 @@ export default function HomePage() {
               </p>
 
               <p className="mt-3 text-xs font-bold uppercase tracking-wider text-[#FF5500]">
-                We only work with 5 brands every month for 1-on-1 focus.
+                I only work with 5 brands every month so I can work with you 1-on-1.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <MagneticButton href="/book" variant="primary">
-                  Book Strategy Session
+                  Work With Me
                   <ArrowRight className="h-4 w-4 shrink-0" />
                 </MagneticButton>
                 <MagneticButton href="#growth-system" variant="outline-dark">
-                  Explore 8FS
+                  See How 8FS Works
                   <ArrowDown className="h-4 w-4 shrink-0" />
                 </MagneticButton>
               </div>
@@ -167,9 +167,9 @@ export default function HomePage() {
       <BrandLogoStrip />
 
       {/* =========================================================
-          SECTION 3: COFFEE-STYLE 4-STAGE SCROLL TRANSFORMATION
+          SECTION 3: 8FS CRISP 4-STEP INTERACTIVE STORYBOARD
          ========================================================= */}
-      <CoffeeScrollJourney />
+      <EightFigureSystemSection />
 
       {/* =========================================================
           SECTION 5: CLIENT RESULTS & FOUNDER REVIEWS (WHITE)
@@ -189,15 +189,15 @@ export default function HomePage() {
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#FF5500]">
-                OUR OFFERS
+                HOW I CAN HELP YOU
               </p>
               <h2 className="font-display mt-3 text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-[#0A0A0A] sm:text-5xl">
-                Five ways we partner with your brand.
+                Five ways you can work directly with me.
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-[#525252] sm:text-base">
-              Tap any offer to explore how it works and whether it fits your
-              current stage.
+              Tap any option to see how I build it and whether it fits where
+              your business is right now.
             </p>
           </div>
 
@@ -275,20 +275,20 @@ export default function HomePage() {
             </h2>
 
             <p className="mt-4 max-w-2xl text-base leading-[1.8] text-white/80 sm:text-lg">
-              Not a rushed sales pitch. A full 1-on-1 working session designed
-              to give you complete clarity, plus the exact blueprint to execute
-              it yourself or with us.
+              Not a rushed sales pitch. You and I sit down 1-on-1 for 60 minutes
+              focused completely on your business, and you leave with the exact
+              blueprint to run it yourself or have me build it with you.
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
               <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-5">
                 <Video className="h-5 w-5 text-[#FF5500]" />
                 <p className="font-display mt-3 text-lg font-bold text-white">
-                  60-Min Live Strategy Call
+                  60-Min 1-on-1 Call With Me
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-white/70">
-                  We dissect your current marketing, sales bottlenecks, and
-                  fastest path to steady growth live.
+                  I dissect your current marketing, sales bottlenecks, and
+                  fastest path to steady growth live with you.
                 </p>
               </div>
 
@@ -298,7 +298,7 @@ export default function HomePage() {
                   Custom 90-Day Growth Map (PDF)
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-white/70">
-                  A tailored 90-day roadmap written specifically from our
+                  A tailored 90-day roadmap I write specifically from our
                   conversation about your brand.
                 </p>
               </div>
@@ -309,8 +309,8 @@ export default function HomePage() {
                   Do-It-Yourself Execution Guide
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-white/70">
-                  A step-by-step PDF guide you can hand straight to your team,
-                  or credit 100% of {priceNGN} toward working with us.
+                  A step-by-step PDF guide you can run on your own, or credit
+                  100% of {priceNGN} toward working with me.
                 </p>
               </div>
             </div>

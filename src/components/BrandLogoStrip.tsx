@@ -19,7 +19,7 @@ export function BrandLogoStrip() {
     <section className="relative overflow-hidden border-y border-white/10 bg-[#0D0D0D] py-8 text-white sm:py-10">
       <div className="mx-auto mb-5 max-w-7xl px-6 sm:px-8">
         <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/50">
-          Brands We Have Built &amp; Grown
+          Brands I Have Built &amp; Grown
         </p>
       </div>
 
