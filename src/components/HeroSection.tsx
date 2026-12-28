@@ -118,33 +118,53 @@ export function HeroSection() {
               ))}
             </h1>
 
-            {/* Opening Story That Pulls the Reader Straight In */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.65,
-                delay: 0.52,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="mt-7 max-w-xl space-y-4 text-[15px] leading-[1.8] text-white/80 sm:text-lg"
-            >
-              <p>
+            {/* Opening Story — 3 Scannable Editorial Beats With Visual Emphasis */}
+            <div className="mt-7 max-w-xl space-y-4 border-l-2 border-[#FF5500]/60 pl-4 text-[15px] leading-[1.8] text-white/75 sm:pl-5 sm:text-[17px]">
+              <motion.p
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              >
                 About seven years ago, I built a startup I truly believed in. I
-                put in my own savings, brought in investors, and I thought
-                having just a good product was enough. But trust me, it is
-                clearly not, because nobody knew we existed and customers were
-                not coming in, and because of that, I lost everything.
-              </p>
-              <p>
+                put in my own savings, brought in investors, and thought having
+                just a good product was enough.
+              </motion.p>
+
+              <motion.p
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.58, ease: [0.22, 1, 0.36, 1] }}
+              >
+                But trust me,{" "}
+                <span className="font-semibold text-white">
+                  it is clearly not.
+                </span>{" "}
+                Nobody knew we existed, customers were not coming in, and
+                because of that,{" "}
+                <span className="font-semibold text-white">
+                  I lost everything.
+                </span>
+              </motion.p>
+
+              <motion.p
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.71, ease: [0.22, 1, 0.36, 1] }}
+              >
                 That season forced me to study how people actually buy, without
-                dancing on camera and not shouting &ldquo;buy now&rdquo; every
-                moment. I use real human psychology and how a brand fits into
-                everyday life to help them drive eight to nine figures in
-                revenue, and today, that is how I have helped founders build
-                brands customers genuinely love and buy from consistently.
-              </p>
-            </motion.div>
+                dancing on camera or shouting &ldquo;buy now&rdquo; every
+                moment. I use{" "}
+                <span className="font-semibold text-white">
+                  real human psychology and how a brand fits into everyday life
+                </span>{" "}
+                to help brands drive{" "}
+                <span className="font-semibold text-[#FF8C52]">
+                  eight to nine figures in revenue
+                </span>
+                , and today, that is how I help founders build brands customers
+                genuinely love and buy from consistently.
+              </motion.p>
+            </div>
 
             {/* Clean Action Buttons */}
             <motion.div
