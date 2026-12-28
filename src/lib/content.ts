@@ -29,15 +29,15 @@ export interface ServiceDetail {
 export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
   "growth-system": {
     slug: "growth-system",
-    eyebrow: "FLAGSHIP PRODUCT",
+    eyebrow: "8FS",
     title: "The Eight-Figure System",
     shortTitle: "The Eight-Figure System",
     image: "/images/service-growth.jpg",
     tagline:
-      "For business owners who want steady buyers, effortless conversions, and real follow-up so the business keeps selling even when they step away.",
-    handwrittenAside: "Take a week off without losing sales.",
+      "Built for growing brands that want the full power of marketing, sales automation, and retention without hiring an entire in-house team.",
+    handwrittenAside: "We only take on 5 brands every month.",
     summary:
-      "Our flagship marketing and conversion product. Everything you need so the right people find you, feel taken care of immediately, and keep coming back to buy.",
+      "Offer creation, audience psychology, content and paid ads, automated WhatsApp sales, and customer follow-up working together while you live your life.",
     heroStory: [
       "Think about what it actually feels like right now when you try to step away from your business for even three days.",
       "Messages start piling up. Someone asks a simple question about your product at 9pm, nobody replies until the next afternoon, and by then they have already bought from somebody else. You run ads, get a good burst of sales one month, and then the very next month feels like starting all over again.",
@@ -106,10 +106,10 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
     shortTitle: "Brand Campaigns",
     image: "/images/service-campaigns.jpg",
     tagline:
-      "When you are launching something important, repositioning your brand, or ready for the market to finally notice you.",
+      "Big-brand campaign impact for growing businesses that do not have Coca-Cola or Nike budgets.",
     handwrittenAside: "Stories people actually remember.",
     summary:
-      "Full brand campaigns built around a real human story so your launch or repositioning moves the market and brings in buyers.",
+      "Hero video storytelling, lifestyle positioning, paid ads, retargeting, influencer rollout, landing pages, and follow-up built to move your market.",
     heroStory: [
       "There are moments in every business when regular weekly posts are not enough. Maybe you are launching a new product you spent months perfecting. Maybe you have outgrown how people used to see your brand and you want to step into a bigger room.",
       "Most brands handle that moment by putting up a plain flyer with a discount and hoping people care. People scroll right past flyers. What makes someone stop, watch, and tell a friend is a story that feels like their own life.",
@@ -169,70 +169,70 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
   },
   "branded-media": {
     slug: "branded-media",
-    eyebrow: "CONTENT & MEDIA",
-    title: "Branded Media",
-    shortTitle: "Branded Media",
+    eyebrow: "AUTOMATION",
+    title: "Marketing & Sales Automation",
+    shortTitle: "Marketing & Sales Automation",
     image: "/images/service-media.jpg",
     tagline:
-      "Build a story channel your ideal customers genuinely enjoy watching, so they already trust you long before they are ready to buy.",
-    handwrittenAside: "100,000+ organic views on YouTube alone.",
+      "Automate how your brand replies to buyers, fetches product details, answers objections, and follows up so sales never stop when you are busy or away.",
+    handwrittenAside: "Sell and follow up even while you sleep.",
     summary:
-      "We help brands build an organic media arm people actually look forward to watching, just like Theecittii did for Locari.",
+      "Automated WhatsApp sales assistants, website and CRM workflows, and customer follow-up systems that educate, convert, and bring buyers back.",
     heroStory: [
-      "Let me tell you a quick story about how this product came to life.",
-      "While building Locari, our real estate platform, I noticed something very real. People came looking for an apartment, and some simply were not ready to move that week. If all we posted were house listings, they had no reason to stick around once they closed the page.",
-      "So I created a separate media brand called Theecittii, telling real stories about neighborhoods and city life, with every episode naturally sponsored by Locari. People watched it because they genuinely enjoyed it. It crossed 100,000+ organic views on YouTube alone and took off on Instagram too, bringing warm renters straight back to Locari every single week without paying for every click.",
+      "Think about how many people message your business when you are in a meeting, tired, or away for the weekend. If you have to hire more reps or stay glued to your phone day and night just to answer prices and handle objections, volume quickly turns into stress.",
+      "And even after someone buys once, if nobody checks back in to tell them what is new or guide them on what to try next, they quietly forget your brand and buy somewhere else.",
+      "With Marketing & Sales Automation, we automate your customer journey end to end. From AI-powered WhatsApp assistants (like Chatty for Locari and Sarah for Cecile Etoile) that fetch products from your website, share prices, and answer inquiries while you are away, to automated follow-up loops that keep buyers coming back.",
     ],
-    visionTitle: "Stay in your customer's life even when they are not buying today",
+    visionTitle: "Scale volume without scaling stress",
     visionParagraphs: [
-      "Most people who will buy from you this year are not ready to pull out their card today. They might be ready in two months or six months.",
-      "When your brand owns a media channel they genuinely enjoy watching, you are the first name in their head the exact day they are ready.",
+      "Whether 10 people or 1,000 people message your brand in one day, every single buyer gets a warm, accurate reply in seconds.",
+      "Nobody slips through the cracks, and your repeat sales grow quietly in the background.",
     ],
     pillars: [
       {
         number: "01",
-        title: "Your Show Concept & Identity",
+        title: "Automated WhatsApp Sales",
         description:
-          "Creating a media brand shaped around the real curiosity and lifestyle of your audience.",
+          "Meet buyers where they already love to buy, with warm, human conversations 24/7.",
         deliverables: [
-          "Show concept, naming, and editorial tone",
-          "Topic mapping based on what your buyers actually watch and share",
-          "Natural sponsorship placement that connects back to your business",
+          "AI-powered WhatsApp assistant tailored to your brand voice",
+          "Live product lookup, pricing, and objection handling",
+          "Smooth handoff to checkout, booking, or human rep when needed",
         ],
       },
       {
         number: "02",
-        title: "Storytelling & Production Direction",
+        title: "Lead Capture & Follow-Up",
         description:
-          "Real stories that hold attention from the opening line to the final frame.",
+          "Turn 'not today' into future sales automatically.",
         deliverables: [
-          "Episode concepts, hooks, and natural spoken scripts",
-          "Visual direction for YouTube and Instagram",
-          "Short-form clips tailored for Reels and TikTok discovery",
+          "Automated WhatsApp and email education sequences",
+          "New offer announcements and warm reactivation check-ins",
+          "Connected website forms and CRM tracking",
         ],
       },
       {
         number: "03",
-        title: "Turning Viewers Into Customers",
+        title: "Customer Retention Loops",
         description:
-          "Making sure every wave of organic views has a natural path back to your offer.",
+          "Keep past buyers loyal so they never forget your brand.",
         deliverables: [
-          "Warm, non-pushy callouts inside every episode",
-          "Simple links and message prompts that capture interested viewers",
-          "Monthly review of what resonated most so growth keeps compounding",
+          "Post-purchase check-ins and reorder reminders",
+          "Storytelling broadcasts that build real brand love",
+          "Monthly optimization based on real customer conversations",
         ],
       },
     ],
     proofHighlight: {
-      label: "LOCARI & THEECITTII PROOF",
-      stat: "100,000+ Organic YouTube Views",
+      label: "PROVEN IN REAL BUSINESSES",
+      stat: "Chatty (Locari) & Sarah (Cecile Etoile)",
       story:
-        "Before Locari's main page even reached 100,000 views, Theecittii crossed 100,000+ organic views on YouTube alone and built strong Instagram traction, working every day as an organic discovery engine for Locari.",
+        "We built Chatty for Locari real estate and Sarah for Cecile Etoile skincare so customers can get answers, book virtual tours, or place orders in seconds while founders focus on growing the company.",
     },
     idealFor: [
-      "Brands that want lasting organic discovery without depending only on paid ads",
-      "Real estate, lifestyle, consumer, fintech, and service brands with a clear audience",
-      "Founders who want to own an audience instead of renting attention every month",
+      "Brands getting steady inquiries that lose sales when replies are slow",
+      "E-commerce, real estate, and service businesses selling heavily on WhatsApp or web",
+      "Founders who want their sales and follow-up running smoothly even while on vacation",
     ],
   },
   "web-and-apps": {

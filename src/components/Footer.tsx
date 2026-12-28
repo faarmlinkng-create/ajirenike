@@ -49,7 +49,7 @@ export function Footer() {
                   href="/services/branded-media"
                   className="transition-colors hover:text-white"
                 >
-                  Branded Media
+                  Marketing &amp; Sales Automation
                 </Link>
               </li>
               <li>

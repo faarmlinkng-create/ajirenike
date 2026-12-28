@@ -41,7 +41,7 @@ const CLIENT_WINS = [
 
 export function ClientReviewsSection() {
   return (
-    <section className="relative bg-[#F8F7F4] py-20 text-[#0A0A0A] sm:py-28">
+    <section className="relative bg-[#F8F7F4] py-14 text-[#0A0A0A] sm:py-20">
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-2xl">

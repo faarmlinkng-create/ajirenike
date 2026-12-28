@@ -36,7 +36,7 @@ const MEDIA_BARS = [
 
 export function GrowthChartsSection() {
   return (
-    <section className="relative bg-[#0A0A0A] py-20 text-white sm:py-28">
+    <section className="relative bg-[#0A0A0A] py-14 text-white sm:py-20">
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#FF5500]">

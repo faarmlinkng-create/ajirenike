@@ -19,6 +19,7 @@ import { BrandLogoStrip } from "@/components/BrandLogoStrip";
 import { CoffeeScrollJourney } from "@/components/CoffeeScrollJourney";
 import { GrowthChartsSection } from "@/components/GrowthChartsSection";
 import { ClientReviewsSection } from "@/components/ClientReviewsSection";
+import { LeadMagnetPopup } from "@/components/LeadMagnetPopup";
 
 const SERVICE_CARDS = [
   SERVICES["growth-system"],
@@ -33,10 +34,11 @@ export default function HomePage() {
 
   return (
     <div className="overflow-x-clip">
+      <LeadMagnetPopup />
       {/* =========================================================
-          SECTION 1: BRIGHT WARM-WHITE EDITORIAL HERO (LIKE REF3!)
+          SECTION 1: BRIGHT WARM-WHITE EDITORIAL HERO (TIGHT & CLOSE-UP)
          ========================================================= */}
-      <section className="relative overflow-hidden bg-[#F8F7F4] pb-16 pt-28 text-[#0A0A0A] sm:pb-24 sm:pt-36">
+      <section className="relative overflow-hidden bg-[#F8F7F4] pb-12 pt-24 text-[#0A0A0A] sm:pb-16 sm:pt-32">
         {/* Subtle Warm Editorial Glow */}
         <div
           aria-hidden="true"
@@ -60,10 +62,14 @@ export default function HomePage() {
                 , even when you step away.
               </h1>
 
-              <p className="mt-6 max-w-xl text-base leading-[1.75] text-[#3A3A3A] sm:text-lg">
-                Take a week off, focus on what is next, and grow calmly with a
-                full marketing and conversion system built around how your
-                customers actually buy.
+              <p className="mt-5 max-w-xl text-base leading-[1.7] text-[#3A3A3A] sm:text-lg">
+                I help brands connect human psychology and everyday lifestyle
+                into what they sell so customers genuinely love them, buy
+                consistently, and keep coming back even when you step away.
+              </p>
+
+              <p className="mt-3 text-xs font-bold uppercase tracking-wider text-[#FF5500]">
+                We only work with 5 brands every month for 1-on-1 focus.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -177,7 +183,7 @@ export default function HomePage() {
       {/* =========================================================
           SECTION 7: OUR OFFERS (WHITE SWIPEABLE DECK / 4-COL)
          ========================================================= */}
-      <section className="relative bg-[#F8F7F4] py-20 text-[#0A0A0A] sm:py-28">
+      <section className="relative bg-[#F8F7F4] py-14 text-[#0A0A0A] sm:py-20">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
@@ -241,7 +247,7 @@ export default function HomePage() {
       {/* =========================================================
           SECTION 8: MAJOR PRODUCT — THE ₦50,000 ($35) STRATEGY SESSION
          ========================================================= */}
-      <section className="relative overflow-hidden bg-[#0A0A0A] py-20 text-white sm:py-32">
+      <section className="relative overflow-hidden bg-[#0A0A0A] py-14 text-white sm:py-20">
         <img
           src="/images/cta-banner.jpg"
           alt="Strategy session workspace"

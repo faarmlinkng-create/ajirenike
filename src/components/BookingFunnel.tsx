@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   Calendar,
   CheckCircle2,
   Clock,
@@ -31,6 +32,23 @@ type FunnelStage =
   | "calendar"
   | "confirmed";
 
+const DISCOVERY_SOURCES = [
+  "Instagram (@bajirenike)",
+  "YouTube / Theecittii",
+  "TikTok",
+  "LinkedIn",
+  "Referred by a friend / founder",
+  "Google Search",
+];
+
+const CONVERSION_CHANNELS = [
+  "WhatsApp Chats",
+  "Website / Online Store",
+  "Instagram / Social DMs",
+  "Phone / Video Calls",
+  "Walk-In / Physical Store",
+];
+
 const BUDGET_OPTIONS: Record<
   CurrencyCode,
   { label: string; value: number }[]
@@ -51,35 +69,52 @@ const BUDGET_OPTIONS: Record<
 
 const REVENUE_OPTIONS: Record<CurrencyCode, string[]> = {
   NGN: [
-    "Under ₦2M / month",
-    "₦2M to ₦10M / month",
-    "₦10M to ₦50M / month",
-    "₦50M+ / month",
+    "Under ₦1M in a month",
+    "₦1M to ₦5M in a month",
+    "₦5M to ₦20M in a month",
+    "₦20M to ₦50M in a month",
+    "₦50M+ in a month",
   ],
   USD: [
-    "Under $2,000 / month",
-    "$2,000 to $10,000 / month",
-    "$10,000 to $50,000 / month",
-    "$50,000+ / month",
+    "Under $1,000 in a month",
+    "$1,000 to $5,000 in a month",
+    "$5,000 to $20,000 in a month",
+    "$20,000 to $50,000 in a month",
+    "$50,000+ in a month",
+  ],
+};
+
+const INVEST_OPTIONS: Record<CurrencyCode, string[]> = {
+  NGN: [
+    "₦500,000 to ₦1,500,000",
+    "₦1,500,000 to ₦3,500,000",
+    "₦3,500,000+",
+    "Depends on the roadmap we agree on",
+  ],
+  USD: [
+    "$500 to $1,500",
+    "$1,500 to $3,500",
+    "$3,500+",
+    "Depends on the roadmap we agree on",
   ],
 };
 
 const SERVICE_OPTIONS = [
   {
     value: "growth-system",
-    label: "The Eight-Figure System (Flagship Product)",
+    label: "The Eight-Figure System (8FS)",
   },
   {
     value: "campaigns",
-    label: "Brand Campaigns (Launches & Repositioning)",
+    label: "Brand Campaigns",
   },
   {
     value: "branded-media",
-    label: "Branded Media (Organic Content & Shows)",
+    label: "Marketing & Sales Automation",
   },
   {
     value: "web-and-apps",
-    label: "Websites & Apps (Site or App Build)",
+    label: "Websites & Apps",
   },
 ];
 
@@ -101,26 +136,39 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
   const [stage, setStage] = useState<FunnelStage>("card-1");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [guideSent, setGuideSent] = useState(false);
 
   // Card 1
   const [name, setName] = useState("");
   const [businessName, setBusinessName] = useState("");
   const [website, setWebsite] = useState("");
+  const [discoverySource, setDiscoverySource] = useState(DISCOVERY_SOURCES[0]);
 
   // Card 2
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
 
-  // Card 3
-  const [monthlyRevenue, setMonthlyRevenue] = useState(REVENUE_OPTIONS.NGN[1]);
+  // Card 3 (Current Reality)
+  const [conversionChannel, setConversionChannel] = useState(
+    CONVERSION_CHANNELS[0]
+  );
+  const [highestMonthlyRevenue, setHighestMonthlyRevenue] = useState(
+    REVENUE_OPTIONS.NGN[1]
+  );
   const [monthlyMarketingBudget, setMonthlyMarketingBudget] = useState(500000);
 
-  // Card 4
+  // Card 4 (Ambition & Readiness)
   const [serviceInterest, setServiceInterest] = useState(
     initialService || "growth-system"
   );
-  const [marketingHistory, setMarketingHistory] = useState("");
-  const [biggestBottleneck, setBiggestBottleneck] = useState("");
+  const [willingnessToInvest, setWillingnessToInvest] = useState(
+    INVEST_OPTIONS.NGN[0]
+  );
+  const [admiredBrand, setAdmiredBrand] = useState("");
+  const [monthlyCustomerGoal, setMonthlyCustomerGoal] = useState("");
+  const [readiness, setReadiness] = useState<"now" | "30days" | "enquiring">(
+    "now"
+  );
 
   // Booking & Payment
   const [applicationId, setApplicationId] = useState("");
@@ -134,36 +182,37 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
       : SITE_CONFIG.auditPricing.USD;
 
   const progressMap: Record<FunnelStage, number> = {
-    "card-1": 18,
-    "card-2": 36,
-    "card-3": 54,
-    "card-4": 72,
+    "card-1": 20,
+    "card-2": 40,
+    "card-3": 60,
+    "card-4": 78,
     unqualified: 100,
-    payment: 84,
-    calendar: 94,
+    payment: 88,
+    calendar: 95,
     confirmed: 100,
   };
 
   const stepLabelMap: Record<FunnelStage, string> = {
     "card-1": "Step 1 of 4 | Your Brand",
-    "card-2": "Step 2 of 4 | Contact Details",
-    "card-3": "Step 3 of 4 | Revenue & Budget",
-    "card-4": "Step 4 of 4 | Your Goals",
-    unqualified: "Application Reviewed",
-    payment: "Qualified | Paid Growth Audit",
+    "card-2": "Step 2 of 4 | Contact",
+    "card-3": "Step 3 of 4 | Current Numbers",
+    "card-4": "Step 4 of 4 | Your Vision",
+    unqualified: "A Free Gift For You",
+    payment: "Congratulations | Next Step",
     calendar: "Pick Your Date & Time",
     confirmed: "Session Confirmed",
   };
 
   const handleCurrencySwitch = (next: CurrencyCode) => {
     setCurrency(next);
-    setMonthlyRevenue(REVENUE_OPTIONS[next][1]);
+    setHighestMonthlyRevenue(REVENUE_OPTIONS[next][1]);
     setMonthlyMarketingBudget(BUDGET_OPTIONS[next][1].value);
+    setWillingnessToInvest(INVEST_OPTIONS[next][0]);
   };
 
   const nextFromCard1 = () => {
     if (!name.trim() || !businessName.trim()) {
-      setError("Please enter your name and business name to continue.");
+      setError("Please enter your name and brand name to continue.");
       return;
     }
     setError("");
@@ -172,7 +221,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
 
   const nextFromCard2 = () => {
     if (!email.trim() || !whatsapp.trim()) {
-      setError("Please enter your email and WhatsApp number so we can reach you.");
+      setError("Please enter your email and WhatsApp number.");
       return;
     }
     setError("");
@@ -186,10 +235,6 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
 
   const handleQualificationSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!marketingHistory.trim()) {
-      setError("Share a quick sentence on what you have tried so far.");
-      return;
-    }
     setError("");
     setLoading(true);
     try {
@@ -202,12 +247,16 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
           whatsapp,
           businessName,
           website,
+          discoverySource,
+          conversionChannel,
           currency,
-          monthlyRevenue,
+          highestMonthlyRevenue,
           monthlyMarketingBudget,
+          willingnessToInvest,
+          admiredBrand,
+          monthlyCustomerGoal,
+          readiness,
           serviceInterest,
-          marketingHistory,
-          biggestBottleneck,
         }),
       });
       const data = await res.json();
@@ -220,6 +269,25 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
       setStage(data.qualified ? "payment" : "unqualified");
     } catch {
       setError("Network error. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDownloadFreeGuide = async () => {
+    setLoading(true);
+    try {
+      await fetch("/api/lead-magnet", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: name,
+          email,
+          whatsapp,
+          source: "qualification_redirect_guide",
+        }),
+      });
+      setGuideSent(true);
     } finally {
       setLoading(false);
     }
@@ -274,14 +342,18 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
 
   return (
     <div className="mx-auto max-w-2xl">
-      {/* Compact App-Style Progress Header + Currency Toggle */}
-      <div className="mb-6 rounded-2xl border border-[#0A0A0A]/10 bg-white p-4 shadow-sm sm:px-6">
+      {/* 5-Clients-Per-Month Exclusivity Banner + Progress */}
+      <div className="mb-5 rounded-2xl border border-[#0A0A0A]/10 bg-white p-4 shadow-sm sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
-            {stepLabelMap[stage]}
-          </span>
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF5500]">
+              We only work with 5 brands every month
+            </p>
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
+              {stepLabelMap[stage]}
+            </span>
+          </div>
 
-          {/* NGN / USD Currency Switch */}
           <div className="flex items-center gap-1 rounded-full bg-[#F2F2F2] p-1">
             <button
               type="button"
@@ -308,8 +380,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
           </div>
         </div>
 
-        {/* Animated Progress Bar */}
-        <div className="mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-[#0A0A0A]/10">
+        <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#0A0A0A]/10">
           <motion.div
             animate={{ width: `${progressMap[stage]}%` }}
             transition={{ duration: 0.35, ease: "easeOut" }}
@@ -319,30 +390,21 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
       </div>
 
       <AnimatePresence mode="wait">
-        {/* =====================================================
-            CARD 1: BRAND & FOUNDER INTRO
-           ===================================================== */}
+        {/* CARD 1 */}
         {stage === "card-1" && (
           <motion.div
             key="card-1"
             initial={{ opacity: 0, x: 18 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -18 }}
-            transition={{ duration: 0.25 }}
-            className="rounded-[2rem] border border-[#0A0A0A]/12 bg-white p-6 shadow-xl sm:p-10"
+            transition={{ duration: 0.22 }}
+            className="rounded-[1.75rem] border border-[#0A0A0A]/12 bg-white p-6 shadow-xl sm:p-8"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF5500]">
-              01 / START HERE
-            </p>
-            <h2 className="font-display mt-2 text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
-              Who are you, and what brand are you building?
+            <h2 className="font-display text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
+              Let us get to know your brand.
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#525252]">
-              Just four quick cards so I understand your business before we get
-              on a call.
-            </p>
 
-            <div className="mt-7 space-y-5">
+            <div className="mt-6 space-y-4">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
                   Your Full Name *
@@ -352,7 +414,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Chinedu Okafor"
-                  className="mt-2 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3.5 text-sm text-[#0A0A0A] outline-none transition-colors focus:border-[#FF5500] focus:bg-white"
+                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
                 />
               </div>
 
@@ -364,8 +426,8 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
                   type="text"
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
-                  placeholder="Your company or brand name"
-                  className="mt-2 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3.5 text-sm text-[#0A0A0A] outline-none transition-colors focus:border-[#FF5500] focus:bg-white"
+                  placeholder="Your brand name"
+                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
                 />
               </div>
 
@@ -378,8 +440,25 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
                   value={website}
                   onChange={(e) => setWebsite(e.target.value)}
                   placeholder="https://yourbrand.com or @yourbrand"
-                  className="mt-2 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3.5 text-sm text-[#0A0A0A] outline-none transition-colors focus:border-[#FF5500] focus:bg-white"
+                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
                 />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
+                  How did you find out about Ajirenike? *
+                </label>
+                <select
+                  value={discoverySource}
+                  onChange={(e) => setDiscoverySource(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm font-medium text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
+                >
+                  {DISCOVERY_SOURCES.map((src) => (
+                    <option key={src} value={src}>
+                      {src}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
 
@@ -389,7 +468,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
               </p>
             )}
 
-            <div className="mt-8 flex items-center justify-end border-t border-[#0A0A0A]/10 pt-6">
+            <div className="mt-7 flex items-center justify-end border-t border-[#0A0A0A]/10 pt-5">
               <MagneticButton
                 type="button"
                 variant="primary"
@@ -402,30 +481,21 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
           </motion.div>
         )}
 
-        {/* =====================================================
-            CARD 2: CONTACT DETAILS
-           ===================================================== */}
+        {/* CARD 2 */}
         {stage === "card-2" && (
           <motion.div
             key="card-2"
             initial={{ opacity: 0, x: 18 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -18 }}
-            transition={{ duration: 0.25 }}
-            className="rounded-[2rem] border border-[#0A0A0A]/12 bg-white p-6 shadow-xl sm:p-10"
+            transition={{ duration: 0.22 }}
+            className="rounded-[1.75rem] border border-[#0A0A0A]/12 bg-white p-6 shadow-xl sm:p-8"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF5500]">
-              02 / REACHING YOU
-            </p>
-            <h2 className="font-display mt-2 text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
+            <h2 className="font-display text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
               Where should we send your calendar invite?
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#525252]">
-              Your details stay strictly private and are only used for your
-              audit session.
-            </p>
 
-            <div className="mt-7 space-y-5">
+            <div className="mt-6 space-y-4">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
                   Work Email *
@@ -435,20 +505,20 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@yourbrand.com"
-                  className="mt-2 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3.5 text-sm text-[#0A0A0A] outline-none transition-colors focus:border-[#FF5500] focus:bg-white"
+                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
-                  WhatsApp / Phone Number *
+                  WhatsApp Number *
                 </label>
                 <input
                   type="tel"
                   value={whatsapp}
                   onChange={(e) => setWhatsapp(e.target.value)}
                   placeholder="+234 800 000 0000"
-                  className="mt-2 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3.5 text-sm text-[#0A0A0A] outline-none transition-colors focus:border-[#FF5500] focus:bg-white"
+                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
                 />
               </div>
             </div>
@@ -459,7 +529,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
               </p>
             )}
 
-            <div className="mt-8 flex items-center justify-between border-t border-[#0A0A0A]/10 pt-6">
+            <div className="mt-7 flex items-center justify-between border-t border-[#0A0A0A]/10 pt-5">
               <button
                 type="button"
                 onClick={() => {
@@ -483,41 +553,46 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
           </motion.div>
         )}
 
-        {/* =====================================================
-            CARD 3: REVENUE & MARKETING BUDGET DROPDOWNS
-           ===================================================== */}
+        {/* CARD 3 */}
         {stage === "card-3" && (
           <motion.div
             key="card-3"
             initial={{ opacity: 0, x: 18 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -18 }}
-            transition={{ duration: 0.25 }}
-            className="rounded-[2rem] border border-[#0A0A0A]/12 bg-white p-6 shadow-xl sm:p-10"
+            transition={{ duration: 0.22 }}
+            className="rounded-[1.75rem] border border-[#0A0A0A]/12 bg-white p-6 shadow-xl sm:p-8"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF5500]">
-              03 / BUSINESS STAGE
-            </p>
-            <h2 className="font-display mt-2 text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
+            <h2 className="font-display text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
               Where is {businessName || "your brand"} right now?
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#525252]">
-              Our Growth Systems are built for brands investing at least{" "}
-              <strong>
-                {currency === "NGN" ? "₦500,000/month" : "$350+/month"}
-              </strong>{" "}
-              in marketing.
-            </p>
 
-            <div className="mt-7 space-y-5">
+            <div className="mt-6 space-y-4">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
-                  Current Monthly Revenue *
+                  How do you currently convert customers? *
                 </label>
                 <select
-                  value={monthlyRevenue}
-                  onChange={(e) => setMonthlyRevenue(e.target.value)}
-                  className="mt-2 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3.5 text-sm font-medium text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
+                  value={conversionChannel}
+                  onChange={(e) => setConversionChannel(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm font-medium text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
+                >
+                  {CONVERSION_CHANNELS.map((ch) => (
+                    <option key={ch} value={ch}>
+                      {ch}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
+                  What is the highest you have made in a single month? *
+                </label>
+                <select
+                  value={highestMonthlyRevenue}
+                  onChange={(e) => setHighestMonthlyRevenue(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm font-medium text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
                 >
                   {REVENUE_OPTIONS[currency].map((opt) => (
                     <option key={opt} value={opt}>
@@ -529,14 +604,14 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
-                  Monthly Marketing Budget *
+                  Current Monthly Marketing Budget *
                 </label>
                 <select
                   value={monthlyMarketingBudget}
                   onChange={(e) =>
                     setMonthlyMarketingBudget(Number(e.target.value))
                   }
-                  className="mt-2 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3.5 text-sm font-medium text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
+                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm font-medium text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
                 >
                   {BUDGET_OPTIONS[currency].map((opt) => (
                     <option key={opt.label} value={opt.value}>
@@ -547,7 +622,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
               </div>
             </div>
 
-            <div className="mt-8 flex items-center justify-between border-t border-[#0A0A0A]/10 pt-6">
+            <div className="mt-7 flex items-center justify-between border-t border-[#0A0A0A]/10 pt-5">
               <button
                 type="button"
                 onClick={() => setStage("card-2")}
@@ -568,35 +643,30 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
           </motion.div>
         )}
 
-        {/* =====================================================
-            CARD 4: FOCUS AREA & GOALS (SUBMITS QUALIFICATION)
-           ===================================================== */}
+        {/* CARD 4 (EMOTIONAL VISION & READINESS) */}
         {stage === "card-4" && (
           <motion.form
             key="card-4"
             initial={{ opacity: 0, x: 18 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -18 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.22 }}
             onSubmit={handleQualificationSubmit}
-            className="rounded-[2rem] border border-[#0A0A0A]/12 bg-white p-6 shadow-xl sm:p-10"
+            className="rounded-[1.75rem] border border-[#0A0A0A]/12 bg-white p-6 shadow-xl sm:p-8"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF5500]">
-              04 / YOUR FOCUS
-            </p>
-            <h2 className="font-display mt-2 text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
-              What do you want us to build first?
+            <h2 className="font-display text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
+              Where do you want to take {businessName || "your brand"}?
             </h2>
 
-            <div className="mt-7 space-y-5">
+            <div className="mt-6 space-y-4">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
-                  Select Your Primary Service *
+                  What are you applying for? *
                 </label>
                 <select
                   value={serviceInterest}
                   onChange={(e) => setServiceInterest(e.target.value)}
-                  className="mt-2 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3.5 text-sm font-medium text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
+                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm font-medium text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
                 >
                   {SERVICE_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -608,28 +678,64 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
-                  What have you tried in marketing so far? *
+                  How much are you willing to invest in growing your brand? *
                 </label>
-                <textarea
-                  rows={3}
-                  value={marketingHistory}
-                  onChange={(e) => setMarketingHistory(e.target.value)}
-                  placeholder="Tell me what you have run so far, where leads come from, or what you want to launch next..."
-                  className="mt-2 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
+                <select
+                  value={willingnessToInvest}
+                  onChange={(e) => setWillingnessToInvest(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm font-medium text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
+                >
+                  {INVEST_OPTIONS[currency].map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
+                  Which brand or competitor do you admire and want to build like?
+                </label>
+                <input
+                  type="text"
+                  value={admiredBrand}
+                  onChange={(e) => setAdmiredBrand(e.target.value)}
+                  placeholder="e.g. A brand whose presence and loyal buyers you admire"
+                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
-                  90-Day Goal (Optional)
+                  How many customers do you want every month?
                 </label>
                 <input
                   type="text"
-                  value={biggestBottleneck}
-                  onChange={(e) => setBiggestBottleneck(e.target.value)}
-                  placeholder="e.g. Steady inbound leads and automated WhatsApp follow-up"
-                  className="mt-2 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3.5 text-sm text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
+                  value={monthlyCustomerGoal}
+                  onChange={(e) => setMonthlyCustomerGoal(e.target.value)}
+                  placeholder="e.g. 500 to 1,000+ paying customers every month"
+                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
                 />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
+                  Are you ready to start now, or just enquiring? *
+                </label>
+                <select
+                  value={readiness}
+                  onChange={(e) =>
+                    setReadiness(
+                      e.target.value as "now" | "30days" | "enquiring"
+                    )
+                  }
+                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm font-medium text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
+                >
+                  <option value="now">Yes, I am ready to start right now</option>
+                  <option value="30days">Ready to start within 30 days</option>
+                  <option value="enquiring">Just enquiring for now</option>
+                </select>
               </div>
             </div>
 
@@ -639,7 +745,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
               </p>
             )}
 
-            <div className="mt-8 flex items-center justify-between border-t border-[#0A0A0A]/10 pt-6">
+            <div className="mt-7 flex items-center justify-between border-t border-[#0A0A0A]/10 pt-5">
               <button
                 type="button"
                 onClick={() => {
@@ -652,92 +758,104 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
                 Back
               </button>
               <MagneticButton type="submit" variant="primary" disabled={loading}>
-                {loading ? "Reviewing..." : "See If You Qualify"}
+                {loading ? "Reviewing..." : "Submit Application"}
                 <ArrowRight className="h-4 w-4 shrink-0" />
               </MagneticButton>
             </div>
           </motion.form>
         )}
 
-        {/* =====================================================
-            UNQUALIFIED ROUTE (WARM, RESPECTFUL BIG-BROTHER NOTE)
-           ===================================================== */}
+        {/* GRACEFUL UNQUALIFIED ROUTE -> FREE 1,000 CUSTOMERS GUIDE */}
         {stage === "unqualified" && (
           <motion.div
             key="unqualified"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-[2rem] border border-[#0A0A0A]/12 bg-white p-7 shadow-xl sm:p-10"
+            className="rounded-[1.75rem] border border-[#0A0A0A]/12 bg-white p-7 shadow-xl sm:p-9"
           >
             <HandwrittenNote rotate={-1}>
-              First off, respect for building {businessName}.
+              I have something interesting for you right now, {name.split(" ")[0]}...
             </HandwrittenNote>
-            <h2 className="font-display mt-3 text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
-              Right now, a full Growth System engagement would be heavier than
-              what you need.
+            <h2 className="font-display mt-2 text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
+              Start with my free guide on getting 1,000 customers monthly
+              without dancing on TikTok.
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#404040] sm:text-base">
-              Our paid audits and system builds are designed for brands actively
-              investing at least{" "}
-              <strong>
-                {currency === "NGN" ? "₦500,000/month" : "$350+/month"}
-              </strong>{" "}
-              into marketing so the return makes clear sense for you.
+            <p className="mt-3 text-sm leading-relaxed text-[#404040] sm:text-base">
+              Thank you for sharing your vision for{" "}
+              <strong>{businessName}</strong>. Because we only take 5 hands-on
+              brands each month, our 1-on-1 builds are reserved for brands ready
+              to deploy right now with a ₦500k+ monthly marketing budget.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-[#404040] sm:text-base">
-              Follow along on Instagram and LinkedIn ({SITE_CONFIG.handle}). I
-              share real marketing systems, offers, and conversion breakdowns
-              every week for free. The moment your budget crosses that stage,
-              come right back here and let us build.
+              While you build momentum, grab my full guide below, and I will
+              also send you tailored weekly breakdowns directly to{" "}
+              <strong>{email}</strong> to help you scale {businessName}.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <a
-                href={SITE_CONFIG.socials.instagram}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#FF5500] px-6 py-3.5 text-xs font-semibold text-white hover:bg-[#E64C00] sm:text-sm"
-              >
-                Follow {SITE_CONFIG.handle}
-                <ExternalLink className="h-4 w-4 shrink-0" />
-              </a>
-              <button
-                type="button"
-                onClick={() => setStage("card-3")}
-                className="whitespace-nowrap rounded-full border border-[#0A0A0A]/20 px-5 py-3.5 text-xs font-semibold text-[#0A0A0A] hover:border-[#FF5500] sm:text-sm"
-              >
-                Update Budget
-              </button>
-            </div>
+
+            {!guideSent ? (
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                <MagneticButton
+                  type="button"
+                  variant="primary"
+                  disabled={loading}
+                  onClick={handleDownloadFreeGuide}
+                >
+                  <BookOpen className="h-4 w-4 shrink-0" />
+                  {loading
+                    ? "Sending Guide..."
+                    : "Download The Free 1,000 Customers Guide"}
+                </MagneticButton>
+                <button
+                  type="button"
+                  onClick={() => setStage("card-3")}
+                  className="whitespace-nowrap rounded-full border border-[#0A0A0A]/20 px-5 py-3 text-xs font-semibold text-[#0A0A0A] hover:border-[#FF5500]"
+                >
+                  Update My Answers
+                </button>
+              </div>
+            ) : (
+              <div className="mt-6 rounded-2xl border border-green-200 bg-green-50 p-5 text-sm text-green-900">
+                <p className="font-bold">
+                  Glad you did this! Your copy is on its way to {email}.
+                </p>
+                <p className="mt-1 text-xs leading-relaxed">
+                  Check your inbox shortly. When you are ready for us to build
+                  together, there is a direct booking link right inside the
+                  guide.
+                </p>
+              </div>
+            )}
           </motion.div>
         )}
 
-        {/* =====================================================
-            STEP 5: PAID GROWTH AUDIT CHECKOUT
-           ===================================================== */}
+        {/* QUALIFIED -> CONGRATULATIONS + CLEAR PAYMENT BREAKDOWN */}
         {stage === "payment" && (
           <motion.div
             key="payment"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-[2rem] border border-[#0A0A0A]/12 bg-white p-7 shadow-xl sm:p-10"
+            className="rounded-[1.75rem] border border-[#0A0A0A]/12 bg-white p-7 shadow-xl sm:p-9"
           >
             <div className="inline-flex items-center gap-2 rounded-full bg-green-100 px-3.5 py-1 text-xs font-bold text-green-800">
               <Sparkles className="h-3.5 w-3.5" />
-              QUALIFIED | {applicationId}
+              CONGRATULATIONS | APPLICATION {applicationId}
             </div>
 
             <h2 className="font-display mt-4 text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
-              Great fit, {name.split(" ")[0]}. Lock in your 60-Minute Paid
-              Growth Audit.
+              Congratulations, {name.split(" ")[0]}. I would love to help you
+              build a brand people genuinely love.
             </h2>
 
             <p className="mt-3 text-sm leading-relaxed text-[#404040] sm:text-base">
-              Once your audit fee is settled, you immediately pick your exact
-              date and time on my calendar for <strong>{businessName}</strong>.
+              To lock in our 1-on-1 Strategy Session for{" "}
+              <strong>{businessName}</strong>, the next step is settling the{" "}
+              <strong>{formatCurrency(auditPrice, currency)}</strong> session
+              fee below.
             </p>
 
-            <div className="mt-7 rounded-2xl border border-[#0A0A0A]/10 bg-[#FAFAFA] p-5 sm:p-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-4">
+            {/* Clearly Spaced & Bolded Payment Explanation */}
+            <div className="mt-6 space-y-4 rounded-2xl border border-[#0A0A0A]/10 bg-[#FAFAFA] p-5 sm:p-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#0A0A0A]/10 pb-4">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF5500]">
                     90-DAY GROWTH STRATEGY SESSION
@@ -750,23 +868,39 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
                   <p className="font-bold text-[#0A0A0A]">
                     {currency === "NGN" ? "Paystack (NGN)" : "Stripe (USD)"}
                   </p>
-                  <p className="mt-0.5">Toggle ₦ / $ at the top</p>
+                  <p className="mt-0.5">Non-refundable commitment fee</p>
                 </div>
               </div>
 
-              <ul className="mt-4 space-y-1.5 text-xs font-medium text-[#262626] sm:text-sm">
-                <li>• 60-Minute Live 1-on-1 Strategy Call</li>
-                <li>• Custom 90-Day Growth Map (PDF)</li>
-                <li>• Do-It-Yourself Execution Guide (PDF)</li>
-              </ul>
+              <div className="space-y-2.5 text-xs leading-relaxed text-[#262626] sm:text-sm">
+                <p className="font-bold text-[#0A0A0A]">
+                  What you walk away with (even if we never work together):
+                </p>
+                <p>
+                  • <strong>60-Minute Live 1-on-1 Strategy Call</strong>{" "}
+                  dissecting your brand, offer, and buyer psychology.
+                </p>
+                <p>
+                  • <strong>Your Custom 90-Day Growth Map (PDF)</strong> built
+                  directly from our conversation.
+                </p>
+                <p>
+                  • <strong>A Do-It-Yourself Execution Guide (PDF)</strong> so
+                  you or your team can build it on your own if you choose.
+                </p>
+              </div>
 
-              <div className="mt-5 flex items-start gap-3 rounded-xl border border-[#0A0A0A]/10 bg-white p-4 text-xs leading-relaxed text-[#262626] sm:text-sm">
+              <div className="flex items-start gap-3 rounded-xl border border-[#0A0A0A]/10 bg-white p-4 text-xs leading-relaxed text-[#262626]">
                 <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#FF5500]" />
                 <span>
-                  <strong>100% Credit Guarantee:</strong> Work with us within{" "}
-                  {SITE_CONFIG.auditPricing.creditWindowDays} days and 100% of
-                  your {formatCurrency(auditPrice, currency)} fee is deducted
-                  straight from your project invoice.
+                  <strong>Why there is a fee:</strong> This non-refundable fee
+                  protects our calendar from no-shows and free brain-picking.{" "}
+                  <strong>
+                    If we decide to work together within{" "}
+                    {SITE_CONFIG.auditPricing.creditWindowDays} days, 100% of{" "}
+                    {formatCurrency(auditPrice, currency)} is credited toward
+                    your project.
+                  </strong>
                 </span>
               </div>
             </div>
@@ -777,7 +911,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
               </p>
             )}
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#0A0A0A]/10 pt-6">
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#0A0A0A]/10 pt-5">
               <button
                 type="button"
                 onClick={() => setStage("card-4")}
@@ -795,21 +929,19 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
                 <CreditCard className="h-4 w-4 shrink-0" />
                 {loading
                   ? "Preparing Checkout..."
-                  : `Pay ${formatCurrency(auditPrice, currency)} & Continue`}
+                  : `Pay ${formatCurrency(auditPrice, currency)} & Pick Time`}
               </MagneticButton>
             </div>
           </motion.div>
         )}
 
-        {/* =====================================================
-            STEP 6: DATE & TIME PICKER CARD
-           ===================================================== */}
+        {/* CALENDAR PICKER */}
         {stage === "calendar" && (
           <motion.div
             key="calendar"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-[2rem] border border-[#0A0A0A]/12 bg-white p-7 shadow-xl sm:p-10"
+            className="rounded-[1.75rem] border border-[#0A0A0A]/12 bg-white p-7 shadow-xl sm:p-9"
           >
             <div className="inline-flex items-center gap-2 rounded-full bg-green-100 px-3.5 py-1 text-xs font-bold text-green-800">
               <CheckCircle2 className="h-4 w-4" />
@@ -819,11 +951,8 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
             <h2 className="font-display mt-4 text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
               Pick your preferred date &amp; time.
             </h2>
-            <p className="mt-2 text-sm text-[#525252]">
-              Choose a slot below or open the live Cal.com calendar directly.
-            </p>
 
-            <div className="mt-7 space-y-5">
+            <div className="mt-6 space-y-4">
               <div>
                 <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
                   <Calendar className="h-4 w-4 text-[#FF5500]" />
@@ -834,7 +963,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
                   value={selectedDate}
                   min={getDefaultDate()}
                   onChange={(e) => setSelectedDate(e.target.value)}
-                  className="mt-2 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3.5 text-sm font-semibold text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
+                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm font-semibold text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
                 />
               </div>
 
@@ -846,7 +975,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
                 <select
                   value={selectedTime}
                   onChange={(e) => setSelectedTime(e.target.value)}
-                  className="mt-2 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3.5 text-sm font-semibold text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
+                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm font-semibold text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
                 >
                   {AVAILABLE_TIMES.map((time) => (
                     <option key={time} value={time}>
@@ -857,7 +986,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#0A0A0A]/10 pt-6">
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#0A0A0A]/10 pt-5">
               <a
                 href={SITE_CONFIG.calComLink}
                 target="_blank"
@@ -878,55 +1007,53 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
           </motion.div>
         )}
 
-        {/* =====================================================
-            STEP 7: CONFIRMED RECEIPT CARD
-           ===================================================== */}
+        {/* CONFIRMED RECEIPT */}
         {stage === "confirmed" && (
           <motion.div
             key="confirmed"
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="rounded-[2rem] border border-white/15 bg-[#0A0A0A] p-7 text-white shadow-2xl sm:p-10"
+            className="rounded-[1.75rem] border border-white/15 bg-[#0A0A0A] p-7 text-white shadow-2xl sm:p-9"
           >
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FF5500] text-white">
               <CheckCircle2 className="h-6 w-6" />
             </div>
 
             <h2 className="font-display mt-5 text-2xl font-bold text-white sm:text-4xl">
-              You are locked in, {name.split(" ")[0]}.
+              Congratulations, {name.split(" ")[0]}. Your session is booked!
             </h2>
 
             <p className="mt-3 text-sm leading-relaxed text-white/75 sm:text-base">
-              Your 60-minute Paid Growth Audit for <strong>{businessName}</strong>{" "}
-              is confirmed for{" "}
+              Your 90-Day Growth Strategy Session for{" "}
+              <strong>{businessName}</strong> is confirmed for{" "}
               <strong className="text-[#FF5500]">
                 {formatReadableDate(selectedDate)} at {selectedTime}
               </strong>
-              . A calendar invite and prep note have been queued for{" "}
+              . A confirmation email and calendar invite are on the way to{" "}
               <strong>{email}</strong>.
             </p>
 
-            <div className="mt-7 grid gap-4 rounded-2xl border border-white/12 bg-white/[0.04] p-5 text-xs sm:grid-cols-3 sm:text-sm">
+            <div className="mt-6 grid gap-4 rounded-2xl border border-white/12 bg-white/[0.04] p-5 text-xs sm:grid-cols-3 sm:text-sm">
               <div>
                 <p className="text-white/50">Reference</p>
                 <p className="mt-1 font-bold text-white">{paymentRef}</p>
               </div>
               <div>
-                <p className="text-white/50">Audit Fee Paid</p>
+                <p className="text-white/50">Session Fee</p>
                 <p className="mt-1 font-bold text-[#FF5500]">
                   {formatCurrency(auditPrice, currency)} (100% Creditable)
                 </p>
               </div>
               <div>
-                <p className="text-white/50">Focus Area</p>
+                <p className="text-white/50">Focus</p>
                 <p className="mt-1 font-bold text-white">
                   {SERVICE_OPTIONS.find((s) => s.value === serviceInterest)
-                    ?.label.split(" (")[0] || serviceInterest}
+                    ?.label || serviceInterest}
                 </p>
               </div>
             </div>
 
-            <HandwrittenNote className="mt-6" rotate={-1}>
+            <HandwrittenNote className="mt-5" rotate={-1}>
               Looking forward to building with you. Ajirenike
             </HandwrittenNote>
           </motion.div>

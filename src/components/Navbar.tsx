@@ -20,8 +20,8 @@ const SERVICE_LINKS = [
   },
   {
     href: "/services/branded-media",
-    label: "Branded Media",
-    desc: "Organic media brands like Locari and Theecittii",
+    label: "Marketing & Sales Automation",
+    desc: "Automated WhatsApp sales, CRM & customer follow-up",
   },
   {
     href: "/services/web-and-apps",

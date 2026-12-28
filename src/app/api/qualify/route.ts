@@ -7,12 +7,16 @@ interface QualificationPayload {
   whatsapp: string;
   businessName: string;
   website?: string;
+  discoverySource: string;
+  conversionChannel: string;
   currency: CurrencyCode;
-  monthlyRevenue: string;
+  highestMonthlyRevenue: string;
   monthlyMarketingBudget: number;
+  willingnessToInvest: string;
+  admiredBrand?: string;
+  monthlyCustomerGoal?: string;
+  readiness: "now" | "30days" | "enquiring";
   serviceInterest: string;
-  marketingHistory: string;
-  biggestBottleneck: string;
 }
 
 export async function POST(req: Request) {
@@ -31,11 +35,13 @@ export async function POST(req: Request) {
         ? SITE_CONFIG.qualification.minMonthlyMarketingBudgetNGN
         : SITE_CONFIG.qualification.minMonthlyMarketingBudgetUSD;
 
-    const qualified = Number(body.monthlyMarketingBudget) >= minBudget;
+    const qualified =
+      Number(body.monthlyMarketingBudget) >= minBudget &&
+      body.readiness !== "enquiring";
 
     const applicationId = `APP-${Date.now().toString(36).toUpperCase()}`;
 
-    // Optional CRM / Webhook forwarding when configured in .env
+    // Optional CRM / Weekly Email Automation Webhook (tags brand problem & qualification status)
     const webhookUrl = process.env.LEAD_WEBHOOK_URL;
     if (webhookUrl) {
       try {
@@ -43,6 +49,7 @@ export async function POST(req: Request) {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
+            type: qualified ? "qualified_application" : "nurture_lead",
             applicationId,
             qualified,
             submittedAt: new Date().toISOString(),
@@ -63,8 +70,8 @@ export async function POST(req: Request) {
           ? SITE_CONFIG.auditPricing.NGN
           : SITE_CONFIG.auditPricing.USD,
       message: qualified
-        ? "You qualify for a 60-minute Paid Growth Audit with Ajirenike."
-        : "Thanks for sharing your story. Right now a full system retainer may be heavier than you need, so start with Ajirenike's free breakdowns until your marketing budget reaches ₦500k+ per month.",
+        ? "Congratulations! I would love to help you build a brand people genuinely love."
+        : "I have something interesting for you right now. Grab my free guide on getting 1,000 customers monthly without dancing on TikTok.",
     });
   } catch {
     return NextResponse.json(
