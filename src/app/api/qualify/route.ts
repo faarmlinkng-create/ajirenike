@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
 import { SITE_CONFIG, type CurrencyCode } from "@/lib/config";
+import {
+  sendBrevoApplicationEmails,
+  upsertBrevoContact,
+} from "@/lib/brevo";
 
 interface QualificationPayload {
   name: string;
@@ -40,6 +44,33 @@ export async function POST(req: Request) {
       body.readiness !== "enquiring";
 
     const applicationId = `APP-${Date.now().toString(36).toUpperCase()}`;
+
+    // Save to Brevo CRM & send applicant + owner notification emails
+    await Promise.allSettled([
+      upsertBrevoContact({
+        email: body.email,
+        fullName: body.name,
+        whatsapp: body.whatsapp,
+        businessName: body.businessName,
+        leadType: qualified ? "qualified_application" : "nurture_lead",
+        serviceInterest: body.serviceInterest,
+        monthlyBudget: `${body.currency} ${Number(body.monthlyMarketingBudget).toLocaleString()}`,
+        goal: body.monthlyCustomerGoal || "",
+        source: body.discoverySource || "website_application",
+      }),
+      sendBrevoApplicationEmails({
+        email: body.email,
+        fullName: body.name,
+        whatsapp: body.whatsapp,
+        businessName: body.businessName,
+        qualified,
+        serviceInterest: body.serviceInterest,
+        highestMonthlyRevenue: body.highestMonthlyRevenue,
+        monthlyMarketingBudget: Number(body.monthlyMarketingBudget),
+        currency: body.currency,
+        readiness: body.readiness,
+      }),
+    ]);
 
     // Optional CRM / Weekly Email Automation Webhook (tags brand problem & qualification status)
     const webhookUrl = process.env.LEAD_WEBHOOK_URL;

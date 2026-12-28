@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sendBrevoPdfEmail, upsertBrevoContact } from "@/lib/brevo";
 
 interface LeadMagnetPayload {
   fullName: string;
@@ -20,7 +21,22 @@ export async function POST(req: Request) {
 
     const leadId = `GUIDE-${Date.now().toString(36).toUpperCase()}`;
 
-    // Optional CRM / Email automation webhook (Mailchimp, ConvertKit, Zapier, Make, etc.)
+    // Save contact to Brevo CRM & send the PDF email automatically
+    await Promise.allSettled([
+      upsertBrevoContact({
+        email: body.email,
+        fullName: body.fullName,
+        whatsapp: body.whatsapp,
+        leadType: "lead_magnet",
+        source: body.source || "website_popup",
+      }),
+      sendBrevoPdfEmail({
+        email: body.email,
+        fullName: body.fullName,
+      }),
+    ]);
+
+    // Optional extra CRM / Automation webhook
     const webhookUrl = process.env.LEAD_WEBHOOK_URL;
     if (webhookUrl) {
       try {
