@@ -16,7 +16,7 @@ export default async function BookPage({
 
   return (
     <div className="overflow-x-clip">
-      <section className="relative overflow-hidden bg-[#0A0A0A] pb-16 pt-28 text-white sm:pb-20 sm:pt-36">
+      <section className="relative overflow-hidden bg-[#0A0A0A] pb-12 pt-24 text-white sm:pb-16 sm:pt-32">
         <img
           src="/images/cta-banner.jpg"
           alt="Book a Paid Growth Audit"
@@ -32,11 +32,11 @@ export default async function BookPage({
             Apply for the 90-Day Growth Strategy Session.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
-            We select who gets on our calendar so every session delivers real
-            value. Qualified founders unlock the{" "}
+            I only work with 5 brands every month so I can give you real 1-on-1
+            attention. Qualified founders unlock my{" "}
             <strong className="text-white">₦50,000 ($35) Strategy Session</strong>{" "}
-            including your 60-minute live call, custom 90-Day Growth Map PDF,
-            and Do-It-Yourself Execution Guide PDF (100% credited if we work
+            including our 60-minute live call, custom 90-Day Growth Map PDF, and
+            Do-It-Yourself Execution Guide PDF (100% credited if we work
             together).
           </p>
           <HandwrittenNote className="mt-3" rotate={-1}>

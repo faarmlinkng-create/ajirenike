@@ -402,7 +402,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -18 }}
             transition={{ duration: 0.22 }}
-            className="rounded-[1.75rem] border border-[#0A0A0A]/12 bg-white p-6 shadow-xl sm:p-8"
+            className="rounded-2xl border border-[#0A0A0A]/12 bg-white p-6 shadow-xl sm:p-8"
           >
             <h2 className="font-display text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
               Tell me about your brand.
@@ -493,7 +493,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -18 }}
             transition={{ duration: 0.22 }}
-            className="rounded-[1.75rem] border border-[#0A0A0A]/12 bg-white p-6 shadow-xl sm:p-8"
+            className="rounded-2xl border border-[#0A0A0A]/12 bg-white p-6 shadow-xl sm:p-8"
           >
             <h2 className="font-display text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
               Where should I send your calendar invite?
@@ -565,7 +565,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -18 }}
             transition={{ duration: 0.22 }}
-            className="rounded-[1.75rem] border border-[#0A0A0A]/12 bg-white p-6 shadow-xl sm:p-8"
+            className="rounded-2xl border border-[#0A0A0A]/12 bg-white p-6 shadow-xl sm:p-8"
           >
             <h2 className="font-display text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
               Where is {businessName || "your brand"} right now?
@@ -656,7 +656,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
             exit={{ opacity: 0, x: -18 }}
             transition={{ duration: 0.22 }}
             onSubmit={handleQualificationSubmit}
-            className="rounded-[1.75rem] border border-[#0A0A0A]/12 bg-white p-6 shadow-xl sm:p-8"
+            className="rounded-2xl border border-[#0A0A0A]/12 bg-white p-6 shadow-xl sm:p-8"
           >
             <h2 className="font-display text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
               Where do you want to take {businessName || "your brand"}?
@@ -775,7 +775,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
             key="unqualified"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-[1.75rem] border border-[#0A0A0A]/12 bg-white p-7 shadow-xl sm:p-9"
+            className="rounded-2xl border border-[#0A0A0A]/12 bg-white p-7 shadow-xl sm:p-9"
           >
             <HandwrittenNote rotate={-1}>
               I have something interesting for you right now, {name.split(" ")[0]}...
@@ -838,7 +838,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
             key="payment"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-[1.75rem] border border-[#0A0A0A]/12 bg-white p-7 shadow-xl sm:p-9"
+            className="rounded-2xl border border-[#0A0A0A]/12 bg-white p-7 shadow-xl sm:p-9"
           >
             <div className="inline-flex items-center gap-2 rounded-full bg-green-100 px-3.5 py-1 text-xs font-bold text-green-800">
               <Sparkles className="h-3.5 w-3.5" />
@@ -945,7 +945,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
             key="calendar"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-[1.75rem] border border-[#0A0A0A]/12 bg-white p-7 shadow-xl sm:p-9"
+            className="rounded-2xl border border-[#0A0A0A]/12 bg-white p-7 shadow-xl sm:p-9"
           >
             <div className="inline-flex items-center gap-2 rounded-full bg-green-100 px-3.5 py-1 text-xs font-bold text-green-800">
               <CheckCircle2 className="h-4 w-4" />
@@ -1017,7 +1017,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
             key="confirmed"
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="rounded-[1.75rem] border border-white/15 bg-[#0A0A0A] p-7 text-white shadow-2xl sm:p-9"
+            className="rounded-2xl border border-white/15 bg-[#0A0A0A] p-7 text-white shadow-2xl sm:p-9"
           >
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FF5500] text-white">
               <CheckCircle2 className="h-6 w-6" />

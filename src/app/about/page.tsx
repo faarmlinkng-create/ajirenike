@@ -34,7 +34,7 @@ const TIMELINE = [
 export default function AboutPage() {
   return (
     <div className="overflow-x-clip">
-      <section className="relative overflow-hidden bg-[#0A0A0A] pb-20 pt-28 text-white sm:pb-24 sm:pt-36">
+      <section className="relative overflow-hidden bg-[#0A0A0A] pb-14 pt-24 text-white sm:pb-20 sm:pt-32">
         <img
           src="/images/about-portrait-bg.jpg"
           alt="Building real brands and systems"
@@ -63,13 +63,13 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-[#F8F7F4] py-20 text-[#0A0A0A] sm:py-28">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8">
-          <div className="space-y-6">
+      <section className="bg-[#F8F7F4] py-14 text-[#0A0A0A] sm:py-20">
+        <div className="mx-auto max-w-4xl px-6 sm:px-8">
+          <div className="space-y-5">
             {TIMELINE.map((chapter) => (
               <div
                 key={chapter.era}
-                className="rounded-3xl border border-[#0A0A0A]/10 bg-white p-8 shadow-sm sm:p-10"
+                className="rounded-2xl border border-[#0A0A0A]/10 bg-white p-6 shadow-sm sm:p-8"
               >
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#FF5500]">
                   {chapter.era}
@@ -84,18 +84,18 @@ export default function AboutPage() {
             ))}
           </div>
 
-          <div className="mt-12 rounded-[2rem] bg-[#0A0A0A] p-8 text-white sm:p-12">
+          <div className="mt-10 rounded-2xl bg-[#0A0A0A] p-7 text-white sm:p-10">
             <h2 className="font-display text-2xl font-bold sm:text-3xl">
-              Building something real and ready for a system that matches your
-              ambition?
+              Building something real and ready to work 1-on-1 with me?
             </h2>
-            <p className="mt-3 text-base text-white/75">
-              Apply in 2 minutes to unlock a 60-minute Paid Growth Audit, 100%
-              credited if we work together.
+            <p className="mt-3 text-sm text-white/75 sm:text-base">
+              I only take on 5 brands every month. Apply in 2 minutes to book
+              your ₦50,000 ($35) 90-Day Strategy Session, 100% credited if we
+              work together.
             </p>
-            <div className="mt-7">
+            <div className="mt-6">
               <MagneticButton href="/book" variant="primary">
-                Apply for Growth Audit
+                Work With Me
                 <ArrowRight className="h-4 w-4 shrink-0" />
               </MagneticButton>
             </div>
