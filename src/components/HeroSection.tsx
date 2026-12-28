@@ -130,17 +130,19 @@ export function HeroSection() {
               className="mt-7 max-w-xl space-y-4 text-[15px] leading-[1.8] text-white/80 sm:text-lg"
             >
               <p>
-                About 7 years ago, I built a startup I truly believed in. I put
-                in my own savings, brought in investors, and thought having a
-                good product was enough. It was not. Nobody knew we existed,
-                and I lost everything.
+                About seven years ago, I built a startup I truly believed in. I
+                put in my own savings, brought in investors, and I thought
+                having just a good product was enough. But trust me, it is
+                clearly not, because nobody knew we existed and customers were
+                not coming in, and because of that, I lost everything.
               </p>
               <p>
-                That season forced me to study how people actually buy. Not
-                trends, not dancing on camera, and not shouting &ldquo;buy
-                now&rdquo; every morning. Real human psychology and how a brand
-                fits into everyday life. Today, that is how I help founders
-                build brands customers genuinely love and buy from consistently.
+                That season forced me to study how people actually buy, without
+                dancing on camera and not shouting &ldquo;buy now&rdquo; every
+                moment. I use real human psychology and how a brand fits into
+                everyday life to help them drive eight to nine figures in
+                revenue, and today, that is how I have helped founders build
+                brands customers genuinely love and buy from consistently.
               </p>
             </motion.div>
 
