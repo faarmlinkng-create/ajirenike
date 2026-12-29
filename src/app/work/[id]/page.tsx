@@ -194,17 +194,44 @@ export default async function CaseStudyDetailPage({
             </MagneticButton>
           </div>
 
-          {/* More Stories */}
-          <div className="mt-8 flex flex-wrap gap-2">
-            {otherStudies.map((other) => (
-              <Link
-                key={other.id}
-                href={`/work/${other.id}`}
-                className="rounded-xl border border-[#0A0A0A]/12 bg-white px-4 py-2 text-xs font-bold text-[#0A0A0A] hover:border-[#FF5500] hover:text-[#FF5500]"
-              >
-                {other.brand} ({other.metric}) →
-              </Link>
-            ))}
+          {/* More Brand Stories — Uncompressed Full Visual Cards */}
+          <div className="mt-12 border-t border-[#0A0A0A]/10 pt-8">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF5500]">
+              MORE BRANDS I HAVE WORKED WITH
+            </p>
+            <div className="mt-5 grid gap-5 md:grid-cols-3">
+              {otherStudies.map((other) => (
+                <Link
+                  key={other.id}
+                  href={`/work/${other.id}`}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-[#0A0A0A]/12 bg-white shadow-sm transition-all hover:border-[#FF5500] hover:shadow-lg"
+                >
+                  <div className="relative h-36 overflow-hidden bg-[#0A0A0A]">
+                    <img
+                      src={other.image}
+                      alt={other.brand}
+                      className="h-full w-full object-cover opacity-70 transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute left-3 top-3 rounded-md bg-[#FF5500] px-2.5 py-1 text-[10px] font-bold uppercase text-white">
+                      {other.metric}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-4">
+                    <div>
+                      <h3 className="font-display text-base font-bold text-[#0A0A0A] group-hover:text-[#FF5500]">
+                        {other.brand}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-[#4A4A4A]">
+                        {other.headline}
+                      </p>
+                    </div>
+                    <p className="mt-3 text-xs font-bold text-[#FF5500]">
+                      Read full story →
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>

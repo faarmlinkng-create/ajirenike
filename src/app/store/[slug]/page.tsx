@@ -10,11 +10,13 @@ import {
   XCircle,
 } from "lucide-react";
 import { STORE_PRODUCTS } from "@/lib/products";
+import { getProductStory } from "@/lib/product-stories";
 import { getLiveProductBySlug } from "@/lib/store-db";
 import { ProductCheckoutBox } from "@/components/ProductCheckoutBox";
 import { SalesDoodleExplainer } from "@/components/SalesDoodleExplainer";
 import { SalesReviewsStrip } from "@/components/SalesImpactVisual";
 import { OfferFaqAccordion } from "@/components/OfferFaqAccordion";
+import { StickyMobileCta } from "@/components/StickyMobileCta";
 
 export const dynamic = "force-dynamic";
 
@@ -36,13 +38,6 @@ export async function generateMetadata({
   };
 }
 
-const PAIN_QUESTIONS = [
-  "Do you post every week and boost ads, only to get 'how much?' DMs that go quiet the second you send your price?",
-  "Do you watch competitors with weaker products somehow sell out while your good product sits on the shelf?",
-  "Do you feel tired of replying to random messages from morning to night with very little real cash to show for it?",
-  "Have you tried watching random free videos online, yet nothing connects into one simple plan you can follow?",
-];
-
 export default async function ProductDetailPage({
   params,
 }: {
@@ -53,6 +48,7 @@ export default async function ProductDetailPage({
   if (!product) notFound();
 
   const isCourse = product.type === "video-course";
+  const story = getProductStory(product.slug);
 
   const courseFaqs = [
     {
@@ -129,29 +125,20 @@ export default async function ProductDetailPage({
         </div>
       </section>
 
-      {/* 2. STORY & PAIN MIRROR + 3. ROOT CAUSE + 4. COST OF WAITING + 5. DOODLE */}
+      {/* 2. UNIQUE PRODUCT STORY & PAIN MIRROR + 3. ROOT CAUSE + 4. COST + 5. DOODLE */}
       <section className="mx-auto max-w-4xl px-6 py-12 sm:px-8 sm:py-16">
         <h2 className="font-display text-2xl font-bold leading-snug text-[#0A0A0A] sm:text-4xl">
-          You know your product is good, yet selling it still feels harder than
-          it should be.
+          {story.openingHeadline}
         </h2>
 
         <div className="mt-4 space-y-4 text-[15px] leading-[1.85] text-[#2A2A2A] sm:text-base">
-          <p>
-            Almost every week, I speak with smart, hardworking business owners
-            who genuinely care about what they sell. Once a customer finally
-            tries their product, they love it.
-          </p>
-          <p>
-            Yet behind the scenes, the founder is exhausted. You spend money
-            boosting posts, reply to endless &ldquo;how much?&rdquo; messages,
-            and still end the month wondering why brands with weaker products
-            seem to sell out effortlessly.
-          </p>
+          {story.openingParagraphs.map((para, idx) => (
+            <p key={idx}>{para}</p>
+          ))}
         </div>
 
         <div className="mt-7 space-y-2.5">
-          {PAIN_QUESTIONS.map((q) => (
+          {story.painQuestions.map((q) => (
             <div
               key={q}
               className="flex items-start gap-3 rounded-xl border border-[#0A0A0A]/10 bg-white p-4 text-sm leading-relaxed text-[#222222]"
@@ -165,26 +152,27 @@ export default async function ProductDetailPage({
         {/* 3. Root Cause */}
         <div className="mt-9 border-t border-[#0A0A0A]/10 pt-8">
           <h3 className="font-display text-2xl font-bold text-[#0A0A0A]">
-            It is not because people do not have money.
+            {story.rootCauseHeadline}
           </h3>
-          <p className="mt-3 text-[15px] leading-[1.85] text-[#2A2A2A] sm:text-base">
-            After helping brands drive over ₦2 billion in revenue and acquire
-            more than 100,000 customers, I can tell you calmly that 9 times out
-            of 10, slow sales are not a product problem. They happen because
-            nobody showed you how to frame an offer around real buyer psychology
-            and build a clean path from first click to paid order.
-          </p>
+          <div className="mt-3 space-y-3 text-[15px] leading-[1.85] text-[#2A2A2A] sm:text-base">
+            {story.rootCauseParagraphs.map((para, idx) => (
+              <p key={idx}>{para}</p>
+            ))}
+          </div>
         </div>
 
         {/* 4. Cost of Waiting */}
         <div className="mt-7 rounded-2xl border border-red-200 bg-white p-6">
           <h3 className="font-display text-lg font-bold text-[#0A0A0A]">
-            What guessing for another 3 months quietly costs you:
+            What waiting another 3 months quietly costs you:
           </h3>
-          <ul className="mt-3 space-y-2 text-sm text-[#3A3A3A]">
-            <li>• More wasted ad money bringing window shoppers who never pay.</li>
-            <li>• Watching ready buyers choose louder competitors every single week.</li>
-            <li>• Burning hours on random tips that never connect into one clear plan.</li>
+          <ul className="mt-3 space-y-2.5 text-sm text-[#3A3A3A]">
+            {story.costOfWaitingItems.map((item) => (
+              <li key={item} className="flex items-start gap-2.5">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-red-500" />
+                <span>{item}</span>
+              </li>
+            ))}
           </ul>
         </div>
 
@@ -198,26 +186,26 @@ export default async function ProductDetailPage({
           </a>
         </div>
 
-        {/* 5. Hand-Drawn Doodle */}
+        {/* 5. Custom Hand-Drawn Doodle */}
         <div className="my-9">
           <SalesDoodleExplainer
-            leftTop="Boosting Posts"
-            leftBottom="'How Much?' DMs"
-            arrowLabel="Inside This Guide"
-            rightTop="Clear Psychology"
-            rightBottom="Daily Paying Buyers"
-            caption="Once you understand how real buyers decide, selling stops feeling forced."
+            leftTop={story.doodle.leftTop}
+            leftBottom={story.doodle.leftBottom}
+            arrowLabel={story.doodle.arrowLabel}
+            rightTop={story.doodle.rightTop}
+            rightBottom={story.doodle.rightBottom}
+            caption={story.doodle.caption}
           />
         </div>
 
-        {/* 6. WHAT YOU GET INSIDE + 7. OUTCOMES */}
+        {/* 6. EVERYTHING INSIDE + 7. IMPLEMENTATION ROADMAP */}
         <div className="rounded-2xl border border-[#0A0A0A]/10 bg-white p-6 shadow-sm sm:p-8">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF5500]">
             WHAT IS INSIDE
           </p>
           <h2 className="font-display mt-2 text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
-            So instead of leaving you with theory, here is everything you get
-            inside {product.title}:
+            So instead of leaving you with vague theory, here is everything you
+            get inside {product.title}:
           </h2>
 
           {isCourse && product.modules ? (
@@ -264,10 +252,9 @@ export default async function ProductDetailPage({
             )
           )}
 
-          {/* Outcomes */}
           <div className="mt-6 border-t border-[#0A0A0A]/10 pt-5">
             <p className="text-xs font-bold uppercase tracking-wider text-[#FF5500]">
-              What you walk away able to do immediately:
+              What you walk away able to do right away:
             </p>
             <ul className="mt-3 space-y-2">
               {product.highlights.map((item) => (
@@ -280,6 +267,34 @@ export default async function ProductDetailPage({
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+
+        {/* 7. Implementation Roadmap */}
+        <div className="mt-10">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF5500]">
+            YOUR STEP-BY-STEP PLAN
+          </p>
+          <h2 className="font-display mt-1.5 text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
+            {story.roadmapTitle}
+          </h2>
+          <div className="mt-5 grid gap-4 sm:grid-cols-3">
+            {story.roadmapSteps.map((step) => (
+              <div
+                key={step.phase}
+                className="rounded-2xl border border-[#0A0A0A]/10 bg-white p-5 shadow-sm"
+              >
+                <span className="inline-block rounded-md bg-[#FF5500]/10 px-2.5 py-1 text-[11px] font-bold text-[#FF5500]">
+                  {step.phase}
+                </span>
+                <h3 className="font-display mt-3 text-base font-bold text-[#0A0A0A]">
+                  {step.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#4A4A4A]">
+                  {step.detail}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -296,7 +311,7 @@ export default async function ProductDetailPage({
           </div>
         </div>
 
-        {/* 9. HOW TO GET STARTED (INSTANT ACCESS STEPS) */}
+        {/* 9. HOW TO GET STARTED */}
         <div className="mt-12 border-t border-[#0A0A0A]/10 pt-10">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF5500]">
             HOW TO GET STARTED
@@ -403,7 +418,7 @@ export default async function ProductDetailPage({
       {/* 12. DEDICATED CLEAN ORDER / PAYMENT SECTION AT THE BOTTOM */}
       <section
         id="order-now"
-        className="bg-[#0A0A0A] py-12 text-white sm:py-16"
+        className="bg-[#0A0A0A] pb-24 pt-12 text-white sm:py-16"
       >
         <div className="mx-auto max-w-xl px-6 sm:px-8">
           <div className="text-center">
@@ -425,6 +440,13 @@ export default async function ProductDetailPage({
           </div>
         </div>
       </section>
+
+      <StickyMobileCta
+        label={product.title}
+        sublabel={`₦${product.priceNGN.toLocaleString()} / $${product.priceUSD}`}
+        ctaText="Buy Now"
+        href="#order-now"
+      />
     </main>
   );
 }

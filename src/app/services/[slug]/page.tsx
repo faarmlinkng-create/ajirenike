@@ -8,7 +8,7 @@ import {
   ShieldCheck,
   XCircle,
 } from "lucide-react";
-import { SERVICES } from "@/lib/content";
+import { CASE_STUDIES, SERVICES } from "@/lib/content";
 import { SERVICE_SALES_STORIES } from "@/lib/service-stories";
 import { SERVICE_SLUGS, type ServiceSlug } from "@/lib/config";
 import { MagneticButton } from "@/components/MagneticButton";
@@ -18,6 +18,7 @@ import {
   SalesReviewsStrip,
 } from "@/components/SalesImpactVisual";
 import { OfferFaqAccordion } from "@/components/OfferFaqAccordion";
+import { StickyMobileCta } from "@/components/StickyMobileCta";
 
 export function generateStaticParams() {
   return SERVICE_SLUGS.map((slug) => ({ slug }));
@@ -50,6 +51,44 @@ export default async function ServiceDetailPage({
   const otherServices = SERVICE_SLUGS.filter((s) => s !== service.slug).map(
     (s) => SERVICES[s]
   );
+
+  const featuredBrands = CASE_STUDIES.slice(0, 3);
+
+  const ninetyDayBreakdown = [
+    {
+      period: "MONTH 01 · DAYS 1 TO 30",
+      title: "Fix the Foundation, Offer & Conversion Engine",
+      story:
+        "Before pouring fuel on ads, we plug every leak. I study your buyers, sharpen your two core offers, clean up your tracking pixels, and build your conversion destination (website or AI WhatsApp flow) so incoming attention actually turns into paid orders.",
+      milestones: [
+        "1-on-1 90-Day Growth Strategy & Offer Audit complete",
+        "2 irresistible offers & buyer messaging live",
+        "Tracking, conversion flow & follow-up foundation tested",
+      ],
+    },
+    {
+      period: "MONTH 02 · DAYS 31 TO 60",
+      title: "Launch Story-Led Acquisition & Fresh Creatives",
+      story:
+        "With your conversion engine ready, we turn on steady buyer flow. Your storytelling content, high-converting ad creatives, and structured Meta/Google/TikTok campaigns go live—bringing warm, ready-to-buy leads straight into your pipeline every week.",
+      milestones: [
+        "Cold acquisition + warm retargeting campaigns live",
+        "Scroll-stopping video hooks & static creatives in market",
+        "Real cost-per-buyer data tracked weekly",
+      ],
+    },
+    {
+      period: "MONTH 03 · DAYS 61 TO 90",
+      title: "Scale Winners & Compound Repeat Revenue",
+      story:
+        "Now the numbers speak clearly. We cut anything underperforming, safely scale your winning ad angles, and let your automated CRM and WhatsApp retention loops bring past buyers back again and again so revenue compounds calmly.",
+      milestones: [
+        "Winning ad sets & offers scaled steadily",
+        "Automated repeat-buyer & reactivation loops running 24/7",
+        "Predictable monthly revenue system you can rely on",
+      ],
+    },
+  ];
 
   return (
     <div className="overflow-x-clip">
@@ -290,7 +329,7 @@ export default async function ServiceDetailPage({
       {/* 8. REAL PROOF & REVIEWS + 9. HOW TO GET STARTED + 10. WHO IT IS FOR + 11. FAQ + 12. FINAL CTA */}
       <section className="bg-[#F8F7F4] py-12 text-[#0A0A0A] sm:py-16">
         <div className="mx-auto max-w-5xl px-6 sm:px-8">
-          {/* 8. Proof & Reviews */}
+          {/* 8. Proof, Uncompressed Brand Stories & Reviews */}
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF5500]">
             {service.proofHighlight.label}
           </p>
@@ -301,8 +340,86 @@ export default async function ServiceDetailPage({
             {service.proofHighlight.story}
           </p>
 
-          <div className="mt-6">
+          {/* Uncompressed Featured Brand Story Cards */}
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            {featuredBrands.map((b) => (
+              <Link
+                key={b.id}
+                href={`/work/${b.id}`}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-[#0A0A0A]/12 bg-white shadow-sm transition-all hover:border-[#FF5500] hover:shadow-lg"
+              >
+                <div className="relative h-40 overflow-hidden bg-[#0A0A0A]">
+                  <img
+                    src={b.image}
+                    alt={b.brand}
+                    className="h-full w-full object-cover opacity-70 transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute left-3 top-3 rounded-md bg-[#FF5500] px-2.5 py-1 text-[10px] font-bold uppercase text-white">
+                    {b.metric}
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#666666]">
+                      {b.category}
+                    </p>
+                    <h3 className="font-display mt-1 text-lg font-bold text-[#0A0A0A] group-hover:text-[#FF5500]">
+                      {b.brand}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#4A4A4A]">
+                      {b.headline}
+                    </p>
+                  </div>
+                  <p className="mt-4 text-xs font-bold text-[#FF5500]">
+                    Read full brand story →
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-7">
             <SalesReviewsStrip variant="service" />
+          </div>
+
+          {/* 90-Day Program Breakdown (Month 1, Month 2, Month 3 Story) */}
+          <div className="mt-12 border-t border-[#0A0A0A]/10 pt-10">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF5500]">
+              THE 90-DAY PROGRAM BREAKDOWN
+            </p>
+            <h2 className="font-display mt-2 max-w-2xl text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
+              Exactly how we build and scale this together over 90 days.
+            </h2>
+
+            <div className="mt-6 space-y-4">
+              {ninetyDayBreakdown.map((phase) => (
+                <div
+                  key={phase.period}
+                  className="rounded-2xl border border-[#0A0A0A]/10 bg-white p-6 shadow-sm sm:p-7"
+                >
+                  <span className="inline-block rounded-lg bg-[#FF5500]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#FF5500]">
+                    {phase.period}
+                  </span>
+                  <h3 className="font-display mt-2.5 text-xl font-bold text-[#0A0A0A]">
+                    {phase.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#3A3A3A] sm:text-base">
+                    {phase.story}
+                  </p>
+                  <div className="mt-4 grid gap-2 border-t border-[#0A0A0A]/8 pt-4 sm:grid-cols-3">
+                    {phase.milestones.map((ms) => (
+                      <div
+                        key={ms}
+                        className="flex items-start gap-2 text-xs font-medium text-[#222222]"
+                      >
+                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF5500]" />
+                        <span>{ms}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* 9. How to Get Started (Onboarding Roadmap) */}
@@ -416,19 +533,31 @@ export default async function ServiceDetailPage({
           </div>
 
           {/* Explore Other Services */}
-          <div className="mt-8 flex flex-wrap gap-2">
-            {otherServices.map((other) => (
-              <Link
-                key={other.slug}
-                href={`/services/${other.slug}`}
-                className="rounded-xl border border-[#0A0A0A]/12 bg-white px-4 py-2 text-xs font-bold text-[#0A0A0A] hover:border-[#FF5500] hover:text-[#FF5500]"
-              >
-                {other.shortTitle} →
-              </Link>
-            ))}
+          <div className="mt-10 border-t border-[#0A0A0A]/10 pt-8 pb-14 md:pb-0">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#666666]">
+              OTHER SERVICES
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {otherServices.map((other) => (
+                <Link
+                  key={other.slug}
+                  href={`/services/${other.slug}`}
+                  className="rounded-xl border border-[#0A0A0A]/12 bg-white px-4 py-2 text-xs font-bold text-[#0A0A0A] hover:border-[#FF5500] hover:text-[#FF5500]"
+                >
+                  {other.shortTitle} →
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
+
+      <StickyMobileCta
+        label={service.shortTitle}
+        sublabel="Only 5 brands accepted / month"
+        ctaText="Work With Me"
+        href={`/book?service=${service.slug}`}
+      />
     </div>
   );
 }
