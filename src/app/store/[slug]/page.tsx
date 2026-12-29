@@ -17,6 +17,14 @@ import { SalesDoodleExplainer } from "@/components/SalesDoodleExplainer";
 import { SalesReviewsStrip } from "@/components/SalesImpactVisual";
 import { OfferFaqAccordion } from "@/components/OfferFaqAccordion";
 import { StickyMobileCta } from "@/components/StickyMobileCta";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  SITE_URL,
+  absoluteUrl,
+  breadcrumbSchema,
+  buildMetadata,
+  faqSchema,
+} from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -32,10 +40,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = getLiveProductBySlug(slug);
   if (!product) return { title: "Product | Ajirenike" };
-  return {
+  return buildMetadata({
     title: `${product.title} | Ajirenike`,
     description: product.subtitle,
-  };
+    path: `/store/${product.slug}`,
+    image: product.image,
+  });
 }
 
 export default async function ProductDetailPage({
@@ -80,6 +90,32 @@ export default async function ProductDetailPage({
 
   return (
     <main className="min-h-screen bg-[#F8F7F4] text-[#0A0A0A]">
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": isCourse ? "Course" : "Product",
+            name: product.title,
+            description: product.description,
+            image: absoluteUrl(product.image),
+            url: absoluteUrl(`/store/${product.slug}`),
+            provider: { "@id": `${SITE_URL}/#business` },
+            offers: {
+              "@type": "Offer",
+              price: product.priceNGN,
+              priceCurrency: "NGN",
+              availability: "https://schema.org/InStock",
+              url: absoluteUrl(`/store/${product.slug}`),
+            },
+          },
+          faqSchema(courseFaqs),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Courses & Playbooks", path: "/store" },
+            { name: product.title, path: `/store/${product.slug}` },
+          ]),
+        ]}
+      />
       {/* 1. THE PROMISE HERO */}
       <section className="relative overflow-hidden bg-[#0A0A0A] pb-12 pt-24 text-white sm:pb-16 sm:pt-32">
         <img

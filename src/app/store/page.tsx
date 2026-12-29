@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { StoreCatalog } from "@/components/StoreCatalog";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Courses & Playbooks | Ajirenike",
+export const metadata = buildMetadata({
+  title: "Free Marketing Playbooks and Courses | Ajirenike",
   description:
-    "Simple video courses and practical PDF playbooks by Ajirenike to help your business sell consistently.",
-};
+    "Free PDF playbooks and practical courses by Ajirenike on getting steady customers without dancing on TikTok and building a brand people love.",
+  path: "/store",
+  image: "/images/story-studio.jpg",
+});
 
 export default function StorePage() {
   return (

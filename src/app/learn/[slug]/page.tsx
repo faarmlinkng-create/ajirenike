@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { STORE_PRODUCTS } from "@/lib/products";
 import { getLiveProductBySlug } from "@/lib/store-db";
 import { CoursePlayer } from "@/components/CoursePlayer";
+import { buildMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -19,10 +20,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = getLiveProductBySlug(slug);
   if (!product) return { title: "Course Portal | Ajirenike" };
-  return {
+  return buildMetadata({
     title: `Learn: ${product.title} | Ajirenike`,
     description: product.subtitle,
-  };
+    path: `/learn/${product.slug}`,
+    noIndex: true,
+  });
 }
 
 export default async function LearnCoursePage({

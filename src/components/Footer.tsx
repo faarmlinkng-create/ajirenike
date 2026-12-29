@@ -126,6 +126,14 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
+                    href="/marketing-agency"
+                    className="transition-colors hover:text-white"
+                  >
+                    Cities (Ibadan, Lagos &amp; More)
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/book"
                     className="font-semibold text-white transition-colors hover:text-[#FF5500]"
                   >

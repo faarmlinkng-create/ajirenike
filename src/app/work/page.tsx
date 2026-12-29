@@ -3,12 +3,15 @@ import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { CASE_STUDIES } from "@/lib/content";
 import { HandwrittenNote } from "@/components/HandwrittenNote";
 import { MagneticButton } from "@/components/MagneticButton";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Work & Results | Ajirenike",
+export const metadata = buildMetadata({
+  title: "Brand Results and Case Studies | Ajirenike",
   description:
-    "Selected brands and systems built by Ajirenike: LeadDyamond (₦500M+), Adeyemi Homes (₦75M), Soya Plus, Locari & Theecittii, Chatty, and Sarah.",
-};
+    "Real brands and systems built by Ajirenike: LeadDyamond (₦500M+ in revenue), Adeyemi Homes (₦75M property sold), Soya Plus, Locari and Theecittii, Chatty and Sarah.",
+  path: "/work",
+  image: "/images/hero-city.jpg",
+});
 
 export default function WorkPage() {
   return (

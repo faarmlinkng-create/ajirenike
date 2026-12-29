@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/config";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildMetadata({
   title: "Terms of Service | Ajirenike",
   description: "Terms for using Ajirenike resources and booking sessions.",
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

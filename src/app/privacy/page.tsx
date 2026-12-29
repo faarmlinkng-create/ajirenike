@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/config";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildMetadata({
   title: "Privacy Policy | Ajirenike",
   description: "How Ajirenike collects, uses, and protects your information.",
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

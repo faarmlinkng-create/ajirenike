@@ -19,6 +19,14 @@ import {
 } from "@/components/SalesImpactVisual";
 import { OfferFaqAccordion } from "@/components/OfferFaqAccordion";
 import { StickyMobileCta } from "@/components/StickyMobileCta";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  SITE_URL,
+  absoluteUrl,
+  breadcrumbSchema,
+  buildMetadata,
+  faqSchema,
+} from "@/lib/seo";
 
 export function generateStaticParams() {
   return SERVICE_SLUGS.map((slug) => ({ slug }));
@@ -32,10 +40,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = SERVICES[slug as ServiceSlug];
   if (!service) return { title: "Service Not Found | Ajirenike" };
-  return {
-    title: `${service.title} | Ajirenike`,
-    description: service.tagline,
-  };
+  return buildMetadata({
+    title: `${service.title} in Nigeria | Ajirenike`,
+    description: `${service.tagline} ${service.summary}`.slice(0, 300),
+    path: `/services/${service.slug}`,
+    image: service.image,
+  });
 }
 
 export default async function ServiceDetailPage({
@@ -92,6 +102,27 @@ export default async function ServiceDetailPage({
 
   return (
     <div className="overflow-x-clip">
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "@id": `${absoluteUrl(`/services/${service.slug}`)}#service`,
+            name: service.title,
+            serviceType: service.shortTitle,
+            description: `${service.tagline} ${service.summary}`,
+            url: absoluteUrl(`/services/${service.slug}`),
+            image: absoluteUrl(service.image),
+            provider: { "@id": `${SITE_URL}/#business` },
+            areaServed: { "@type": "Country", name: "Nigeria" },
+          },
+          faqSchema(story.faqs),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: service.shortTitle, path: `/services/${service.slug}` },
+          ]),
+        ]}
+      />
       {/* 1. THE PROMISE HERO */}
       <section className="relative overflow-hidden bg-[#0A0A0A] pb-12 pt-24 text-white sm:pb-16 sm:pt-32">
         <img

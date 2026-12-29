@@ -4,6 +4,13 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Star } from "lucide-react";
 import { CASE_STUDIES } from "@/lib/content";
 import { MagneticButton } from "@/components/MagneticButton";
 import { SalesDoodleExplainer } from "@/components/SalesDoodleExplainer";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  SITE_URL,
+  absoluteUrl,
+  breadcrumbSchema,
+  buildMetadata,
+} from "@/lib/seo";
 
 export function generateStaticParams() {
   return CASE_STUDIES.map((study) => ({ id: study.id }));
@@ -17,10 +24,13 @@ export async function generateMetadata({
   const { id } = await params;
   const study = CASE_STUDIES.find((c) => c.id === id);
   if (!study) return { title: "Brand Story | Ajirenike" };
-  return {
-    title: `${study.brand} Story | Ajirenike`,
+  return buildMetadata({
+    title: `${study.brand} Case Study (${study.metric}) | Ajirenike`,
     description: study.headline,
-  };
+    path: `/work/${study.id}`,
+    image: study.image,
+    type: "article",
+  });
 }
 
 export default async function CaseStudyDetailPage({
@@ -39,6 +49,25 @@ export default async function CaseStudyDetailPage({
 
   return (
     <div className="overflow-x-clip">
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: `How we built ${study.brand} into ${study.metric}`,
+            description: study.headline,
+            image: absoluteUrl(study.image),
+            author: { "@id": `${SITE_URL}/#person` },
+            publisher: { "@id": `${SITE_URL}/#business` },
+            mainEntityOfPage: absoluteUrl(`/work/${study.id}`),
+          },
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Work & Results", path: "/work" },
+            { name: study.brand, path: `/work/${study.id}` },
+          ]),
+        ]}
+      />
       {/* 1. BRAND STORY HERO */}
       <section className="relative overflow-hidden bg-[#0A0A0A] pb-10 pt-24 text-white sm:pb-14 sm:pt-32">
         <img

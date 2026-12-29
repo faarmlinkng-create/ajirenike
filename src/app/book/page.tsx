@@ -1,11 +1,15 @@
 import { BookingFunnel } from "@/components/BookingFunnel";
 import { HandwrittenNote } from "@/components/HandwrittenNote";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Book a Paid Growth Audit | Ajirenike",
+// The application form has no search value of its own, so keep it out of Google.
+export const metadata = buildMetadata({
+  title: "Apply to Work With Ajirenike",
   description:
-    "2-minute application to unlock a 60-minute Paid Growth Audit with Ajirenike. Pay in Naira (Paystack) or USD (Stripe). 100% credited if we work together.",
-};
+    "A short application to work with Ajirenike on your marketing. Tell me about your business and where you want to grow.",
+  path: "/book",
+  noIndex: true,
+});
 
 export default async function BookPage({
   searchParams,

@@ -3,12 +3,21 @@ import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { MagneticButton } from "@/components/MagneticButton";
 import { CASE_STUDIES } from "@/lib/content";
 import { SalesReviewsStrip } from "@/components/SalesImpactVisual";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  SITE_URL,
+  absoluteUrl,
+  breadcrumbSchema,
+  buildMetadata,
+} from "@/lib/seo";
 
-export const metadata = {
-  title: "About Ajirenike",
+export const metadata = buildMetadata({
+  title: "About Ajirenike | Marketing Strategist & Business Builder in Nigeria",
   description:
-    "How Ajirenike went from losing everything on an early startup to helping brands generate over ₦2B+ in revenue and acquire 100,000+ customers.",
-};
+    "How Ajirenike went from losing everything on an early startup to helping brands drive over ₦2B in revenue and acquire 100,000+ customers, and why he builds marketing systems around human psychology.",
+  path: "/about",
+  image: "/images/ajirenike-portrait.jpg",
+});
 
 const BELIEFS = [
   {
@@ -33,6 +42,21 @@ export default function AboutPage() {
 
   return (
     <div className="overflow-x-clip">
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "ProfilePage",
+            url: absoluteUrl("/about"),
+            name: "About Ajirenike",
+            mainEntity: { "@id": `${SITE_URL}/#person` },
+          },
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "About", path: "/about" },
+          ]),
+        ]}
+      />
       {/* 1. AUTHORITY HERO + FRAMED PORTRAIT */}
       <section className="bg-[#0A0A0A] pb-12 pt-24 text-white sm:pb-16 sm:pt-32">
         <div className="mx-auto max-w-6xl px-6 sm:px-8">

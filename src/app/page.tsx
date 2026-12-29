@@ -19,6 +19,18 @@ import { ProofReceiptsSection } from "@/components/ProofReceiptsSection";
 import { FitFilterSection } from "@/components/FitFilterSection";
 import { FaqSection } from "@/components/FaqSection";
 import { LeadMagnetPopup } from "@/components/LeadMagnetPopup";
+import { JsonLd } from "@/components/JsonLd";
+import { HOME_FAQS } from "@/lib/home-faqs";
+import { buildMetadata, faqSchema } from "@/lib/seo";
+
+export const metadata = buildMetadata({
+  title:
+    "Ajirenike | Marketing Strategist & Growth Systems for Founders in Nigeria",
+  description:
+    "Ajirenike helps founders get more customers, keep them, and grow revenue with clear offers, paid ads, AI WhatsApp sales, and websites. Over ₦2B in client revenue driven and 100,000+ customers acquired.",
+  path: "/",
+  image: "/images/ajirenike-portrait.jpg",
+});
 
 const SERVICE_CARDS = [
   SERVICES["growth-system"],
@@ -32,6 +44,7 @@ const SERVICE_CARDS = [
 export default function HomePage() {
   return (
     <div className="overflow-x-clip">
+      <JsonLd data={faqSchema(HOME_FAQS)} />
       <LeadMagnetPopup />
 
       {/* =========================================================
