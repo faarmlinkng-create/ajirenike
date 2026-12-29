@@ -1,6 +1,6 @@
-// Supabase-ready backend store for /admin Command Center.
-// Supports CRM Leads, Strategy Bookings, Dynamic Courses/PDF Catalog,
-// Store Orders (Paystack + Bank Transfer Verification), and Traffic Analytics.
+// Permanent Supabase Postgres REST backend store for /admin Command Center.
+// Automatically uses Supabase when SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY are set,
+// with graceful fallback to in-memory data if tables are not yet initialized.
 
 import { STORE_PRODUCTS, type StoreProduct } from "./products";
 
@@ -66,121 +66,48 @@ interface InMemoryDB {
 
 const globalForDb = globalThis as unknown as { __ajirenikeDb?: InMemoryDB };
 
+function getSupabaseConfig() {
+  const rawUrl = process.env.SUPABASE_URL?.trim();
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  if (!rawUrl || !key) return null;
+  const baseUrl = rawUrl.replace(/\/rest\/v1\/?$/, "").replace(/\/$/, "");
+  return { baseUrl, key };
+}
+
+export function isSupabaseConfigured(): boolean {
+  return Boolean(getSupabaseConfig());
+}
+
+async function sbRequest(
+  path: string,
+  options: RequestInit = {}
+): Promise<Response | null> {
+  const cfg = getSupabaseConfig();
+  if (!cfg) return null;
+  try {
+    const res = await fetch(`${cfg.baseUrl}/rest/v1/${path}`, {
+      ...options,
+      headers: {
+        apikey: cfg.key,
+        Authorization: `Bearer ${cfg.key}`,
+        "Content-Type": "application/json",
+        ...(options.headers || {}),
+      },
+      cache: "no-store",
+    });
+    return res;
+  } catch {
+    return null;
+  }
+}
+
 function createSeedDb(): InMemoryDB {
   return {
     products: STORE_PRODUCTS.map((p) => ({ ...p })),
-    leads: [
-      {
-        id: "APP-DEMO01",
-        fullName: "Chidi Okafor",
-        email: "chidi@velvetglow.ng",
-        whatsapp: "+2348031122334",
-        businessName: "Velvet Glow Skincare",
-        type: "qualified_application",
-        status: "Qualified",
-        source: "Instagram (@Ajirenikebabatope)",
-        budget: "₦1,500,000 / month",
-        serviceInterest: "The Eight-Figure System",
-        notes: "Strong product, losing late-night WhatsApp DMs.",
-        createdAt: new Date(Date.now() - 1000 * 60 * 90).toISOString(),
-      },
-      {
-        id: "GUIDE-DEMO02",
-        fullName: "Amina Bello",
-        email: "amina@lagosliving.co",
-        whatsapp: "+2348094455667",
-        businessName: "Lagos Living Decor",
-        type: "lead_magnet",
-        status: "New",
-        source: "Instagram (@Ajirenikebabatope)",
-        serviceInterest: "1,000 Customers PDF Guide",
-        notes: "Downloaded from homepage pop-up.",
-        createdAt: new Date(Date.now() - 1000 * 60 * 240).toISOString(),
-      },
-      {
-        id: "APP-DEMO03",
-        fullName: "David Mensah",
-        email: "david@primeestates.uk",
-        whatsapp: "+447700900123",
-        businessName: "Prime Estates London",
-        type: "qualified_application",
-        status: "Paid",
-        source: "Direct / Referral",
-        budget: "$2,500 / month",
-        serviceInterest: "Paid Ad Setup & Scaling",
-        notes: "Booked 90-Day Strategy Session.",
-        createdAt: new Date(Date.now() - 1000 * 60 * 60 * 14).toISOString(),
-      },
-    ],
-    bookings: [
-      {
-        id: "BK-1001",
-        clientName: "David Mensah",
-        businessName: "Prime Estates London",
-        email: "david@primeestates.uk",
-        whatsapp: "+447700900123",
-        service: "90-Day Growth Strategy Session",
-        date: "2027-01-04",
-        time: "14:00 WAT",
-        amount: "$35",
-        paymentStatus: "Paid",
-        status: "Confirmed",
-        notes: "Focus on Meta & Google Search ads for diaspora buyers.",
-      },
-      {
-        id: "BK-1002",
-        clientName: "Chidi Okafor",
-        businessName: "Velvet Glow Skincare",
-        email: "chidi@velvetglow.ng",
-        whatsapp: "+2348031122334",
-        service: "90-Day Growth Strategy Session",
-        date: "2027-01-06",
-        time: "11:00 WAT",
-        amount: "₦50,000",
-        paymentStatus: "Pending",
-        status: "Confirmed",
-        notes: "Interested in 8FS + AI WhatsApp assistant.",
-      },
-    ],
-    orders: [
-      {
-        id: "ORD-8001",
-        buyerName: "Tunde Adeyemi",
-        email: "tunde@freshmart.ng",
-        whatsapp: "+2348023344556",
-        productSlug: "psychology-of-selling",
-        productTitle: "The Psychology of Selling Online",
-        productType: "video-course",
-        amount: "₦45,000",
-        paymentMethod: "Paystack / Card",
-        status: "Paid",
-        createdAt: new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString(),
-      },
-      {
-        id: "ORD-8002",
-        buyerName: "Grace Eze",
-        email: "grace@glowcraft.ng",
-        whatsapp: "+2348189988776",
-        productSlug: "brand-people-love-playbook",
-        productTitle: "How to Build a Brand People Love",
-        productType: "pdf-playbook",
-        amount: "₦15,000",
-        paymentMethod: "Bank Transfer",
-        transferRef: "GTB-TRF-992841",
-        status: "Pending Verification",
-        createdAt: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(),
-      },
-    ],
-    traffic: [
-      { path: "/", source: "Instagram", device: "Mobile", timestamp: new Date().toISOString() },
-      { path: "/", source: "Instagram", device: "Mobile", timestamp: new Date().toISOString() },
-      { path: "/store", source: "Instagram", device: "Mobile", timestamp: new Date().toISOString() },
-      { path: "/book", source: "Instagram", device: "Mobile", timestamp: new Date().toISOString() },
-      { path: "/services/growth-system", source: "Google", device: "Desktop", timestamp: new Date().toISOString() },
-      { path: "/services/ad-setup", source: "WhatsApp", device: "Mobile", timestamp: new Date().toISOString() },
-      { path: "/", source: "Direct", device: "Desktop", timestamp: new Date().toISOString() },
-      { path: "/store/psychology-of-selling", source: "Instagram", device: "Mobile", timestamp: new Date().toISOString() },
-    ],
+    leads: [],
+    bookings: [],
+    orders: [],
+    traffic: [],
   };
 }
 
@@ -191,6 +118,101 @@ export function getAdminDb(): InMemoryDB {
   return globalForDb.__ajirenikeDb;
 }
 
+// ==========================================
+// LIVE READS (Supabase-first, fallback local)
+// ==========================================
+export async function fetchAllLeads(): Promise<AdminLead[]> {
+  const res = await sbRequest("leads?select=*&order=created_at.desc&limit=200");
+  if (res && res.ok) {
+    const rows = (await res.json()) as Array<Record<string, string>>;
+    return rows.map((r) => ({
+      id: r.id,
+      fullName: r.full_name,
+      email: r.email,
+      whatsapp: r.whatsapp,
+      businessName: r.business_name || undefined,
+      type: (r.type as AdminLead["type"]) || "lead_magnet",
+      status: (r.status as AdminLead["status"]) || "New",
+      source: r.source || "Website",
+      budget: r.budget || undefined,
+      serviceInterest: r.service_interest || undefined,
+      notes: r.notes || undefined,
+      createdAt: r.created_at,
+    }));
+  }
+  return getAdminDb().leads;
+}
+
+export async function fetchAllBookings(): Promise<AdminBooking[]> {
+  const res = await sbRequest("bookings?select=*&order=created_at.desc&limit=100");
+  if (res && res.ok) {
+    const rows = (await res.json()) as Array<Record<string, string>>;
+    return rows.map((r) => ({
+      id: r.id,
+      clientName: r.client_name,
+      businessName: r.business_name,
+      email: r.email,
+      whatsapp: r.whatsapp,
+      service: r.service,
+      date: r.date,
+      time: r.time,
+      amount: r.amount,
+      paymentStatus: (r.payment_status as AdminBooking["paymentStatus"]) || "Pending",
+      status: (r.status as AdminBooking["status"]) || "Confirmed",
+      notes: r.notes || undefined,
+    }));
+  }
+  return getAdminDb().bookings;
+}
+
+export async function fetchAllOrders(): Promise<AdminOrder[]> {
+  const res = await sbRequest("orders?select=*&order=created_at.desc&limit=200");
+  if (res && res.ok) {
+    const rows = (await res.json()) as Array<Record<string, string>>;
+    return rows.map((r) => ({
+      id: r.id,
+      buyerName: r.buyer_name,
+      email: r.email,
+      whatsapp: r.whatsapp,
+      productSlug: r.product_slug,
+      productTitle: r.product_title,
+      productType: (r.product_type as AdminOrder["productType"]) || "pdf-playbook",
+      amount: r.amount,
+      paymentMethod:
+        (r.payment_method as AdminOrder["paymentMethod"]) || "Bank Transfer",
+      transferRef: r.transfer_ref || undefined,
+      status: (r.status as AdminOrder["status"]) || "Paid",
+      createdAt: r.created_at,
+    }));
+  }
+  return getAdminDb().orders;
+}
+
+export async function fetchAllTraffic(): Promise<TrafficEvent[]> {
+  const res = await sbRequest("traffic?select=*&order=timestamp.desc&limit=500");
+  if (res && res.ok) {
+    const rows = (await res.json()) as Array<Record<string, string>>;
+    return rows.map((r) => ({
+      path: r.path,
+      source: r.source,
+      device: r.device === "Desktop" ? "Desktop" : "Mobile",
+      timestamp: r.timestamp,
+    }));
+  }
+  return getAdminDb().traffic;
+}
+
+export async function fetchAllProducts(): Promise<StoreProduct[]> {
+  const res = await sbRequest("products?select=data&order=updated_at.desc");
+  if (res && res.ok) {
+    const rows = (await res.json()) as Array<{ data: StoreProduct }>;
+    if (rows.length > 0) {
+      return rows.map((r) => r.data);
+    }
+  }
+  return getAdminDb().products;
+}
+
 export function getLiveProducts(): StoreProduct[] {
   return getAdminDb().products;
 }
@@ -199,20 +221,141 @@ export function getLiveProductBySlug(slug: string): StoreProduct | undefined {
   return getAdminDb().products.find((p) => p.slug === slug);
 }
 
+export async function fetchLiveProductBySlug(
+  slug: string
+): Promise<StoreProduct | undefined> {
+  const all = await fetchAllProducts();
+  return all.find((p) => p.slug === slug);
+}
+
+// ==========================================
+// LIVE WRITES (Supabase + local sync)
+// ==========================================
 export function addLeadToDb(lead: AdminLead) {
-  const db = getAdminDb();
-  db.leads.unshift(lead);
+  getAdminDb().leads.unshift(lead);
+  void sbRequest("leads", {
+    method: "POST",
+    headers: { Prefer: "return=minimal" },
+    body: JSON.stringify({
+      id: lead.id,
+      full_name: lead.fullName,
+      email: lead.email,
+      whatsapp: lead.whatsapp,
+      business_name: lead.businessName || null,
+      type: lead.type,
+      status: lead.status,
+      source: lead.source,
+      budget: lead.budget || null,
+      service_interest: lead.serviceInterest || null,
+      notes: lead.notes || null,
+      created_at: lead.createdAt,
+    }),
+  });
 }
 
 export function addOrderToDb(order: AdminOrder) {
-  const db = getAdminDb();
-  db.orders.unshift(order);
+  getAdminDb().orders.unshift(order);
+  void sbRequest("orders", {
+    method: "POST",
+    headers: { Prefer: "return=minimal" },
+    body: JSON.stringify({
+      id: order.id,
+      buyer_name: order.buyerName,
+      email: order.email,
+      whatsapp: order.whatsapp,
+      product_slug: order.productSlug,
+      product_title: order.productTitle,
+      product_type: order.productType,
+      amount: order.amount,
+      payment_method: order.paymentMethod,
+      transfer_ref: order.transferRef || null,
+      status: order.status,
+      created_at: order.createdAt,
+    }),
+  });
 }
 
 export function addTrafficEventToDb(ev: TrafficEvent) {
   const db = getAdminDb();
   db.traffic.unshift(ev);
-  if (db.traffic.length > 500) {
-    db.traffic = db.traffic.slice(0, 500);
+  if (db.traffic.length > 500) db.traffic = db.traffic.slice(0, 500);
+
+  void sbRequest("traffic", {
+    method: "POST",
+    headers: { Prefer: "return=minimal" },
+    body: JSON.stringify({
+      path: ev.path,
+      source: ev.source,
+      device: ev.device,
+      timestamp: ev.timestamp,
+    }),
+  });
+}
+
+export async function saveProductToDb(product: StoreProduct) {
+  const db = getAdminDb();
+  const idx = db.products.findIndex((p) => p.slug === product.slug);
+  if (idx >= 0) db.products[idx] = product;
+  else db.products.unshift(product);
+
+  await sbRequest("products", {
+    method: "POST",
+    headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+    body: JSON.stringify({
+      slug: product.slug,
+      data: product,
+      updated_at: new Date().toISOString(),
+    }),
+  });
+}
+
+export async function updateRecordInDb(
+  entity: "lead" | "booking" | "order",
+  id: string,
+  updates: Record<string, string | undefined>
+) {
+  const table =
+    entity === "lead" ? "leads" : entity === "booking" ? "bookings" : "orders";
+  const db = getAdminDb();
+  if (entity === "lead") {
+    const t = db.leads.find((l) => l.id === id);
+    if (t && updates.status) t.status = updates.status as AdminLead["status"];
+    if (t && updates.notes !== undefined) t.notes = updates.notes;
+  } else if (entity === "booking") {
+    const t = db.bookings.find((b) => b.id === id);
+    if (t && updates.status) t.status = updates.status as AdminBooking["status"];
+    if (t && updates.notes !== undefined) t.notes = updates.notes;
+  } else if (entity === "order") {
+    const t = db.orders.find((o) => o.id === id);
+    if (t && updates.status) t.status = updates.status as AdminOrder["status"];
+  }
+
+  await sbRequest(`${table}?id=eq.${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    headers: { Prefer: "return=minimal" },
+    body: JSON.stringify(updates),
+  });
+}
+
+export async function deleteRecordInDb(
+  entity: "lead" | "booking" | "product",
+  id: string
+) {
+  const db = getAdminDb();
+  if (entity === "lead") {
+    db.leads = db.leads.filter((l) => l.id !== id);
+    await sbRequest(`leads?id=eq.${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    });
+  } else if (entity === "booking") {
+    db.bookings = db.bookings.filter((b) => b.id !== id);
+    await sbRequest(`bookings?id=eq.${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    });
+  } else if (entity === "product") {
+    db.products = db.products.filter((p) => p.slug !== id);
+    await sbRequest(`products?slug=eq.${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    });
   }
 }

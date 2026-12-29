@@ -1,5 +1,15 @@
 import { NextResponse } from "next/server";
-import { getAdminDb } from "@/lib/store-db";
+import {
+  deleteRecordInDb,
+  fetchAllBookings,
+  fetchAllLeads,
+  fetchAllOrders,
+  fetchAllProducts,
+  fetchAllTraffic,
+  isSupabaseConfigured,
+  saveProductToDb,
+  updateRecordInDb,
+} from "@/lib/store-db";
 import type { ProductType, StoreProduct } from "@/lib/products";
 
 const ADMIN_PASS = process.env.ADMIN_PASSWORD || "ajirenike2026";
@@ -17,13 +27,19 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const db = getAdminDb();
+  const [leads, bookings, orders, products, traffic] = await Promise.all([
+    fetchAllLeads(),
+    fetchAllBookings(),
+    fetchAllOrders(),
+    fetchAllProducts(),
+    fetchAllTraffic(),
+  ]);
 
   const sourceCounts: Record<string, number> = {};
   const pageCounts: Record<string, number> = {};
   let mobileCount = 0;
 
-  db.traffic.forEach((ev) => {
+  traffic.forEach((ev) => {
     sourceCounts[ev.source] = (sourceCounts[ev.source] || 0) + 1;
     pageCounts[ev.path] = (pageCounts[ev.path] || 0) + 1;
     if (ev.device === "Mobile") mobileCount += 1;
@@ -39,26 +55,23 @@ export async function GET(req: Request) {
     .slice(0, 6);
 
   return NextResponse.json({
-    leads: db.leads,
-    bookings: db.bookings,
-    orders: db.orders,
-    products: db.products,
+    leads,
+    bookings,
+    orders,
+    products,
     analytics: {
-      totalVisits: db.traffic.length,
+      totalVisits: traffic.length,
       mobilePercent:
-        db.traffic.length > 0
-          ? Math.round((mobileCount / db.traffic.length) * 100)
-          : 0,
+        traffic.length > 0 ? Math.round((mobileCount / traffic.length) * 100) : 0,
       topSources,
       topPages,
     },
-    databaseMode: process.env.SUPABASE_URL
-      ? "Supabase Connected"
-      : "Live Preview Mode (Ready for Supabase)",
+    databaseMode: isSupabaseConfigured()
+      ? "Supabase Postgres Connected"
+      : "Local Preview Mode",
   });
 }
 
-// Create a brand-new Video Course or PDF Playbook from /admin
 export async function POST(req: Request) {
   if (!isAuthorized(req)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -76,23 +89,28 @@ export async function POST(req: Request) {
   };
 
   if (!body.title?.trim()) {
-    return NextResponse.json({ error: "Course/Product title is required." }, { status: 400 });
+    return NextResponse.json(
+      { error: "Course/Product title is required." },
+      { status: 400 }
+    );
   }
 
-  const slug = body.title
+  const existing = await fetchAllProducts();
+  const baseSlug = body.title
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-  const db = getAdminDb();
+  const slug = existing.some((p) => p.slug === baseSlug)
+    ? `${baseSlug}-${Date.now().toString(36).slice(-3)}`
+    : baseSlug;
+
   const isCourse = body.type === "video-course";
   const downloadUrl =
     body.downloadUrl?.trim() || "/guides/How-to-Build-a-Brand-People-Love.pdf";
 
   const newProduct: StoreProduct = {
-    slug: db.products.some((p) => p.slug === slug)
-      ? `${slug}-${Date.now().toString(36).slice(-3)}`
-      : slug,
+    slug,
     type: body.type,
     badge: isCourse
       ? "VIDEO COURSE · ONLINE + DOWNLOADABLE"
@@ -104,9 +122,11 @@ export async function POST(req: Request) {
     description:
       body.subtitle?.trim() ||
       "Step-by-step training designed for founders ready to grow with clarity.",
-    image: isCourse ? "/images/service-growth.jpg" : "/images/service-campaigns.jpg",
-    priceNGN: Number(body.priceNGN) || 25000,
-    priceUSD: Number(body.priceUSD) || 20,
+    image: isCourse
+      ? "/images/service-growth.jpg"
+      : "/images/service-campaigns.jpg",
+    priceNGN: Number(body.priceNGN) || 0,
+    priceUSD: Number(body.priceUSD) || 0,
     paystackUrl: body.paystackUrl?.trim() || undefined,
     downloadUrl,
     highlights: isCourse
@@ -117,7 +137,6 @@ export async function POST(req: Request) {
         ]
       : [
           "Instant PDF download (phone & laptop friendly)",
-          "Automatically delivered to your email",
           "Step-by-step templates you can apply today",
         ],
     whoItIsFor: [
@@ -169,7 +188,7 @@ export async function POST(req: Request) {
         }),
   };
 
-  db.products.unshift(newProduct);
+  await saveProductToDb(newProduct);
   return NextResponse.json({ ok: true, product: newProduct });
 }
 
@@ -190,41 +209,36 @@ export async function PATCH(req: Request) {
     title?: string;
   };
 
-  const db = getAdminDb();
-
-  if (body.entity === "lead") {
-    const target = db.leads.find((l) => l.id === body.id);
-    if (!target) return NextResponse.json({ error: "Lead not found" }, { status: 404 });
-    if (body.status) target.status = body.status as typeof target.status;
-    if (body.notes !== undefined) target.notes = body.notes;
-    return NextResponse.json({ ok: true, lead: target });
-  }
-
-  if (body.entity === "booking") {
-    const target = db.bookings.find((b) => b.id === body.id);
-    if (!target) return NextResponse.json({ error: "Booking not found" }, { status: 404 });
-    if (body.status) target.status = body.status as typeof target.status;
-    if (body.notes !== undefined) target.notes = body.notes;
-    return NextResponse.json({ ok: true, booking: target });
+  if (body.entity === "lead" || body.entity === "booking") {
+    await updateRecordInDb(body.entity, body.id, {
+      ...(body.status ? { status: body.status } : {}),
+      ...(body.notes !== undefined ? { notes: body.notes } : {}),
+    });
+    return NextResponse.json({ ok: true });
   }
 
   if (body.entity === "order") {
-    const target = db.orders.find((o) => o.id === body.id);
-    if (!target) return NextResponse.json({ error: "Order not found" }, { status: 404 });
-    target.status = (body.status as typeof target.status) || "Paid";
+    const newStatus = body.status || "Paid";
+    await updateRecordInDb("order", body.id, { status: newStatus });
 
-    // When approving a Bank Transfer, automatically email the buyer their access link via Brevo!
-    if (target.status === "Paid") {
+    if (newStatus === "Paid") {
+      const orders = await fetchAllOrders();
+      const target = orders.find((o) => o.id === body.id);
+      const products = await fetchAllProducts();
+      const product = target
+        ? products.find((p) => p.slug === target.productSlug)
+        : undefined;
+
       const apiKey = process.env.BREVO_API_KEY?.trim();
       const senderEmail =
         process.env.BREVO_SENDER_EMAIL?.trim() || "bajirenike@gmail.com";
-      const product = db.products.find((p) => p.slug === target.productSlug);
-      const accessLink =
-        target.productType === "video-course"
-          ? `${SITE_URL}/learn/${target.productSlug}`
-          : `${SITE_URL}${product?.downloadUrl || "/guides/How-to-Build-a-Brand-People-Love.pdf"}`;
 
-      if (apiKey) {
+      if (apiKey && target) {
+        const accessLink =
+          target.productType === "video-course"
+            ? `${SITE_URL}/learn/${target.productSlug}`
+            : `${SITE_URL}${product?.downloadUrl || "/guides/How-to-Build-a-Brand-People-Love.pdf"}`;
+
         await fetch("https://api.brevo.com/v3/smtp/email", {
           method: "POST",
           headers: {
@@ -255,18 +269,27 @@ export async function PATCH(req: Request) {
       }
     }
 
-    return NextResponse.json({ ok: true, order: target });
+    return NextResponse.json({ ok: true });
   }
 
   if (body.entity === "product") {
-    const target = db.products.find((p) => p.slug === body.id);
-    if (!target) return NextResponse.json({ error: "Product not found" }, { status: 404 });
-    if (body.title !== undefined) target.title = body.title;
-    if (body.priceNGN !== undefined) target.priceNGN = Number(body.priceNGN);
-    if (body.priceUSD !== undefined) target.priceUSD = Number(body.priceUSD);
-    if (body.paystackUrl !== undefined) target.paystackUrl = body.paystackUrl || undefined;
-    if (body.downloadUrl !== undefined) target.downloadUrl = body.downloadUrl;
-    return NextResponse.json({ ok: true, product: target });
+    const products = await fetchAllProducts();
+    const target = products.find((p) => p.slug === body.id);
+    if (!target) {
+      return NextResponse.json({ error: "Product not found" }, { status: 404 });
+    }
+    const updated: StoreProduct = {
+      ...target,
+      ...(body.title !== undefined ? { title: body.title } : {}),
+      ...(body.priceNGN !== undefined ? { priceNGN: Number(body.priceNGN) } : {}),
+      ...(body.priceUSD !== undefined ? { priceUSD: Number(body.priceUSD) } : {}),
+      ...(body.paystackUrl !== undefined
+        ? { paystackUrl: body.paystackUrl || undefined }
+        : {}),
+      ...(body.downloadUrl !== undefined ? { downloadUrl: body.downloadUrl } : {}),
+    };
+    await saveProductToDb(updated);
+    return NextResponse.json({ ok: true, product: updated });
   }
 
   return NextResponse.json({ error: "Invalid entity" }, { status: 400 });
@@ -278,23 +301,15 @@ export async function DELETE(req: Request) {
   }
 
   const { searchParams } = new URL(req.url);
-  const entity = searchParams.get("entity");
+  const entity = searchParams.get("entity") as
+    | "lead"
+    | "booking"
+    | "product"
+    | null;
   const id = searchParams.get("id");
 
-  const db = getAdminDb();
-
-  if (entity === "lead" && id) {
-    db.leads = db.leads.filter((l) => l.id !== id);
-    return NextResponse.json({ ok: true });
-  }
-
-  if (entity === "booking" && id) {
-    db.bookings = db.bookings.filter((b) => b.id !== id);
-    return NextResponse.json({ ok: true });
-  }
-
-  if (entity === "product" && id) {
-    db.products = db.products.filter((p) => p.slug !== id);
+  if (entity && id) {
+    await deleteRecordInDb(entity, id);
     return NextResponse.json({ ok: true });
   }
 

@@ -19,13 +19,16 @@ export const SITE_CONFIG = {
   calComLink:
     process.env.NEXT_PUBLIC_CALCOM_LINK ||
     "https://cal.com/bajirenike/growth-audit",
+  paystackStrategyLink:
+    process.env.NEXT_PUBLIC_PAYSTACK_STRATEGY_LINK ||
+    "https://paystack.shop/pay/o25lv2kzuv",
   socials: {
     instagram: "https://instagram.com/Ajirenikebabatope",
   },
   bankTransfer: {
-    bankName: "GTBank / Providus (Update in Admin)",
-    accountName: "Ajirenike Marketing",
-    accountNumber: "0123456789",
+    bankName: "Kuda",
+    accountName: "Ajirenike Babatope",
+    accountNumber: "1101763933",
   },
 } as const;
 

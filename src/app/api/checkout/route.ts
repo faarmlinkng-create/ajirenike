@@ -60,7 +60,17 @@ export async function POST(req: Request) {
       }
     }
 
-    // Preview / Sandbox confirmation when live keys are not yet connected
+    // Live Paystack Payment Page link (when PAYSTACK_SECRET_KEY is not set)
+    if (currency === "NGN" && SITE_CONFIG.paystackStrategyLink) {
+      return NextResponse.json({
+        mode: "live",
+        provider: "paystack",
+        checkoutUrl: SITE_CONFIG.paystackStrategyLink,
+        reference: `${body.applicationId}-${Date.now()}`,
+      });
+    }
+
+    // Preview / Sandbox confirmation when live USD keys are not yet connected
     return NextResponse.json({
       mode: "preview",
       provider: currency === "NGN" ? "paystack" : "stripe",
