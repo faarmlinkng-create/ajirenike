@@ -1,16 +1,21 @@
 import { NextResponse } from "next/server";
 import {
   deleteRecordInDb,
+  deleteReelFromDb,
   fetchAllBookings,
+  fetchAllCampaigns,
   fetchAllLeads,
   fetchAllOrders,
   fetchAllProducts,
+  fetchAllReels,
   fetchAllTraffic,
   isSupabaseConfigured,
   saveProductToDb,
+  saveReelToDb,
   updateRecordInDb,
 } from "@/lib/store-db";
 import type { ProductType, StoreProduct } from "@/lib/products";
+import type { InstagramReel } from "@/lib/reels";
 
 const ADMIN_PASS = process.env.ADMIN_PASSWORD || "ajirenike2026";
 const SITE_URL =
@@ -27,22 +32,67 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const [leads, bookings, orders, products, traffic] = await Promise.all([
-    fetchAllLeads(),
-    fetchAllBookings(),
-    fetchAllOrders(),
-    fetchAllProducts(),
-    fetchAllTraffic(),
-  ]);
+  const [leads, bookings, orders, products, reels, campaigns, traffic] =
+    await Promise.all([
+      fetchAllLeads(),
+      fetchAllBookings(),
+      fetchAllOrders(),
+      fetchAllProducts(),
+      fetchAllReels(),
+      fetchAllCampaigns(),
+      fetchAllTraffic(),
+    ]);
 
   const sourceCounts: Record<string, number> = {};
   const pageCounts: Record<string, number> = {};
+  const clickLabelCounts: Record<string, { label: string; path: string; count: number }> = {};
+  const heatGrid = Array.from({ length: 5 }, () => [0, 0, 0]); // 5 vertical bands x 3 horizontal zones
+  const hourlyCounts = Array.from({ length: 24 }, () => 0);
+
+  let pageViews = 0;
   let mobileCount = 0;
+  let totalClicks = 0;
+  let scroll50Count = 0;
+  let scroll90Count = 0;
 
   traffic.forEach((ev) => {
+    if (ev.path.startsWith("__click::")) {
+      const parts = ev.path.split("::");
+      const clickPath = parts[1] || "/";
+      const label = parts[2] || "CTA Button";
+      const xPct = Number(parts[3]) || 50;
+      const yPct = Number(parts[4]) || 50;
+      const key = `${clickPath}::${label}`;
+      if (!clickLabelCounts[key]) {
+        clickLabelCounts[key] = { label, path: clickPath, count: 0 };
+      }
+      clickLabelCounts[key].count += 1;
+      totalClicks += 1;
+
+      const row = Math.min(4, Math.max(0, Math.floor(yPct / 20)));
+      const col = Math.min(2, Math.max(0, Math.floor(xPct / 33.4)));
+      heatGrid[row][col] += 1;
+      return;
+    }
+
+    if (ev.path.startsWith("__scroll::")) {
+      const depth = Number(ev.path.split("::")[2]) || 0;
+      if (depth >= 90) scroll90Count += 1;
+      else if (depth >= 50) scroll50Count += 1;
+      return;
+    }
+
+    pageViews += 1;
     sourceCounts[ev.source] = (sourceCounts[ev.source] || 0) + 1;
     pageCounts[ev.path] = (pageCounts[ev.path] || 0) + 1;
     if (ev.device === "Mobile") mobileCount += 1;
+
+    const dt = new Date(ev.timestamp);
+    if (!Number.isNaN(dt.getTime())) {
+      // Shift UTC to WAT (UTC+1 Nigeria)
+      const watHour = (dt.getUTCHours() + 1) % 24;
+      hourlyCounts[watHour] += 1;
+    }
   });
 
   const topSources = Object.entries(sourceCounts)
@@ -52,19 +102,56 @@ export async function GET(req: Request) {
   const topPages = Object.entries(pageCounts)
     .map(([path, count]) => ({ path, count }))
     .sort((a, b) => b.count - a.count)
-    .slice(0, 6);
+    .slice(0, 8);
+
+  const topClickedButtons = Object.values(clickLabelCounts)
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 8);
+
+  const qualifiedCount = leads.filter(
+    (l) => l.type === "qualified_application" || l.status === "Qualified"
+  ).length;
+  const paidCount =
+    orders.filter((o) => o.status === "Paid").length +
+    bookings.filter((b) => b.paymentStatus === "Paid").length;
 
   return NextResponse.json({
     leads,
     bookings,
     orders,
     products,
+    reels,
+    campaigns,
     analytics: {
-      totalVisits: traffic.length,
+      totalVisits: pageViews,
       mobilePercent:
-        traffic.length > 0 ? Math.round((mobileCount / traffic.length) * 100) : 0,
+        pageViews > 0 ? Math.round((mobileCount / pageViews) * 100) : 0,
       topSources,
       topPages,
+      heatmap: {
+        totalClicks,
+        topClickedButtons,
+        heatGrid,
+        scroll50Percent:
+          pageViews > 0
+            ? Math.min(100, Math.round((scroll50Count / pageViews) * 100))
+            : 0,
+        scroll90Percent:
+          pageViews > 0
+            ? Math.min(100, Math.round((scroll90Count / pageViews) * 100))
+            : 0,
+        hourlyCounts,
+      },
+      funnel: {
+        visits: pageViews,
+        leads: leads.length,
+        qualified: qualifiedCount,
+        paid: paidCount,
+        leadConversionRate:
+          pageViews > 0
+            ? Number(((leads.length / pageViews) * 100).toFixed(1))
+            : 0,
+      },
     },
     databaseMode: isSupabaseConfigured()
       ? "Supabase Postgres Connected"
@@ -78,15 +165,45 @@ export async function POST(req: Request) {
   }
 
   const body = (await req.json()) as {
+    entity?: "product" | "reel";
     title: string;
-    subtitle: string;
-    type: ProductType;
-    priceNGN: number;
-    priceUSD: number;
+    subtitle?: string;
+    type?: ProductType;
+    priceNGN?: number;
+    priceUSD?: number;
     paystackUrl?: string;
     downloadUrl?: string;
     videoUrl?: string;
+    // Reel fields
+    category?: string;
+    instagramUrl?: string;
+    takeaway?: string;
+    thumbnail?: string;
+    duration?: string;
   };
+
+  if (body.entity === "reel") {
+    if (!body.title?.trim() || !body.instagramUrl?.trim()) {
+      return NextResponse.json(
+        { error: "Reel title and Instagram URL are required." },
+        { status: 400 }
+      );
+    }
+    const newReel: InstagramReel = {
+      id: `reel-${Date.now().toString(36)}`,
+      title: body.title.trim(),
+      category: body.category?.trim() || "Marketing Psychology",
+      instagramUrl: body.instagramUrl.trim(),
+      takeaway:
+        body.takeaway?.trim() ||
+        "Watch this breakdown on Instagram @Ajirenikebabatope to see how buyer psychology drives consistent sales.",
+      thumbnail: body.thumbnail?.trim() || "/images/ajirenike-portrait.jpg",
+      duration: body.duration?.trim() || "1:00",
+      createdAt: new Date().toISOString(),
+    };
+    await saveReelToDb(newReel);
+    return NextResponse.json({ ok: true, reel: newReel });
+  }
 
   if (!body.title?.trim()) {
     return NextResponse.json(
@@ -111,7 +228,7 @@ export async function POST(req: Request) {
 
   const newProduct: StoreProduct = {
     slug,
-    type: body.type,
+    type: body.type || "video-course",
     badge: isCourse
       ? "VIDEO COURSE · ONLINE + DOWNLOADABLE"
       : "PDF PLAYBOOK · INSTANT DOWNLOAD",
@@ -305,10 +422,16 @@ export async function DELETE(req: Request) {
     | "lead"
     | "booking"
     | "product"
+    | "reel"
     | null;
   const id = searchParams.get("id");
 
-  if (entity && id) {
+  if (entity === "reel" && id) {
+    await deleteReelFromDb(id);
+    return NextResponse.json({ ok: true });
+  }
+
+  if (entity && entity !== "reel" && id) {
     await deleteRecordInDb(entity, id);
     return NextResponse.json({ ok: true });
   }

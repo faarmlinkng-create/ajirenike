@@ -3,6 +3,15 @@
 // with graceful fallback to in-memory data if tables are not yet initialized.
 
 import { STORE_PRODUCTS, type StoreProduct } from "./products";
+import { DEFAULT_INSTAGRAM_REELS, type InstagramReel } from "./reels";
+
+export interface EmailCampaignLog {
+  id: string;
+  subject: string;
+  audience: string;
+  recipientCount: number;
+  sentAt: string;
+}
 
 export interface AdminLead {
   id: string;
@@ -61,6 +70,8 @@ interface InMemoryDB {
   bookings: AdminBooking[];
   orders: AdminOrder[];
   products: StoreProduct[];
+  reels: InstagramReel[];
+  campaigns: EmailCampaignLog[];
   traffic: TrafficEvent[];
 }
 
@@ -104,6 +115,8 @@ async function sbRequest(
 function createSeedDb(): InMemoryDB {
   return {
     products: STORE_PRODUCTS.map((p) => ({ ...p })),
+    reels: DEFAULT_INSTAGRAM_REELS.map((r) => ({ ...r })),
+    campaigns: [],
     leads: [],
     bookings: [],
     orders: [],
@@ -189,7 +202,7 @@ export async function fetchAllOrders(): Promise<AdminOrder[]> {
 }
 
 export async function fetchAllTraffic(): Promise<TrafficEvent[]> {
-  const res = await sbRequest("traffic?select=*&order=timestamp.desc&limit=500");
+  const res = await sbRequest("traffic?select=*&order=timestamp.desc&limit=1000");
   if (res && res.ok) {
     const rows = (await res.json()) as Array<Record<string, string>>;
     return rows.map((r) => ({
@@ -203,14 +216,86 @@ export async function fetchAllTraffic(): Promise<TrafficEvent[]> {
 }
 
 export async function fetchAllProducts(): Promise<StoreProduct[]> {
-  const res = await sbRequest("products?select=data&order=updated_at.desc");
+  const res = await sbRequest("products?select=slug,data&order=updated_at.desc");
   if (res && res.ok) {
-    const rows = (await res.json()) as Array<{ data: StoreProduct }>;
-    if (rows.length > 0) {
-      return rows.map((r) => r.data);
+    const rows = (await res.json()) as Array<{ slug: string; data: StoreProduct }>;
+    const realProducts = rows
+      .filter((r) => !r.slug.startsWith("__"))
+      .map((r) => r.data);
+    if (realProducts.length > 0) {
+      return realProducts;
     }
   }
   return getAdminDb().products;
+}
+
+export async function fetchAllReels(): Promise<InstagramReel[]> {
+  const res = await sbRequest("products?select=slug,data&order=updated_at.desc");
+  if (res && res.ok) {
+    const rows = (await res.json()) as Array<{
+      slug: string;
+      data: InstagramReel;
+    }>;
+    const savedReels = rows
+      .filter((r) => r.slug.startsWith("__reel__"))
+      .map((r) => r.data);
+    if (savedReels.length > 0) {
+      return savedReels;
+    }
+  }
+  return getAdminDb().reels;
+}
+
+export async function saveReelToDb(reel: InstagramReel) {
+  const db = getAdminDb();
+  const idx = db.reels.findIndex((r) => r.id === reel.id);
+  if (idx >= 0) db.reels[idx] = reel;
+  else db.reels.unshift(reel);
+
+  await sbRequest("products", {
+    method: "POST",
+    headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+    body: JSON.stringify({
+      slug: `__reel__${reel.id}`,
+      data: reel,
+      updated_at: new Date().toISOString(),
+    }),
+  });
+}
+
+export async function deleteReelFromDb(id: string) {
+  const db = getAdminDb();
+  db.reels = db.reels.filter((r) => r.id !== id);
+  await sbRequest(`products?slug=eq.${encodeURIComponent(`__reel__${id}`)}`, {
+    method: "DELETE",
+  });
+}
+
+export async function fetchAllCampaigns(): Promise<EmailCampaignLog[]> {
+  const res = await sbRequest("products?select=slug,data&order=updated_at.desc");
+  if (res && res.ok) {
+    const rows = (await res.json()) as Array<{
+      slug: string;
+      data: EmailCampaignLog;
+    }>;
+    return rows
+      .filter((r) => r.slug.startsWith("__campaign__"))
+      .map((r) => r.data);
+  }
+  return getAdminDb().campaigns;
+}
+
+export async function saveCampaignToDb(log: EmailCampaignLog) {
+  getAdminDb().campaigns.unshift(log);
+  await sbRequest("products", {
+    method: "POST",
+    headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+    body: JSON.stringify({
+      slug: `__campaign__${log.id}`,
+      data: log,
+      updated_at: new Date().toISOString(),
+    }),
+  });
 }
 
 export function getLiveProducts(): StoreProduct[] {

@@ -7,33 +7,69 @@ import {
   BookOpen,
   Calendar,
   CheckCircle2,
+  Copy,
   ExternalLink,
+  Flame,
+  Instagram,
   Lock,
   LogOut,
+  Mail,
   MessageCircle,
   Plus,
+  Send,
   ShoppingBag,
   Trash2,
   Users,
 } from "lucide-react";
-import type { AdminBooking, AdminLead, AdminOrder } from "@/lib/store-db";
+import type {
+  AdminBooking,
+  AdminLead,
+  AdminOrder,
+  EmailCampaignLog,
+} from "@/lib/store-db";
 import type { ProductType, StoreProduct } from "@/lib/products";
+import type { InstagramReel } from "@/lib/reels";
+import { EMAIL_SEQUENCE_TEMPLATES } from "@/lib/email-sequences";
 
 interface AdminPayload {
   leads: AdminLead[];
   bookings: AdminBooking[];
   orders: AdminOrder[];
   products: StoreProduct[];
+  reels: InstagramReel[];
+  campaigns: EmailCampaignLog[];
   analytics: {
     totalVisits: number;
     mobilePercent: number;
     topSources: { source: string; count: number }[];
     topPages: { path: string; count: number }[];
+    heatmap: {
+      totalClicks: number;
+      topClickedButtons: { label: string; path: string; count: number }[];
+      heatGrid: number[][];
+      scroll50Percent: number;
+      scroll90Percent: number;
+      hourlyCounts: number[];
+    };
+    funnel: {
+      visits: number;
+      leads: number;
+      qualified: number;
+      paid: number;
+      leadConversionRate: number;
+    };
   };
   databaseMode: string;
 }
 
-type TabKey = "overview" | "leads" | "bookings" | "orders" | "products";
+type TabKey =
+  | "overview"
+  | "leads"
+  | "bookings"
+  | "orders"
+  | "products"
+  | "reels"
+  | "email";
 
 export function AdminDashboard() {
   const [password, setPassword] = useState("");
@@ -53,6 +89,27 @@ export function AdminDashboard() {
   const [newVideoUrl, setNewVideoUrl] = useState("");
   const [newDownloadUrl, setNewDownloadUrl] = useState("");
   const [savingProduct, setSavingProduct] = useState(false);
+
+  // Instagram Reel Manager State
+  const [reelTitle, setReelTitle] = useState("");
+  const [reelCategory, setReelCategory] = useState("Paid Ads & Psychology");
+  const [reelUrl, setReelUrl] = useState("");
+  const [reelTakeaway, setReelTakeaway] = useState("");
+  const [reelDuration, setReelDuration] = useState("0:60");
+  const [reelThumb, setReelThumb] = useState("/images/ajirenike-portrait.jpg");
+  const [savingReel, setSavingReel] = useState(false);
+
+  // Email Broadcast Composer State
+  const [emailAudience, setEmailAudience] = useState<
+    "test_self" | "all" | "lead_magnet" | "qualified_application" | "nurture_lead"
+  >("test_self");
+  const [emailSubject, setEmailSubject] = useState("");
+  const [emailBody, setEmailBody] = useState("");
+  const [emailCtaLabel, setEmailCtaLabel] = useState("");
+  const [emailCtaUrl, setEmailCtaUrl] = useState("");
+  const [sendingEmail, setSendingEmail] = useState(false);
+  const [emailStatus, setEmailStatus] = useState("");
+  const [copiedTplId, setCopiedTplId] = useState<string | null>(null);
 
   async function fetchDashboard(pass: string) {
     setLoading(true);
@@ -153,8 +210,78 @@ export function AdminDashboard() {
     }
   }
 
+  async function handleCreateReel(e: React.FormEvent) {
+    e.preventDefault();
+    if (!authedPass || !reelTitle.trim() || !reelUrl.trim()) return;
+    setSavingReel(true);
+    try {
+      await fetch("/api/admin", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-pass": authedPass,
+        },
+        body: JSON.stringify({
+          entity: "reel",
+          title: reelTitle.trim(),
+          category: reelCategory.trim(),
+          instagramUrl: reelUrl.trim(),
+          takeaway: reelTakeaway.trim(),
+          duration: reelDuration.trim(),
+          thumbnail: reelThumb,
+        }),
+      });
+      setReelTitle("");
+      setReelUrl("");
+      setReelTakeaway("");
+      await fetchDashboard(authedPass);
+    } finally {
+      setSavingReel(false);
+    }
+  }
+
+  async function handleSendBroadcast(e: React.FormEvent) {
+    e.preventDefault();
+    if (!authedPass || !emailSubject.trim() || !emailBody.trim()) return;
+    setSendingEmail(true);
+    setEmailStatus("");
+    try {
+      const res = await fetch("/api/admin/broadcast", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-pass": authedPass,
+        },
+        body: JSON.stringify({
+          subject: emailSubject.trim(),
+          bodyText: emailBody.trim(),
+          ctaLabel: emailCtaLabel.trim() || undefined,
+          ctaUrl: emailCtaUrl.trim() || undefined,
+          audience: emailAudience,
+        }),
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        sentCount?: number;
+        error?: string;
+      };
+      if (!res.ok) {
+        setEmailStatus(json.error || "Could not send email.");
+      } else {
+        setEmailStatus(
+          `Sent successfully to ${json.sentCount} recipient${json.sentCount === 1 ? "" : "s"} via Brevo!`
+        );
+        await fetchDashboard(authedPass);
+      }
+    } catch {
+      setEmailStatus("Network error while sending campaign.");
+    } finally {
+      setSendingEmail(false);
+    }
+  }
+
   async function deleteRecord(
-    entity: "lead" | "booking" | "product",
+    entity: "lead" | "booking" | "product" | "reel",
     id: string
   ) {
     if (!authedPass) return;
@@ -285,6 +412,16 @@ export function AdminDashboard() {
                 label: `Courses & PDFs (${data.products.length})`,
                 icon: BookOpen,
               },
+              {
+                id: "reels",
+                label: `IG Reels (${data.reels.length})`,
+                icon: Instagram,
+              },
+              {
+                id: "email",
+                label: "Email Campaigns",
+                icon: Mail,
+              },
             ] as const
           ).map((item) => {
             const Icon = item.icon;
@@ -395,6 +532,234 @@ export function AdminDashboard() {
                     </div>
                   ))}
                 </div>
+              </div>
+            </div>
+
+            {/* CONVERSION FUNNEL & SCROLL DEPTH */}
+            <div className="grid gap-6 lg:grid-cols-2">
+              <div className="rounded-2xl border border-white/12 bg-[#111111] p-6">
+                <h2 className="font-display text-lg font-bold text-white">
+                  Conversion Funnel
+                </h2>
+                <p className="mt-1 text-xs text-white/55">
+                  How visitors move from landing on ajirenike.com to paying you.
+                </p>
+                <div className="mt-5 space-y-3">
+                  {[
+                    {
+                      label: "1. Website Visits",
+                      val: data.analytics.funnel.visits,
+                      pct: 100,
+                      color: "bg-white/30",
+                    },
+                    {
+                      label: "2. CRM Leads Captured",
+                      val: data.analytics.funnel.leads,
+                      pct: Math.min(
+                        100,
+                        Math.round(
+                          (data.analytics.funnel.leads /
+                            Math.max(data.analytics.funnel.visits, 1)) *
+                            100
+                        )
+                      ),
+                      color: "bg-[#FF8C52]",
+                    },
+                    {
+                      label: "3. Qualified Applicants",
+                      val: data.analytics.funnel.qualified,
+                      pct: Math.min(
+                        100,
+                        Math.round(
+                          (data.analytics.funnel.qualified /
+                            Math.max(data.analytics.funnel.leads, 1)) *
+                            100
+                        )
+                      ),
+                      color: "bg-[#FF5500]",
+                    },
+                    {
+                      label: "4. Paid Clients & Course Buyers",
+                      val: data.analytics.funnel.paid,
+                      pct: Math.min(
+                        100,
+                        Math.round(
+                          (data.analytics.funnel.paid /
+                            Math.max(data.analytics.funnel.leads, 1)) *
+                            100
+                        )
+                      ),
+                      color: "bg-emerald-500",
+                    },
+                  ].map((step) => (
+                    <div key={step.label}>
+                      <div className="flex justify-between text-xs font-semibold">
+                        <span className="text-white/85">{step.label}</span>
+                        <span className="text-white/70">{step.val}</span>
+                      </div>
+                      <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-white/10">
+                        <div
+                          className={`h-full rounded-full ${step.color}`}
+                          style={{ width: `${Math.max(step.val > 0 ? 6 : 0, step.pct)}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-5 grid grid-cols-2 gap-3 border-t border-white/10 pt-4 text-xs">
+                  <div className="rounded-xl bg-white/[0.03] p-3">
+                    <p className="text-white/55">Scrolled Past 50%</p>
+                    <p className="font-display mt-0.5 text-xl font-bold text-white">
+                      {data.analytics.heatmap.scroll50Percent}%
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-white/[0.03] p-3">
+                    <p className="text-white/55">Reached Bottom CTA (90%)</p>
+                    <p className="font-display mt-0.5 text-xl font-bold text-[#FF8C52]">
+                      {data.analytics.heatmap.scroll90Percent}%
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* CLICK HEATMAP MATRIX */}
+              <div className="rounded-2xl border border-white/12 bg-[#111111] p-6">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <h2 className="font-display flex items-center gap-2 text-lg font-bold text-white">
+                      <Flame className="h-5 w-5 text-[#FF5500]" />
+                      Click Heatmap ({data.analytics.heatmap.totalClicks} taps)
+                    </h2>
+                    <p className="mt-1 text-xs text-white/55">
+                      Brighter orange zones show where people tap most on your pages.
+                    </p>
+                  </div>
+                </div>
+
+                {(() => {
+                  const maxCell = Math.max(
+                    1,
+                    ...data.analytics.heatmap.heatGrid.flat()
+                  );
+                  const rowLabels = [
+                    "Top / Hero (0-20%)",
+                    "Upper Mid (20-40%)",
+                    "Middle (40-60%)",
+                    "Lower Mid (60-80%)",
+                    "Bottom CTA (80-100%)",
+                  ];
+                  return (
+                    <div className="mt-4 space-y-2">
+                      {data.analytics.heatmap.heatGrid.map((row, rIdx) => (
+                        <div
+                          key={rowLabels[rIdx]}
+                          className="grid grid-cols-4 items-center gap-2"
+                        >
+                          <span className="text-[10px] font-semibold text-white/55">
+                            {rowLabels[rIdx]}
+                          </span>
+                          {row.map((val, cIdx) => {
+                            const intensity = val / maxCell;
+                            const bg =
+                              val === 0
+                                ? "rgba(255,255,255,0.03)"
+                                : `rgba(255, 85, 0, ${0.2 + intensity * 0.75})`;
+                            return (
+                              <div
+                                key={cIdx}
+                                style={{ backgroundColor: bg }}
+                                className="flex h-9 items-center justify-center rounded-lg border border-white/10 text-xs font-bold text-white"
+                              >
+                                {val}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      ))}
+                      <div className="grid grid-cols-4 gap-2 pt-1 text-center text-[10px] text-white/40">
+                        <span />
+                        <span>Left</span>
+                        <span>Center</span>
+                        <span>Right</span>
+                      </div>
+                    </div>
+                  );
+                })()}
+              </div>
+            </div>
+
+            {/* TOP CLICKED BUTTONS + PEAK TRAFFIC HOURS (WAT) */}
+            <div className="grid gap-6 lg:grid-cols-2">
+              <div className="rounded-2xl border border-white/12 bg-[#111111] p-6">
+                <h2 className="font-display text-lg font-bold text-white">
+                  Most Clicked Buttons &amp; Links
+                </h2>
+                <div className="mt-4 space-y-2.5">
+                  {data.analytics.heatmap.topClickedButtons.length === 0 ? (
+                    <p className="text-xs text-white/50">
+                      Click data will appear automatically as visitors tap buttons
+                      and links on ajirenike.com.
+                    </p>
+                  ) : (
+                    data.analytics.heatmap.topClickedButtons.map((btn, i) => (
+                      <div
+                        key={`${btn.path}-${btn.label}-${i}`}
+                        className="flex items-center justify-between gap-3 rounded-xl border border-white/8 bg-white/[0.02] px-4 py-2.5 text-xs"
+                      >
+                        <div className="min-w-0">
+                          <p className="truncate font-semibold text-white">
+                            {btn.label}
+                          </p>
+                          <p className="font-mono text-[10px] text-white/45">
+                            {btn.path}
+                          </p>
+                        </div>
+                        <span className="shrink-0 font-bold text-[#FF8C52]">
+                          {btn.count} clicks
+                        </span>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-white/12 bg-[#111111] p-6">
+                <h2 className="font-display text-lg font-bold text-white">
+                  Peak Visitor Hours (Nigeria WAT)
+                </h2>
+                <p className="mt-1 text-xs text-white/55">
+                  Best hours to post Reels and send email campaigns.
+                </p>
+                {(() => {
+                  const maxHour = Math.max(
+                    1,
+                    ...data.analytics.heatmap.hourlyCounts
+                  );
+                  return (
+                    <div className="mt-5 flex h-36 items-end gap-1">
+                      {data.analytics.heatmap.hourlyCounts.map((cnt, hr) => {
+                        const hPct = Math.round((cnt / maxHour) * 100);
+                        return (
+                          <div
+                            key={hr}
+                            className="group relative flex flex-1 flex-col items-center justify-end"
+                            title={`${hr}:00 WAT — ${cnt} visits`}
+                          >
+                            <div
+                              className="w-full rounded-t bg-[#FF5500]/80 transition-all group-hover:bg-[#FF5500]"
+                              style={{ height: `${Math.max(cnt > 0 ? 12 : 4, hPct)}%` }}
+                            />
+                            {hr % 4 === 0 && (
+                              <span className="mt-1.5 text-[9px] text-white/45">
+                                {hr}h
+                              </span>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  );
+                })()}
               </div>
             </div>
           </div>
@@ -826,6 +1191,392 @@ export function AdminDashboard() {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 6: INSTAGRAM REELS MANAGER */}
+        {tab === "reels" && (
+          <div className="mt-7 grid gap-6 lg:grid-cols-12">
+            <form
+              onSubmit={handleCreateReel}
+              className="space-y-4 rounded-2xl border border-white/12 bg-[#111111] p-6 lg:col-span-5"
+            >
+              <div className="flex items-center gap-2 text-[#FF5500]">
+                <Instagram className="h-5 w-5" />
+                <h2 className="font-display text-lg font-bold text-white">
+                  Publish Instagram Reel to Homepage
+                </h2>
+              </div>
+              <p className="text-xs leading-relaxed text-white/60">
+                Paste any public Instagram Reel link from @Ajirenikebabatope + a
+                short 3-line summary. Humans watch your Reel; Google &amp; ChatGPT
+                index your summary.
+              </p>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-white/75">
+                  Searchable Video Title *
+                </label>
+                <input
+                  required
+                  value={reelTitle}
+                  onChange={(e) => setReelTitle(e.target.value)}
+                  placeholder="e.g. Why your Instagram ads only bring 'how much?' DMs"
+                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#FF5500]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-white/75">
+                  Instagram Reel URL *
+                </label>
+                <input
+                  required
+                  value={reelUrl}
+                  onChange={(e) => setReelUrl(e.target.value)}
+                  placeholder="https://www.instagram.com/reel/..."
+                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#FF5500]"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-white/75">
+                    Topic Tag
+                  </label>
+                  <input
+                    value={reelCategory}
+                    onChange={(e) => setReelCategory(e.target.value)}
+                    placeholder="Paid Ads & Psychology"
+                    className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#FF5500]"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-white/75">
+                    Duration
+                  </label>
+                  <input
+                    value={reelDuration}
+                    onChange={(e) => setReelDuration(e.target.value)}
+                    placeholder="0:58"
+                    className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#FF5500]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-white/75">
+                  Cover Image
+                </label>
+                <select
+                  value={reelThumb}
+                  onChange={(e) => setReelThumb(e.target.value)}
+                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#FF5500]"
+                >
+                  <option value="/images/ajirenike-portrait.jpg">
+                    Ajirenike Portrait (Recommended)
+                  </option>
+                  <option value="/images/service-growth.jpg">
+                    Growth System Dark Visual
+                  </option>
+                  <option value="/images/service-whatsapp.jpg">
+                    WhatsApp AI Visual
+                  </option>
+                  <option value="/images/service-campaigns.jpg">
+                    Campaigns Visual
+                  </option>
+                </select>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-white/75">
+                  3-Line Key Takeaway (SEO &amp; Reader Summary)
+                </label>
+                <textarea
+                  rows={3}
+                  value={reelTakeaway}
+                  onChange={(e) => setReelTakeaway(e.target.value)}
+                  placeholder="Write the main lesson from this video in plain everyday English..."
+                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#FF5500]"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={savingReel}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF5500] px-4 py-3 text-xs font-bold text-white hover:bg-[#E64C00] disabled:opacity-50"
+              >
+                <Plus className="h-4 w-4" />
+                {savingReel ? "Publishing..." : "Publish Reel to Homepage"}
+              </button>
+            </form>
+
+            <div className="space-y-3 lg:col-span-7">
+              {data.reels.map((reel) => (
+                <div
+                  key={reel.id}
+                  className="flex items-start justify-between gap-4 rounded-2xl border border-white/12 bg-[#111111] p-4"
+                >
+                  <div className="flex gap-3.5">
+                    <img
+                      src={reel.thumbnail}
+                      alt={reel.title}
+                      className="h-20 w-14 shrink-0 rounded-lg object-cover object-top"
+                    />
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF8C52]">
+                        {reel.category} · {reel.duration}
+                      </span>
+                      <h3 className="font-display mt-0.5 text-sm font-bold text-white">
+                        {reel.title}
+                      </h3>
+                      <p className="mt-1 line-clamp-2 text-xs text-white/60">
+                        {reel.takeaway}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <a
+                      href={reel.instagramUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-lg border border-white/15 p-1.5 text-white/70 hover:border-white"
+                      title="Open Instagram Reel"
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => deleteRecord("reel", reel.id)}
+                      className="rounded-lg border border-white/12 p-1.5 text-white/55 hover:border-red-500 hover:text-red-400"
+                      title="Delete Reel"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 7: EMAIL CAMPAIGNS & AUTOMATED SEQUENCE */}
+        {tab === "email" && (
+          <div className="mt-7 space-y-8">
+            <div className="grid gap-6 lg:grid-cols-12">
+              {/* Broadcast Composer */}
+              <form
+                onSubmit={handleSendBroadcast}
+                className="space-y-4 rounded-2xl border border-white/12 bg-[#111111] p-6 lg:col-span-6"
+              >
+                <div className="flex items-center gap-2 text-[#FF5500]">
+                  <Send className="h-5 w-5" />
+                  <h2 className="font-display text-lg font-bold text-white">
+                    Send Email Broadcast (via Brevo)
+                  </h2>
+                </div>
+                <p className="text-xs text-white/60">
+                  Pick a ready-made template on the right or write your own
+                  update. Use{" "}
+                  <code className="rounded bg-white/10 px-1 py-0.5 text-[#FF8C52]">
+                    {"{{firstName}}"}
+                  </code>{" "}
+                  to personalize every email.
+                </p>
+
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-white/75">
+                    Send To Audience
+                  </label>
+                  <select
+                    value={emailAudience}
+                    onChange={(e) =>
+                      setEmailAudience(
+                        e.target.value as typeof emailAudience
+                      )
+                    }
+                    className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#FF5500]"
+                  >
+                    <option value="test_self">
+                      Send Test Email to Myself Only (bajirenike@gmail.com)
+                    </option>
+                    <option value="all">
+                      All CRM Leads ({data.leads.length} contacts)
+                    </option>
+                    <option value="lead_magnet">
+                      Free PDF Downloaders Only
+                    </option>
+                    <option value="qualified_application">
+                      Qualified Applicants Only
+                    </option>
+                    <option value="nurture_lead">
+                      Nurture Leads Only
+                    </option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-white/75">
+                    Email Subject Line *
+                  </label>
+                  <input
+                    required
+                    value={emailSubject}
+                    onChange={(e) => setEmailSubject(e.target.value)}
+                    placeholder="e.g. Why people ask 'how much?' in your DM and disappear"
+                    className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#FF5500]"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-white/75">
+                    Message Body *
+                  </label>
+                  <textarea
+                    required
+                    rows={8}
+                    value={emailBody}
+                    onChange={(e) => setEmailBody(e.target.value)}
+                    placeholder="Hey {{firstName}},&#10;&#10;Write your story or update here..."
+                    className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs leading-relaxed text-white outline-none focus:border-[#FF5500]"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-white/75">
+                      Button Label (Optional)
+                    </label>
+                    <input
+                      value={emailCtaLabel}
+                      onChange={(e) => setEmailCtaLabel(e.target.value)}
+                      placeholder="Watch on Instagram"
+                      className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#FF5500]"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-white/75">
+                      Button Link (Optional)
+                    </label>
+                    <input
+                      value={emailCtaUrl}
+                      onChange={(e) => setEmailCtaUrl(e.target.value)}
+                      placeholder="https://ajirenike.com/book"
+                      className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#FF5500]"
+                    />
+                  </div>
+                </div>
+
+                {emailStatus && (
+                  <p className="rounded-xl border border-[#FF5500]/30 bg-[#FF5500]/10 px-3.5 py-2.5 text-xs font-semibold text-[#FF8C52]">
+                    {emailStatus}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={sendingEmail}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF5500] px-4 py-3 text-xs font-bold text-white hover:bg-[#E64C00] disabled:opacity-50"
+                >
+                  <Send className="h-4 w-4" />
+                  {sendingEmail ? "Sending via Brevo..." : "Send Email Campaign"}
+                </button>
+
+                {data.campaigns.length > 0 && (
+                  <div className="border-t border-white/10 pt-4">
+                    <p className="text-xs font-bold text-white/75">
+                      Recent Broadcasts Sent
+                    </p>
+                    <div className="mt-2 space-y-2">
+                      {data.campaigns.slice(0, 5).map((cmp) => (
+                        <div
+                          key={cmp.id}
+                          className="flex items-center justify-between rounded-lg bg-white/[0.03] px-3 py-2 text-[11px]"
+                        >
+                          <span className="truncate font-semibold text-white/85">
+                            {cmp.subject}
+                          </span>
+                          <span className="shrink-0 text-[#FF8C52]">
+                            {cmp.recipientCount} sent
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </form>
+
+              {/* 8 Ready-To-Use Automated Sequence Templates */}
+              <div className="space-y-3 lg:col-span-6">
+                <div className="rounded-2xl border border-white/12 bg-[#111111] p-5">
+                  <h2 className="font-display text-lg font-bold text-white">
+                    Your 8-Email Welcome &amp; Monthly Sequence
+                  </h2>
+                  <p className="mt-1 text-xs leading-relaxed text-white/60">
+                    Tap <strong>Load into Composer</strong> to send any email
+                    right now, or tap <strong>Copy</strong> to paste straight
+                    into Brevo Automation so it sends automatically every month.
+                  </p>
+                </div>
+
+                <div className="max-h-[680px] space-y-3 overflow-y-auto pr-1">
+                  {EMAIL_SEQUENCE_TEMPLATES.map((tpl) => (
+                    <div
+                      key={tpl.id}
+                      className="rounded-2xl border border-white/12 bg-[#111111] p-4"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="rounded-md bg-[#FF5500]/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FF8C52]">
+                          {tpl.timing}
+                        </span>
+                        <span className="text-[11px] text-white/50">
+                          {tpl.goal}
+                        </span>
+                      </div>
+                      <h3 className="font-display mt-2 text-sm font-bold text-white">
+                        {tpl.subject}
+                      </h3>
+                      <p className="mt-1.5 line-clamp-2 text-xs text-white/60">
+                        {tpl.body}
+                      </p>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEmailSubject(tpl.subject);
+                            setEmailBody(tpl.body);
+                            setEmailCtaLabel(tpl.ctaLabel);
+                            setEmailCtaUrl(tpl.ctaUrl);
+                            setEmailStatus(
+                              `Loaded "${tpl.timing}" into composer.`
+                            );
+                          }}
+                          className="rounded-lg bg-[#FF5500] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#E64C00]"
+                        >
+                          Load into Composer
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            navigator.clipboard?.writeText(
+                              `Subject: ${tpl.subject}\n\n${tpl.body}\n\nCTA: ${tpl.ctaLabel} -> ${tpl.ctaUrl}`
+                            );
+                            setCopiedTplId(tpl.id);
+                            setTimeout(() => setCopiedTplId(null), 2000);
+                          }}
+                          className="inline-flex items-center gap-1 rounded-lg border border-white/15 px-3 py-1.5 text-[11px] font-bold text-white/80 hover:border-white"
+                        >
+                          <Copy className="h-3 w-3" />
+                          {copiedTplId === tpl.id
+                            ? "Copied!"
+                            : "Copy for Brevo"}
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         )}

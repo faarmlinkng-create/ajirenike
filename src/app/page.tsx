@@ -16,6 +16,7 @@ import { EightFigureSystemSection } from "@/components/EightFigureSystemSection"
 import { GrowthChartsSection } from "@/components/GrowthChartsSection";
 import { ClientReviewsSection } from "@/components/ClientReviewsSection";
 import { ProofReceiptsSection } from "@/components/ProofReceiptsSection";
+import { InstagramReelsSection } from "@/components/InstagramReelsSection";
 import { FitFilterSection } from "@/components/FitFilterSection";
 import { FaqSection } from "@/components/FaqSection";
 import { LeadMagnetPopup } from "@/components/LeadMagnetPopup";
@@ -144,6 +145,7 @@ export default function HomePage() {
           VERIFIED RESULTS SNAPSHOTS, FIT FILTER & FAQ
          ========================================================= */}
       <ProofReceiptsSection />
+      <InstagramReelsSection />
       <FitFilterSection />
       <FaqSection />
 
