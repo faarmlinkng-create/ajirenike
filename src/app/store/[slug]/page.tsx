@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { STORE_PRODUCTS } from "@/lib/products";
 import { getProductStory } from "@/lib/product-stories";
-import { getLiveProductBySlug } from "@/lib/store-db";
+import { fetchLiveProductBySlug } from "@/lib/store-db";
 import { ProductCheckoutBox } from "@/components/ProductCheckoutBox";
 import { SalesDoodleExplainer } from "@/components/SalesDoodleExplainer";
 import { SalesReviewsStrip } from "@/components/SalesImpactVisual";
@@ -38,7 +38,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getLiveProductBySlug(slug);
+  const product = await fetchLiveProductBySlug(slug);
   if (!product) return { title: "Product | Ajirenike" };
   return buildMetadata({
     title: `${product.title} | Ajirenike`,
@@ -54,12 +54,12 @@ export default async function ProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getLiveProductBySlug(slug);
+  const product = await fetchLiveProductBySlug(slug);
   if (!product) notFound();
 
   const isCourse = product.type === "video-course";
   const isFree = product.priceNGN === 0 && product.priceUSD === 0;
-  const story = getProductStory(product.slug);
+  const story = getProductStory(product.slug, product);
 
   const courseFaqs = [
     {

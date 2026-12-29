@@ -289,8 +289,36 @@ export const PRODUCT_SALES_STORIES: Record<string, ProductSalesStory> = {
   },
 };
 
-export function getProductStory(slug: string): ProductSalesStory {
-  return (
-    PRODUCT_SALES_STORIES[slug] || PRODUCT_SALES_STORIES["psychology-of-selling"]
-  );
+export function getProductStory(
+  slug: string,
+  product?: {
+    title: string;
+    subtitle: string;
+    description: string;
+    type: "video-course" | "pdf-playbook";
+    highlights?: string[];
+    whoItIsFor?: string[];
+  }
+): ProductSalesStory {
+  if (PRODUCT_SALES_STORIES[slug]) {
+    return PRODUCT_SALES_STORIES[slug];
+  }
+  const base = PRODUCT_SALES_STORIES["psychology-of-selling"];
+  if (!product) return base;
+
+  return {
+    ...base,
+    openingHeadline: `Why most founders stay stuck without ${product.title}.`,
+    openingParagraphs: [
+      product.description || product.subtitle,
+      "I built this directly from real client campaigns and lessons that have driven over ₦2B in revenue and 100,000+ customers across Nigeria and beyond.",
+      "Everything inside is broken down in plain everyday English so you can apply it straight to your business today without guessing.",
+    ],
+    rootCauseHeadline: `What changes the moment you apply ${product.title}.`,
+    rootCauseParagraphs: [
+      `Instead of copying random tactics online, ${product.title} gives you a clear step-by-step system you can repeat every single week.`,
+      "Follow it part by part, apply the exact framework to your own brand, and watch how differently buyers respond when they see your offer.",
+    ],
+    roadmapTitle: `Inside ${product.title}`,
+  };
 }

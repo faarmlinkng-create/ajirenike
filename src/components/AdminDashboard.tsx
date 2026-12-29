@@ -88,6 +88,18 @@ export function AdminDashboard() {
   const [newPaystackUrl, setNewPaystackUrl] = useState("");
   const [newVideoUrl, setNewVideoUrl] = useState("");
   const [newDownloadUrl, setNewDownloadUrl] = useState("");
+  const [newHighlightsText, setNewHighlightsText] = useState("");
+  const [newWhoText, setNewWhoText] = useState("");
+  const [courseModules, setCourseModules] = useState<
+    Array<{
+      title: string;
+      videoUrl: string;
+      duration: string;
+      summary: string;
+    }>
+  >([{ title: "Module 1: Foundation & Core System", videoUrl: "", duration: "15 mins", summary: "" }]);
+  const [uploadingPdf, setUploadingPdf] = useState(false);
+  const [uploadPdfMsg, setUploadPdfMsg] = useState("");
   const [savingProduct, setSavingProduct] = useState(false);
 
   // Instagram Reel Manager State
@@ -177,11 +189,52 @@ export function AdminDashboard() {
     await fetchDashboard(authedPass);
   }
 
+  async function handlePdfUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file || !authedPass) return;
+    setUploadingPdf(true);
+    setUploadPdfMsg("");
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      const res = await fetch("/api/admin/upload", {
+        method: "POST",
+        headers: { "x-admin-pass": authedPass },
+        body: fd,
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        url?: string;
+        fileName?: string;
+        error?: string;
+      };
+      if (!res.ok || !json.url) {
+        setUploadPdfMsg(json.error || "Upload failed.");
+      } else {
+        setNewDownloadUrl(json.url);
+        setUploadPdfMsg(`Uploaded "${json.fileName}" to Supabase Storage!`);
+      }
+    } catch {
+      setUploadPdfMsg("Network error while uploading file.");
+    } finally {
+      setUploadingPdf(false);
+    }
+  }
+
   async function handleCreateProduct(e: React.FormEvent) {
     e.preventDefault();
     if (!authedPass || !newTitle.trim()) return;
     setSavingProduct(true);
     try {
+      const highlights = newHighlightsText
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const whoItIsFor = newWhoText
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean);
+
       await fetch("/api/admin", {
         method: "POST",
         headers: {
@@ -191,12 +244,19 @@ export function AdminDashboard() {
         body: JSON.stringify({
           title: newTitle.trim(),
           subtitle: newSubtitle.trim(),
+          description: newSubtitle.trim(),
           type: newType,
           priceNGN: Number(newPriceNGN),
           priceUSD: Number(newPriceUSD),
           paystackUrl: newPaystackUrl.trim() || undefined,
           videoUrl: newVideoUrl.trim() || undefined,
           downloadUrl: newDownloadUrl.trim() || undefined,
+          highlights,
+          whoItIsFor,
+          modules:
+            newType === "video-course"
+              ? courseModules.filter((m) => m.title.trim())
+              : undefined,
         }),
       });
       setNewTitle("");
@@ -204,6 +264,17 @@ export function AdminDashboard() {
       setNewPaystackUrl("");
       setNewVideoUrl("");
       setNewDownloadUrl("");
+      setNewHighlightsText("");
+      setNewWhoText("");
+      setUploadPdfMsg("");
+      setCourseModules([
+        {
+          title: "Module 1: Foundation & Core System",
+          videoUrl: "",
+          duration: "15 mins",
+          summary: "",
+        },
+      ]);
       await fetchDashboard(authedPass);
     } finally {
       setSavingProduct(false);
@@ -1079,30 +1150,172 @@ export function AdminDashboard() {
               </div>
 
               {newType === "video-course" && (
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-white/75">
-                    Video Stream URL (MP4 / Cloud Link)
-                  </label>
-                  <input
-                    type="url"
-                    value={newVideoUrl}
-                    onChange={(e) => setNewVideoUrl(e.target.value)}
-                    placeholder="https://..."
-                    className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#FF5500]"
-                  />
+                <div className="space-y-3 rounded-xl border border-white/10 bg-[#0A0A0A]/80 p-3.5">
+                  <div className="flex items-center justify-between">
+                    <label className="text-xs font-bold text-[#FF8C52]">
+                      Course Modules (YouTube Unlisted / Drive / MP4)
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setCourseModules((prev) => [
+                          ...prev,
+                          {
+                            title: `Module ${prev.length + 1}: `,
+                            videoUrl: "",
+                            duration: "15 mins",
+                            summary: "",
+                          },
+                        ])
+                      }
+                      className="rounded-lg bg-[#FF5500]/20 px-2.5 py-1 text-[11px] font-bold text-[#FF8C52] hover:bg-[#FF5500] hover:text-white"
+                    >
+                      + Add Module
+                    </button>
+                  </div>
+
+                  {courseModules.map((mod, idx) => (
+                    <div
+                      key={idx}
+                      className="space-y-2 rounded-xl border border-white/10 bg-[#121212] p-3"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-bold text-white/75">
+                          Module {idx + 1}
+                        </span>
+                        {courseModules.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setCourseModules((prev) =>
+                                prev.filter((_, i) => i !== idx)
+                              )
+                            }
+                            className="text-[11px] font-semibold text-red-400 hover:underline"
+                          >
+                            Remove
+                          </button>
+                        )}
+                      </div>
+                      <input
+                        type="text"
+                        value={mod.title}
+                        onChange={(e) =>
+                          setCourseModules((prev) =>
+                            prev.map((m, i) =>
+                              i === idx ? { ...m, title: e.target.value } : m
+                            )
+                          )
+                        }
+                        placeholder={`Module ${idx + 1} title`}
+                        className="w-full rounded-lg border border-white/12 bg-[#0A0A0A] px-3 py-2 text-xs text-white outline-none focus:border-[#FF5500]"
+                      />
+                      <div className="grid grid-cols-3 gap-2">
+                        <input
+                          type="url"
+                          value={mod.videoUrl}
+                          onChange={(e) =>
+                            setCourseModules((prev) =>
+                              prev.map((m, i) =>
+                                i === idx
+                                  ? { ...m, videoUrl: e.target.value }
+                                  : m
+                              )
+                            )
+                          }
+                          placeholder="YouTube / Drive / MP4 link"
+                          className="col-span-2 rounded-lg border border-white/12 bg-[#0A0A0A] px-3 py-2 text-xs text-white outline-none focus:border-[#FF5500]"
+                        />
+                        <input
+                          type="text"
+                          value={mod.duration}
+                          onChange={(e) =>
+                            setCourseModules((prev) =>
+                              prev.map((m, i) =>
+                                i === idx
+                                  ? { ...m, duration: e.target.value }
+                                  : m
+                              )
+                            )
+                          }
+                          placeholder="15 mins"
+                          className="rounded-lg border border-white/12 bg-[#0A0A0A] px-3 py-2 text-xs text-white outline-none focus:border-[#FF5500]"
+                        />
+                      </div>
+                      <input
+                        type="text"
+                        value={mod.summary}
+                        onChange={(e) =>
+                          setCourseModules((prev) =>
+                            prev.map((m, i) =>
+                              i === idx ? { ...m, summary: e.target.value } : m
+                            )
+                          )
+                        }
+                        placeholder="1-line summary of what this module teaches"
+                        className="w-full rounded-lg border border-white/12 bg-[#0A0A0A] px-3 py-2 text-xs text-white outline-none focus:border-[#FF5500]"
+                      />
+                    </div>
+                  ))}
                 </div>
               )}
 
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-white/75">
-                  Downloadable File / PDF Link
+              <div className="space-y-2 rounded-xl border border-white/10 bg-[#0A0A0A]/80 p-3.5">
+                <label className="block text-xs font-bold text-white/80">
+                  Upload PDF File Directly (up to 4.5MB) OR Paste Link
                 </label>
+                <div className="flex flex-wrap items-center gap-2">
+                  <label className="cursor-pointer rounded-lg border border-[#FF5500]/50 bg-[#FF5500]/15 px-3 py-2 text-xs font-bold text-[#FF8C52] hover:bg-[#FF5500] hover:text-white">
+                    {uploadingPdf ? "Uploading PDF..." : "Choose PDF File"}
+                    <input
+                      type="file"
+                      accept=".pdf,application/pdf"
+                      onChange={handlePdfUpload}
+                      disabled={uploadingPdf}
+                      className="hidden"
+                    />
+                  </label>
+                  <span className="text-[11px] text-white/50">
+                    or paste Google Drive / PDF link below
+                  </span>
+                </div>
+                {uploadPdfMsg && (
+                  <p className="text-[11px] font-semibold text-emerald-400">
+                    {uploadPdfMsg}
+                  </p>
+                )}
                 <input
                   type="text"
                   value={newDownloadUrl}
                   onChange={(e) => setNewDownloadUrl(e.target.value)}
                   placeholder="/guides/my-playbook.pdf or Drive link"
-                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#FF5500]"
+                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#FF5500]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-white/75">
+                  What Buyers Will Learn (1 point per line — builds the sales page)
+                </label>
+                <textarea
+                  rows={3}
+                  value={newHighlightsText}
+                  onChange={(e) => setNewHighlightsText(e.target.value)}
+                  placeholder="How to write offers people buy immediately&#10;How to fix 'how much?' DMs&#10;Step-by-step follow-up templates"
+                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2 text-xs text-white outline-none focus:border-[#FF5500]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-white/75">
+                  Who This Is For (1 point per line — optional)
+                </label>
+                <textarea
+                  rows={2}
+                  value={newWhoText}
+                  onChange={(e) => setNewWhoText(e.target.value)}
+                  placeholder="Founders tired of inconsistent Instagram sales&#10;Brands ready to build a repeatable conversion system"
+                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2 text-xs text-white outline-none focus:border-[#FF5500]"
                 />
               </div>
 

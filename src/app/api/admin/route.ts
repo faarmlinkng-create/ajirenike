@@ -168,12 +168,24 @@ export async function POST(req: Request) {
     entity?: "product" | "reel";
     title: string;
     subtitle?: string;
+    description?: string;
     type?: ProductType;
     priceNGN?: number;
     priceUSD?: number;
     paystackUrl?: string;
     downloadUrl?: string;
     videoUrl?: string;
+    highlights?: string[];
+    whoItIsFor?: string[];
+    modules?: Array<{
+      title: string;
+      videoUrl?: string;
+      duration?: string;
+      summary?: string;
+      quizQuestion?: string;
+      quizCorrect?: string;
+      quizWrong?: string;
+    }>;
     // Reel fields
     category?: string;
     instagramUrl?: string;
@@ -226,6 +238,14 @@ export async function POST(req: Request) {
   const downloadUrl =
     body.downloadUrl?.trim() || "/guides/How-to-Build-a-Brand-People-Love.pdf";
 
+  const customHighlights = (body.highlights || [])
+    .map((h) => h.trim())
+    .filter(Boolean);
+  const customWho = (body.whoItIsFor || [])
+    .map((w) => w.trim())
+    .filter(Boolean);
+  const customModules = (body.modules || []).filter((m) => m.title?.trim());
+
   const newProduct: StoreProduct = {
     slug,
     type: body.type || "video-course",
@@ -237,6 +257,7 @@ export async function POST(req: Request) {
       body.subtitle?.trim() ||
       "Practical training built by Ajirenike to help your brand sell consistently.",
     description:
+      body.description?.trim() ||
       body.subtitle?.trim() ||
       "Step-by-step training designed for founders ready to grow with clarity.",
     image: isCourse
@@ -246,62 +267,122 @@ export async function POST(req: Request) {
     priceUSD: Number(body.priceUSD) || 0,
     paystackUrl: body.paystackUrl?.trim() || undefined,
     downloadUrl,
-    highlights: isCourse
-      ? [
-          "Watch online at your own pace or download offline",
-          "Interactive knowledge check quiz to test your mastery",
-          "Lifetime access + downloadable workbook",
-        ]
-      : [
-          "Instant PDF download (phone & laptop friendly)",
-          "Step-by-step templates you can apply today",
-        ],
-    whoItIsFor: [
-      "Founders and business owners who want predictable, repeatable sales",
-      "Brands ready to apply real buyer psychology without guesswork",
-    ],
+    highlights:
+      customHighlights.length > 0
+        ? customHighlights
+        : isCourse
+          ? [
+              "Watch online at your own pace or download offline",
+              "Interactive knowledge check quiz to test your mastery",
+              "Lifetime access + downloadable workbook",
+            ]
+          : [
+              "Instant PDF download (phone & laptop friendly)",
+              "Step-by-step templates you can apply today",
+            ],
+    whoItIsFor:
+      customWho.length > 0
+        ? customWho
+        : [
+            "Founders and business owners who want predictable, repeatable sales",
+            "Brands ready to apply real buyer psychology without guesswork",
+          ],
     ...(isCourse
       ? {
-          modules: [
-            {
-              id: `${slug}-m1`,
-              number: "01",
-              title: "Core Foundation & Implementation",
-              duration: "15 mins",
-              summary:
-                body.subtitle?.trim() ||
-                "Watch this lesson online or download it for offline study, then test yourself below.",
-              keyTakeaways: [
-                "Focus on buyer psychology before increasing spend.",
-                "Apply one concrete action from this lesson today.",
-              ],
-              videoUrl: body.videoUrl?.trim() || undefined,
-              downloadUrl,
-              quiz: [
-                {
-                  id: `${slug}-q1`,
-                  question:
-                    "What is the first step before scaling your marketing spend?",
-                  options: [
-                    "Clarifying your offer and buyer psychology",
-                    "Randomly boosting posts without tracking",
+          modules:
+            customModules.length > 0
+              ? customModules.map((mod, idx) => ({
+                  id: `${slug}-m${idx + 1}`,
+                  number: String(idx + 1).padStart(2, "0"),
+                  title: mod.title.trim(),
+                  duration: mod.duration?.trim() || "15 mins",
+                  summary:
+                    mod.summary?.trim() ||
+                    "Watch this module carefully and apply the exact framework to your brand.",
+                  keyTakeaways: [
+                    "Focus on buyer psychology before increasing spend.",
+                    "Apply one concrete action from this module today.",
                   ],
-                  correctIndex: 0,
-                  explanation:
-                    "A clear offer and real buyer psychology ensure every naira spent produces measurable sales.",
-                },
-              ],
-            },
-          ],
+                  videoUrl: mod.videoUrl?.trim() || undefined,
+                  downloadUrl,
+                  quiz: mod.quizQuestion?.trim()
+                    ? [
+                        {
+                          id: `${slug}-q${idx + 1}`,
+                          question: mod.quizQuestion.trim(),
+                          options: [
+                            mod.quizCorrect?.trim() ||
+                              "Apply the core system taught in this lesson",
+                            mod.quizWrong?.trim() ||
+                              "Keep guessing without a repeatable framework",
+                          ],
+                          correctIndex: 0,
+                          explanation:
+                            "Well done. Applying this consistently is what turns attention into steady revenue.",
+                        },
+                      ]
+                    : [
+                        {
+                          id: `${slug}-q${idx + 1}`,
+                          question: `Have you completed Module ${idx + 1}: ${mod.title.trim()}?`,
+                          options: [
+                            "Yes, I watched it and noted my action step",
+                            "Not yet, I will review it again",
+                          ],
+                          correctIndex: 0,
+                          explanation:
+                            "Great! Mark this module done and move to the next part.",
+                        },
+                      ],
+                }))
+              : [
+                  {
+                    id: `${slug}-m1`,
+                    number: "01",
+                    title: "Core Foundation & Implementation",
+                    duration: "15 mins",
+                    summary:
+                      body.subtitle?.trim() ||
+                      "Watch this lesson online or download it for offline study, then test yourself below.",
+                    keyTakeaways: [
+                      "Focus on buyer psychology before increasing spend.",
+                      "Apply one concrete action from this lesson today.",
+                    ],
+                    videoUrl: body.videoUrl?.trim() || undefined,
+                    downloadUrl,
+                    quiz: [
+                      {
+                        id: `${slug}-q1`,
+                        question:
+                          "What is the first step before scaling your marketing spend?",
+                        options: [
+                          "Clarifying your offer and buyer psychology",
+                          "Randomly boosting posts without tracking",
+                        ],
+                        correctIndex: 0,
+                        explanation:
+                          "A clear offer and real buyer psychology ensure every naira spent produces measurable sales.",
+                      },
+                    ],
+                  },
+                ],
         }
       : {
-          chapters: [
-            {
-              number: "01",
-              title: "Core Strategy & Step-by-Step Playbook",
-              detail: "Actionable framework ready to apply immediately.",
-            },
-          ],
+          chapters:
+            customHighlights.length > 0
+              ? customHighlights.map((h, i) => ({
+                  number: String(i + 1).padStart(2, "0"),
+                  title: h,
+                  detail:
+                    "Step-by-step breakdown ready to apply directly inside your business.",
+                }))
+              : [
+                  {
+                    number: "01",
+                    title: "Core Strategy & Step-by-Step Playbook",
+                    detail: "Actionable framework ready to apply immediately.",
+                  },
+                ],
         }),
   };
 

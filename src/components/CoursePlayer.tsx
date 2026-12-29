@@ -14,6 +14,44 @@ import {
 } from "lucide-react";
 import type { StoreProduct } from "@/lib/products";
 
+function resolveVideoEmbed(
+  url?: string
+): { kind: "iframe" | "video"; src: string } | null {
+  if (!url?.trim()) return null;
+  const trimmed = url.trim();
+
+  // YouTube (watch, youtu.be, shorts, embed)
+  const ytMatch = trimmed.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
+  );
+  if (ytMatch) {
+    return {
+      kind: "iframe",
+      src: `https://www.youtube.com/embed/${ytMatch[1]}?rel=0&modestbranding=1`,
+    };
+  }
+
+  // Vimeo
+  const vimeoMatch = trimmed.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vimeoMatch) {
+    return {
+      kind: "iframe",
+      src: `https://player.vimeo.com/video/${vimeoMatch[1]}`,
+    };
+  }
+
+  // Google Drive file link
+  const driveMatch = trimmed.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+  if (driveMatch) {
+    return {
+      kind: "iframe",
+      src: `https://drive.google.com/file/d/${driveMatch[1]}/preview`,
+    };
+  }
+
+  return { kind: "video", src: trimmed };
+}
+
 export function CoursePlayer({ product }: { product: StoreProduct }) {
   const modules = product.modules || [];
   const storageKey = `ajirenike_course_progress_${product.slug}`;
@@ -135,38 +173,54 @@ export function CoursePlayer({ product }: { product: StoreProduct }) {
           <div className="space-y-6 lg:col-span-8">
             {/* Video Lesson Frame */}
             <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#111111]">
-              <div className="relative flex aspect-video flex-col items-center justify-center bg-[#080808] p-6 text-center">
-                {activeModule.videoUrl ? (
-                  <video
-                    src={activeModule.videoUrl}
-                    controls
-                    className="h-full w-full object-contain"
-                  />
-                ) : (
-                  <>
-                    <img
-                      src={product.image}
-                      alt={activeModule.title}
-                      className="absolute inset-0 h-full w-full object-cover opacity-25"
-                    />
-                    <div className="relative z-10 flex flex-col items-center">
-                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#FF5500] text-white shadow-2xl">
-                        <Play className="ml-1 h-7 w-7 fill-current" />
-                      </span>
-                      <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-[#FF8C52]">
-                        MODULE {activeModule.number} · {activeModule.duration}
-                      </p>
-                      <h2 className="font-display mt-1.5 max-w-lg text-lg font-bold text-white sm:text-2xl">
-                        {activeModule.title}
-                      </h2>
-                      <p className="mt-2 max-w-md text-xs text-white/65">
-                        Upload your MP4 or embed link in{" "}
-                        <code className="text-white/90">src/lib/products.ts</code>{" "}
-                        to stream this lesson live here.
-                      </p>
+              <div className="relative flex aspect-video flex-col items-center justify-center bg-[#080808] text-center">
+                {(() => {
+                  const media = resolveVideoEmbed(activeModule.videoUrl);
+                  if (media?.kind === "iframe") {
+                    return (
+                      <iframe
+                        src={media.src}
+                        title={activeModule.title}
+                        className="h-full w-full border-0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                        allowFullScreen
+                      />
+                    );
+                  }
+                  if (media?.kind === "video") {
+                    return (
+                      <video
+                        src={media.src}
+                        controls
+                        className="h-full w-full object-contain"
+                      />
+                    );
+                  }
+                  return (
+                    <div className="relative flex h-full w-full flex-col items-center justify-center p-6">
+                      <img
+                        src={product.image}
+                        alt={activeModule.title}
+                        className="absolute inset-0 h-full w-full object-cover opacity-25"
+                      />
+                      <div className="relative z-10 flex flex-col items-center">
+                        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#FF5500] text-white shadow-2xl">
+                          <Play className="ml-1 h-7 w-7 fill-current" />
+                        </span>
+                        <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-[#FF8C52]">
+                          MODULE {activeModule.number} · {activeModule.duration}
+                        </p>
+                        <h2 className="font-display mt-1.5 max-w-lg text-lg font-bold text-white sm:text-2xl">
+                          {activeModule.title}
+                        </h2>
+                        <p className="mt-2 max-w-md text-xs text-white/65">
+                          Paste your Unlisted YouTube, Vimeo, or Google Drive
+                          video link for this module in Admin to stream live here.
+                        </p>
+                      </div>
                     </div>
-                  </>
-                )}
+                  );
+                })()}
               </div>
 
               {/* Lesson Controls & Offline Download */}
