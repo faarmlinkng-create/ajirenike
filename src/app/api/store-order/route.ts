@@ -85,6 +85,50 @@ export async function POST(req: Request) {
         ? `${SITE_URL}/learn/${product.slug}`
         : `${SITE_URL}${product.downloadUrl}`;
 
+    // Automatic Live Paystack Checkout for any NGN online course/product purchase
+    let livePaystackUrl: string | null = product.paystackUrl || null;
+    if (
+      !isTransfer &&
+      currency === "NGN" &&
+      amountNum > 0 &&
+      process.env.PAYSTACK_SECRET_KEY?.trim()
+    ) {
+      try {
+        const psRes = await fetch(
+          "https://api.paystack.co/transaction/initialize",
+          {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY.trim()}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              email: body.email.trim(),
+              amount: amountNum * 100, // kobo
+              currency: "NGN",
+              reference: orderId,
+              callback_url: `${accessLink}?paid=true&ref=${orderId}`,
+              metadata: {
+                buyerName: body.fullName.trim(),
+                whatsapp: body.whatsapp.trim(),
+                productSlug: product.slug,
+                productTitle: product.title,
+              },
+            }),
+          }
+        );
+        const psData = (await psRes.json()) as {
+          status?: boolean;
+          data?: { authorization_url?: string };
+        };
+        if (psData?.status && psData?.data?.authorization_url) {
+          livePaystackUrl = psData.data.authorization_url;
+        }
+      } catch {
+        // Fallback to manual paystackUrl if configured
+      }
+    }
+
     const apiKey = process.env.BREVO_API_KEY?.trim();
     const senderEmail =
       process.env.BREVO_SENDER_EMAIL?.trim() || "bajirenike@gmail.com";
@@ -160,7 +204,7 @@ export async function POST(req: Request) {
       paymentMethod: body.paymentMethod,
       pendingVerification: isTransfer,
       accessLink,
-      paystackUrl: product.paystackUrl || null,
+      paystackUrl: livePaystackUrl,
     });
   } catch {
     return NextResponse.json(
