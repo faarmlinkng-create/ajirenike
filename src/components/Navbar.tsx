@@ -252,8 +252,8 @@ export function Navbar() {
 
             {/* Clean Internal Scrollable Content */}
             <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-6">
-              {/* Primary Pages Immediately Visible at Top */}
-              <div className="space-y-1.5">
+              {/* Primary Pages Immediately Visible at Top — Sleek & Compact */}
+              <div className="space-y-1">
                 {PRIMARY_MOBILE_LINKS.map((item) => {
                   const isActive =
                     item.href === "/"
@@ -264,7 +264,7 @@ export function Navbar() {
                       key={item.href}
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className={`flex items-center justify-between rounded-xl px-4 py-3.5 text-lg font-bold transition-colors ${
+                      className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-bold transition-colors ${
                         isActive
                           ? "bg-[#FF5500]/15 text-[#FF5500]"
                           : item.highlight
@@ -273,7 +273,7 @@ export function Navbar() {
                       }`}
                     >
                       <span>{item.label}</span>
-                      <ArrowUpRight className="h-4 w-4 shrink-0 text-[#FF5500]" />
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#FF5500]" />
                     </Link>
                   );
                 })}

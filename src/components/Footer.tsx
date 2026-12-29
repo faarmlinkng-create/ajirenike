@@ -5,8 +5,8 @@ import { BrandLogo } from "./BrandLogo";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#0A0A0A] text-white">
-      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12">
+    <footer className="relative mt-0 border-t-2 border-[#FF5500]/30 bg-[#050505] text-white shadow-[0_-20px_50px_rgba(0,0,0,0.6)]">
+      <div className="mx-auto max-w-7xl px-5 pb-10 pt-14 sm:px-8 sm:pb-12 sm:pt-16">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
           {/* Brand Summary + Direct Contact Pills */}
           <div className="lg:col-span-5">
