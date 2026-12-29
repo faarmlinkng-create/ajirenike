@@ -5,6 +5,7 @@ export const SITE_URL = "https://ajirenike.com";
 
 export const BRAND = {
   name: "Ajirenike",
+  fullName: "Ajirenike Babatope",
   handle: "@Ajirenikebabatope",
   jobTitle: "Marketing Strategist & Business Builder",
   email: "bajirenike@gmail.com",

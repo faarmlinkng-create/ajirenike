@@ -54,13 +54,21 @@ export default async function CityPage({
 
   const serviceSchema = {
     "@context": "https://schema.org",
-    "@type": "Service",
+    "@type": ["Service", "LocalBusiness"],
     "@id": `${url}#service`,
-    name: `Marketing strategy and growth systems in ${page.name}`,
-    serviceType: "Marketing agency",
+    name: `Ajirenike — Marketing Agency in ${page.name}, Nigeria`,
+    serviceType: "Marketing Agency & Growth Systems",
     description: page.metaDescription,
     url,
+    image: absoluteUrl("/images/ajirenike-portrait.jpg"),
+    email: BRAND.email,
     provider: { "@id": `${absoluteUrl("/")}#business` },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: page.name,
+      addressRegion: page.state,
+      addressCountry: "NG",
+    },
     areaServed: {
       "@type": "City",
       name: page.name,
