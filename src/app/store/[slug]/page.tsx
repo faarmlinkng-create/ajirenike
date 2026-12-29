@@ -3,21 +3,14 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   ArrowDown,
-  BookOpen,
   CheckCircle2,
-  Download,
-  GraduationCap,
   PlayCircle,
-  ShieldCheck,
 } from "lucide-react";
 import { STORE_PRODUCTS } from "@/lib/products";
 import { getLiveProductBySlug } from "@/lib/store-db";
 import { ProductCheckoutBox } from "@/components/ProductCheckoutBox";
-import {
-  BeforeAfterCostCards,
-  SalesImpactChart,
-  SalesReviewsStrip,
-} from "@/components/SalesImpactVisual";
+import { SalesDoodleExplainer } from "@/components/SalesDoodleExplainer";
+import { SalesReviewsStrip } from "@/components/SalesImpactVisual";
 
 export const dynamic = "force-dynamic";
 
@@ -34,7 +27,7 @@ export async function generateMetadata({
   const product = getLiveProductBySlug(slug);
   if (!product) return { title: "Product | Ajirenike" };
   return {
-    title: `${product.title} | Ajirenike Store`,
+    title: `${product.title} | Ajirenike`,
     description: product.subtitle,
   };
 }
@@ -50,18 +43,10 @@ export default async function ProductDetailPage({
 
   const isCourse = product.type === "video-course";
 
-  const pains = [
-    "Boosting posts and hoping for sales without knowing why people scroll past.",
-    "Watching competitors with weaker products outsell you every single week.",
-    "Spending hours watching random free tips that never connect into one clear system.",
-  ];
-
-  const gains = product.highlights;
-
   return (
     <main className="min-h-screen bg-[#F8F7F4] text-[#0A0A0A]">
-      {/* 1. HIGH-CONVERTING SALES HERO */}
-      <section className="relative overflow-hidden bg-[#0A0A0A] pb-14 pt-28 text-white sm:pb-20 sm:pt-36">
+      {/* 1. TIGHT, DIRECT SALES HERO */}
+      <section className="relative overflow-hidden bg-[#0A0A0A] pb-10 pt-24 text-white sm:pb-14 sm:pt-32">
         <img
           src={product.image}
           alt={product.title}
@@ -75,124 +60,110 @@ export default async function ProductDetailPage({
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/65 transition-colors hover:text-[#FF5500]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Courses &amp; Playbooks
+            All Courses &amp; Playbooks
           </Link>
 
-          <p className="mt-5 text-xs font-bold uppercase tracking-[0.2em] text-[#FF5500]">
-            {product.badge}
-          </p>
-          <h1 className="font-display mt-2.5 max-w-3xl text-3xl font-bold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">
+          <h1 className="font-display mt-4 max-w-3xl text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl">
             {product.title}
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
             {product.subtitle}
           </p>
 
-          {/* Instant Action Buttons */}
-          <div className="mt-7 flex flex-wrap items-center gap-3.5">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
               href="#checkout"
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-[#FF5500] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-[#E64C00]"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-[#FF5500] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#E64C00]"
             >
-              {isCourse ? "Get Instant Course Access" : "Get Instant PDF Access"}
+              Buy Now
               <ArrowDown className="h-4 w-4 shrink-0" />
             </a>
             {isCourse && (
               <Link
                 href={`/learn/${product.slug}`}
-                className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-white/20 bg-white/[0.06] px-5 py-3.5 text-sm font-bold text-white transition-colors hover:border-[#FF5500]"
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-white/20 bg-white/[0.06] px-5 py-3 text-sm font-bold text-white hover:border-[#FF5500]"
               >
                 <PlayCircle className="h-4 w-4 text-[#FF5500]" />
-                Preview Learning Portal
+                Preview Course
               </Link>
             )}
           </div>
         </div>
       </section>
 
-      {/* 2. SALES STORY, VISUAL IMPACT & CHECKOUT */}
-      <section className="mx-auto max-w-6xl px-6 py-12 sm:px-8 sm:py-16">
-        <div className="grid gap-10 lg:grid-cols-12">
-          {/* Left: Visual Sales Breakdown */}
-          <div className="space-y-8 lg:col-span-7">
-            {/* Before vs After Pain & Gain */}
-            <BeforeAfterCostCards pains={pains} gains={gains} />
+      {/* 2. STORY-DRIVEN DIRECT RESPONSE BODY + STICKY CHECKOUT */}
+      <section className="mx-auto max-w-6xl px-6 py-10 sm:px-8 sm:py-14">
+        <div className="grid gap-8 lg:grid-cols-12">
+          {/* Left: Conversational Story -> Doodle -> What You Learn */}
+          <div className="space-y-6 lg:col-span-7">
+            <div className="space-y-4 text-[15px] leading-[1.8] text-[#2A2A2A] sm:text-base">
+              <p className="font-display text-2xl font-bold leading-snug text-[#0A0A0A]">
+                Be honest with yourself for one minute.
+              </p>
+              <p>
+                You know your product is good. You know that once somebody
+                actually buys from you, they love it. Yet you still find
+                yourself posting every week, boosting ads, and getting random
+                &ldquo;how much?&rdquo; messages that go quiet the moment you
+                mention your price.
+              </p>
+              <p>
+                Trust me, it is not because people do not have money. It is
+                because nobody showed you how to connect your offer to how real
+                buyers actually think. I built{" "}
+                <strong className="text-[#0A0A0A]">{product.title}</strong> to
+                hand you that exact system in plain, simple steps you can use
+                today.
+              </p>
+            </div>
 
-            {/* Visual Results Chart */}
-            <SalesImpactChart
-              title="Why founders apply this right away"
-              rows={[
-                {
-                  label: "Clarity on Offer & Positioning",
-                  beforeLabel: "Guessing (20%)",
-                  beforePct: 22,
-                  afterLabel: "Crystal Clear (94%)",
-                  afterPct: 94,
-                },
-                {
-                  label: "Ad & Content Conversion Efficiency",
-                  beforeLabel: "Random Boosts (18%)",
-                  beforePct: 20,
-                  afterLabel: "Buyer Psychology (85%)",
-                  afterPct: 85,
-                },
-              ]}
+            {/* Hand-Drawn Visual Doodle Inside the Story */}
+            <SalesDoodleExplainer
+              leftTop="Boosting Posts"
+              leftBottom="Price Questions"
+              arrowLabel="Inside This Guide"
+              rightTop="Buyer Psychology"
+              rightBottom="Ready Buyers Daily"
+              caption="Simple lessons you can watch, download, and apply immediately."
             />
 
-            {/* Compact Curriculum / Chapters */}
-            {isCourse && product.modules ? (
-              <div className="rounded-2xl border border-[#0A0A0A]/10 bg-white p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="font-display text-xl font-bold text-[#0A0A0A]">
-                    What Is Inside This Course
-                  </h2>
-                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#FF5500]/10 px-3 py-1 text-xs font-bold text-[#FF5500]">
-                    <GraduationCap className="h-3.5 w-3.5" />
-                    Watch Online · Download · Quiz
-                  </span>
-                </div>
+            {/* Compact Breakdown of What They Get */}
+            <div className="rounded-2xl border border-[#0A0A0A]/10 bg-white p-5 sm:p-6">
+              <h2 className="font-display text-lg font-bold text-[#0A0A0A]">
+                Here is what you will learn inside:
+              </h2>
 
+              {isCourse && product.modules ? (
                 <div className="mt-4 space-y-2.5">
                   {product.modules.map((mod) => (
                     <div
                       key={mod.id}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#0A0A0A]/8 bg-[#F8F7F4] px-4 py-3"
+                      className="flex items-start gap-3 rounded-xl bg-[#F8F7F4] px-4 py-3"
                     >
-                      <div className="flex items-center gap-3">
-                        <span className="rounded-md bg-[#0A0A0A] px-2 py-0.5 text-[11px] font-bold text-white">
-                          {mod.number}
-                        </span>
-                        <span className="font-display text-sm font-bold text-[#0A0A0A] sm:text-base">
-                          {mod.title}
-                        </span>
-                      </div>
-                      <span className="inline-flex items-center gap-2 text-[11px] font-semibold text-[#555555]">
-                        <span>{mod.duration}</span>
-                        <span>·</span>
-                        <Download className="h-3 w-3 text-[#FF5500]" />
-                        <span>Quiz</span>
+                      <span className="mt-0.5 rounded bg-[#0A0A0A] px-2 py-0.5 text-[11px] font-bold text-white">
+                        {mod.number}
                       </span>
+                      <div>
+                        <p className="font-display text-sm font-bold text-[#0A0A0A]">
+                          {mod.title}
+                        </p>
+                        <p className="mt-0.5 text-xs text-[#555555]">
+                          {mod.summary}
+                        </p>
+                      </div>
                     </div>
                   ))}
                 </div>
-              </div>
-            ) : (
-              product.chapters && (
-                <div className="rounded-2xl border border-[#0A0A0A]/10 bg-white p-6">
-                  <div className="flex items-center gap-2">
-                    <BookOpen className="h-5 w-5 text-[#FF5500]" />
-                    <h2 className="font-display text-xl font-bold text-[#0A0A0A]">
-                      Inside This Playbook
-                    </h2>
-                  </div>
+              ) : (
+                product.chapters && (
                   <div className="mt-4 space-y-2.5">
                     {product.chapters.map((ch) => (
                       <div
                         key={ch.number}
-                        className="rounded-xl border border-[#0A0A0A]/8 bg-[#F8F7F4] px-4 py-3"
+                        className="rounded-xl bg-[#F8F7F4] px-4 py-3"
                       >
                         <p className="font-display text-sm font-bold text-[#0A0A0A]">
-                          <span className="mr-2 text-[#FF5500]">
+                          <span className="mr-1.5 text-[#FF5500]">
                             {ch.number}.
                           </span>
                           {ch.title}
@@ -203,20 +174,20 @@ export default async function ProductDetailPage({
                       </div>
                     ))}
                   </div>
-                </div>
-              )
-            )}
+                )
+              )}
+            </div>
 
             {/* Who It Is For */}
-            <div className="rounded-2xl border border-[#0A0A0A]/10 bg-white p-6">
+            <div className="rounded-2xl border border-[#0A0A0A]/10 bg-white p-5 sm:p-6">
               <h2 className="font-display text-lg font-bold text-[#0A0A0A]">
-                Made specifically for you if...
+                This is for you if:
               </h2>
-              <ul className="mt-3.5 space-y-2.5">
+              <ul className="mt-3 space-y-2">
                 {product.whoItIsFor.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2.5 text-sm text-[#333333]"
+                    className="flex items-start gap-2 text-sm text-[#333333]"
                   >
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5500]" />
                     <span>{item}</span>
@@ -226,35 +197,23 @@ export default async function ProductDetailPage({
             </div>
           </div>
 
-          {/* Right: Sticky 2-Option Checkout (Paystack + Bank Transfer) */}
+          {/* Right: Clean Sticky Checkout */}
           <div id="checkout" className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <ProductCheckoutBox product={product} />
-
-              <div className="mt-4 rounded-xl border border-[#0A0A0A]/10 bg-white p-4 text-xs leading-relaxed text-[#444444]">
-                <p className="flex items-center gap-1.5 font-bold text-[#0A0A0A]">
-                  <ShieldCheck className="h-4 w-4 text-[#FF5500]" />
-                  Instant Support &amp; 1-on-1 Path
-                </p>
-                <p className="mt-1">
-                  Every buyer gets direct email delivery plus a clear path to
-                  apply for 1-on-1 strategy with Ajirenike whenever you are
-                  ready to scale faster.
-                </p>
-              </div>
             </div>
           </div>
         </div>
 
-        {/* 3. REAL STUDENT & BUYER REVIEWS */}
-        <div className="mt-14 border-t border-[#0A0A0A]/10 pt-12">
+        {/* 3. BUYER REVIEWS */}
+        <div className="mt-10 border-t border-[#0A0A0A]/10 pt-10">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF5500]">
-            WHAT BUYERS &amp; FOUNDERS ARE SAYING
+            REVIEWS
           </p>
-          <h2 className="font-display mt-2 text-2xl font-bold text-[#0A0A0A] sm:text-4xl">
-            Real feedback from founders applying this.
+          <h2 className="font-display mt-1.5 text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
+            What founders say after going through it.
           </h2>
-          <div className="mt-6">
+          <div className="mt-5">
             <SalesReviewsStrip variant="store" />
           </div>
         </div>

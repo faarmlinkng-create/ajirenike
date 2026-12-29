@@ -343,10 +343,8 @@ export function ProductCheckoutBox({ product }: { product: StoreProduct }) {
             {loading
               ? "Processing..."
               : paymentMethod === "Bank Transfer"
-                ? `I Have Transferred ${formatCurrency(price, currency)}`
-                : isCourse
-                  ? `Pay Online & Unlock Course (${formatCurrency(price, currency)})`
-                  : `Pay Online & Download PDF (${formatCurrency(price, currency)})`}
+                ? `Confirm Transfer (${formatCurrency(price, currency)})`
+                : `Buy Now (${formatCurrency(price, currency)})`}
           </button>
 
           {isCourse && (
@@ -355,7 +353,7 @@ export function ProductCheckoutBox({ product }: { product: StoreProduct }) {
               className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#0A0A0A]/15 px-4 py-2.5 text-xs font-bold text-[#0A0A0A] transition-colors hover:border-[#FF5500] hover:text-[#FF5500]"
             >
               <PlayCircle className="h-3.5 w-3.5" />
-              Preview Course Portal &amp; Quiz Experience
+              Preview Course
             </Link>
           )}
 
