@@ -69,7 +69,7 @@ export function InstagramReelsSection({
           Swipe across videos →
         </p>
 
-        <div className="-mx-6 mt-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 no-scrollbar lg:mx-0 lg:mt-10 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0">
+        <div className="-mx-6 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 no-scrollbar lg:mx-0 lg:mt-10 lg:grid lg:grid-cols-5 lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0">
           {reels.map((reel) => {
             const hasDirectEmbed = Boolean(
               extractInstagramEmbedUrl(reel.instagramUrl)
