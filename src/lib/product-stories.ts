@@ -130,6 +130,59 @@ export const PRODUCT_SALES_STORIES: Record<string, ProductSalesStory> = {
     ],
   },
 
+  "1000-customers-without-dancing": {
+    openingHeadline:
+      "You do not need to dance on TikTok or chase viral trends just to get steady paying customers every month.",
+    openingParagraphs: [
+      "Almost every business owner online today has been told the exact same lie: that if you are not jumping on trending sounds or dancing on camera every morning, nobody will buy from you.",
+      "I wrote this free playbook to show you the calm, repeatable system that actually drives 1,000+ monthly customers for real brands—using buyer psychology, sharp offers, clean paid ads, and automated WhatsApp follow-up.",
+      "You can download it free right below without even filling out a form, read it in 15 quiet minutes, and apply it straight to your business today.",
+    ],
+    painQuestions: [
+      "Do you feel pressured to chase TikTok trends that do not even fit your personality or brand?",
+      "Are you tired of posting consistently yet still wondering where your next 50 buyers will come from?",
+      "Do you want a calm, proven marketing system that brings paying customers without turning you into a full-time entertainer?",
+    ],
+    rootCauseHeadline:
+      "Viral views do not equal bank alerts. Clear buyer systems do.",
+    rootCauseParagraphs: [
+      "When your offer speaks directly to a real problem and connects smoothly into WhatsApp or web checkout plus follow-up, you do not need millions of random views—just the right buyers seeing the right message every week.",
+    ],
+    costOfWaitingItems: [
+      "Wasting months chasing empty views instead of building a real customer acquisition engine.",
+      "Burning out creating content that entertains strangers who never actually buy.",
+    ],
+    doodle: {
+      leftTop: "Chasing Trends",
+      leftBottom: "Views Without Sales",
+      arrowLabel: "1,000-Customer Playbook",
+      rightTop: "Offer + Psychology",
+      rightBottom: "Steady Monthly Buyers",
+      caption: "Download free below and apply the exact framework today.",
+    },
+    roadmapTitle: "How to Use This Free Playbook Today",
+    roadmapSteps: [
+      {
+        phase: "15 Mins",
+        title: "Download & Read Straight Through",
+        detail:
+          "Click the free download button below and read the 3 core shifts without distractions.",
+      },
+      {
+        phase: "This Week",
+        title: "Tighten Your Offer & Buyer Message",
+        detail:
+          "Apply Chapter 2 so your very next post or ad speaks to ready buyers.",
+      },
+      {
+        phase: "This Month",
+        title: "Connect Acquisition, Conversion & Follow-Up",
+        detail:
+          "Put the loop to work—or apply to have me build the full system with you 1-on-1.",
+      },
+    ],
+  },
+
   "brand-people-love-playbook": {
     openingHeadline:
       "Why customers happily pay one brand double the price while ignoring cheaper competitors.",

@@ -213,15 +213,15 @@ export function HeroSection() {
             className="lg:col-span-5"
           >
             <div className="relative flex aspect-[4/4.6] flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-[#121212] p-5 text-white shadow-2xl sm:p-6">
-              {/* Slow Editorial Motion Backdrop */}
+              {/* Founder Portrait With Subtle Editorial Motion */}
               <motion.img
-                src="/images/about-portrait-bg.jpg"
-                alt="Ajirenike editorial portrait frame"
-                animate={{ scale: [1, 1.06, 1] }}
+                src="/images/ajirenike-portrait.jpg"
+                alt="Ajirenike — Marketing Strategist & Business Builder"
+                animate={{ scale: [1, 1.035, 1] }}
                 transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute inset-0 h-full w-full object-cover opacity-55"
+                className="absolute inset-0 h-full w-full object-cover object-top opacity-95"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/35 to-[#0A0A0A]/20" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/20 to-transparent" />
 
               {/* Clean Minimal Brand Mark */}
               <div className="relative z-10 flex items-center justify-between">

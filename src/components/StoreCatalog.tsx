@@ -76,6 +76,7 @@ export function StoreCatalog() {
       <div className="mt-7 grid gap-5 md:grid-cols-2">
         {filtered.map((product) => {
           const isCourse = product.type === "video-course";
+          const isFree = product.priceNGN === 0 && product.priceUSD === 0;
           const price =
             currency === "NGN" ? product.priceNGN : product.priceUSD;
 
@@ -103,8 +104,12 @@ export function StoreCatalog() {
                     {isCourse ? "Video Course" : "PDF Playbook"}
                   </span>
 
-                  <span className="whitespace-nowrap rounded-lg bg-[#FF5500] px-3 py-1 text-xs font-bold text-white">
-                    {formatCurrency(price, currency)}
+                  <span
+                    className={`whitespace-nowrap rounded-lg px-3 py-1 text-xs font-bold text-white ${
+                      isFree ? "bg-emerald-600" : "bg-[#FF5500]"
+                    }`}
+                  >
+                    {isFree ? "FREE" : formatCurrency(price, currency)}
                   </span>
                 </div>
               </div>
@@ -121,10 +126,18 @@ export function StoreCatalog() {
 
                 <div className="mt-5 flex items-center justify-between border-t border-[#0A0A0A]/10 pt-4">
                   <p className="font-display text-lg font-bold text-[#0A0A0A]">
-                    {formatCurrency(price, currency)}
+                    {isFree ? (
+                      <span className="text-emerald-600">Free Download</span>
+                    ) : (
+                      formatCurrency(price, currency)
+                    )}
                   </p>
                   <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#0A0A0A] px-4 py-2 text-xs font-bold text-white transition-colors group-hover:bg-[#FF5500]">
-                    {isCourse ? "View Course" : "Buy Now"}
+                    {isFree
+                      ? "Get Free PDF"
+                      : isCourse
+                        ? "View Course"
+                        : "Buy Now"}
                     <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                   </span>
                 </div>

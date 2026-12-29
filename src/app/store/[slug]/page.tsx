@@ -48,6 +48,7 @@ export default async function ProductDetailPage({
   if (!product) notFound();
 
   const isCourse = product.type === "video-course";
+  const isFree = product.priceNGN === 0 && product.priceUSD === 0;
   const story = getProductStory(product.slug);
 
   const courseFaqs = [
@@ -105,13 +106,24 @@ export default async function ProductDetailPage({
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a
-              href="#order-now"
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-[#FF5500] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-[#E64C00]"
-            >
-              Buy Now
-              <ArrowDown className="h-4 w-4 shrink-0" />
-            </a>
+            {isFree ? (
+              <a
+                href={product.downloadUrl}
+                download
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-[#FF5500] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-[#E64C00]"
+              >
+                Download Free PDF
+                <ArrowDown className="h-4 w-4 shrink-0" />
+              </a>
+            ) : (
+              <a
+                href="#order-now"
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-[#FF5500] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-[#E64C00]"
+              >
+                Buy Now
+                <ArrowDown className="h-4 w-4 shrink-0" />
+              </a>
+            )}
             {isCourse && (
               <Link
                 href={`/learn/${product.slug}`}
@@ -443,9 +455,13 @@ export default async function ProductDetailPage({
 
       <StickyMobileCta
         label={product.title}
-        sublabel={`₦${product.priceNGN.toLocaleString()} / $${product.priceUSD}`}
-        ctaText="Buy Now"
-        href="#order-now"
+        sublabel={
+          isFree
+            ? "100% Free PDF · 1-Click Download"
+            : `₦${product.priceNGN.toLocaleString()} / $${product.priceUSD}`
+        }
+        ctaText={isFree ? "Download Free" : "Buy Now"}
+        href={isFree ? product.downloadUrl : "#order-now"}
       />
     </main>
   );

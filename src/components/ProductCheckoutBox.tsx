@@ -36,7 +36,52 @@ export function ProductCheckoutBox({ product }: { product: StoreProduct }) {
   } | null>(null);
 
   const isCourse = product.type === "video-course";
+  const isFree = product.priceNGN === 0 && product.priceUSD === 0;
   const price = currency === "NGN" ? product.priceNGN : product.priceUSD;
+
+  if (isFree) {
+    return (
+      <div className="rounded-2xl border border-[#0A0A0A]/12 bg-white p-6 text-[#0A0A0A] shadow-xl sm:p-7">
+        <div className="flex items-center justify-between gap-3 border-b border-[#0A0A0A]/10 pb-4">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-600">
+              100% FREE PLAYBOOK
+            </p>
+            <p className="font-display mt-1 text-3xl font-bold text-[#0A0A0A]">
+              Free
+            </p>
+          </div>
+          <span className="rounded-lg bg-emerald-600 px-3 py-1 text-xs font-bold text-white">
+            No Form Needed
+          </span>
+        </div>
+
+        <p className="mt-4 text-sm leading-relaxed text-[#444444]">
+          Download your complete PDF copy right now in one click—no payment and
+          no form required.
+        </p>
+
+        <a
+          href={product.downloadUrl}
+          download
+          className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF5500] px-5 py-3.5 text-sm font-bold text-white shadow-md transition-colors hover:bg-[#E64C00]"
+        >
+          <Download className="h-4 w-4 shrink-0" />
+          Download Free PDF Now
+        </a>
+
+        <div className="mt-4 border-t border-[#0A0A0A]/10 pt-4 text-center">
+          <Link
+            href="/book"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0A0A0A] hover:text-[#FF5500]"
+          >
+            Want me to help you build this 1-on-1? Work With Me
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   function copyAccountNumber() {
     navigator.clipboard

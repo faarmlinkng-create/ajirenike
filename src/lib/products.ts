@@ -318,22 +318,63 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     ],
   },
   {
+    slug: "1000-customers-without-dancing",
+    type: "pdf-playbook",
+    badge: "FREE PDF PLAYBOOK · INSTANT DOWNLOAD",
+    title: "How to Get 1,000 Customers Monthly Without Dancing on TikTok",
+    subtitle:
+      "My practical guide to attracting steady, paying customers every month using real buyer psychology, clear offers, and automated conversion.",
+    description:
+      "Before you spend another naira boosting posts or forcing yourself to chase TikTok trends, read this free playbook. It breaks down the exact Acquisition, Conversion, and Retention structure I use to help real brands sell consistently.",
+    image: "/images/story-studio.jpg",
+    priceNGN: 0,
+    priceUSD: 0,
+    downloadUrl: "/guides/How-to-Get-1000-Customers-Without-Dancing-on-TikTok.pdf",
+    highlights: [
+      "100% Free — download directly in 1 click, no form required",
+      "Clear breakdown of why good products struggle to get steady sales",
+      "How to turn Instagram & WhatsApp attention into 24/7 paid orders",
+      "Actionable checklist you can apply to your business today",
+    ],
+    whoItIsFor: [
+      "Founders with a good product who do not want to dance on camera just to make sales",
+      "Business owners tired of inconsistent daily DMs and wasted ad boosts",
+    ],
+    chapters: [
+      {
+        number: "01",
+        title: "Why Attention Alone Never Pays the Bills",
+        detail: "The gap between getting views and getting real paying customers every month.",
+      },
+      {
+        number: "02",
+        title: "Building an Offer People Say Yes to Calmly",
+        detail: "How to stop competing on cheap discounts and frame real buyer value.",
+      },
+      {
+        number: "03",
+        title: "Acquisition, Conversion & Retention Working Together",
+        detail: "The exact loop that brings in 1,000+ monthly buyers without burning you out.",
+      },
+    ],
+  },
+  {
     slug: "brand-people-love-playbook",
     type: "pdf-playbook",
-    badge: "PDF PLAYBOOK · INSTANT DOWNLOAD",
+    badge: "FREE PDF PLAYBOOK · INSTANT DOWNLOAD",
     title: "How to Build a Brand People Love",
     subtitle:
       "The practical written guide to connecting human psychology and everyday lifestyle into your brand so buyers choose you first.",
     description:
-      "A clear, zero-fluff digital playbook you can read in one sitting and apply straight to your business. Covers positioning, storytelling, buyer trust, and turning one-time customers into loyal advocates.",
+      "A clear, zero-fluff free playbook you can read in one quiet sitting and apply straight to your business. Covers positioning, storytelling, buyer trust, and turning one-time customers into loyal advocates.",
     image: "/images/service-campaigns.jpg",
-    priceNGN: 15000,
-    priceUSD: 10,
+    priceNGN: 0,
+    priceUSD: 0,
     downloadUrl: "/guides/How-to-Build-a-Brand-People-Love.pdf",
     highlights: [
-      "Instant PDF download (phone & laptop friendly)",
-      "Automatically sent to your email for lifetime access",
-      "Real positioning frameworks you can apply today",
+      "100% Free — instant 1-click PDF download, no form required",
+      "Real positioning frameworks you can apply straight to your brand today",
+      "How to escape endless price wars with cheaper competitors",
       "Includes brand messaging & offer self-audit checklist",
     ],
     whoItIsFor: [
@@ -355,47 +396,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
         number: "03",
         title: "The Trust Loop: Content, Proof & Consistency",
         detail: "Simple weekly habits that turn silent followers into paying clients.",
-      },
-    ],
-  },
-  {
-    slug: "offer-and-campaign-blueprint",
-    type: "pdf-playbook",
-    badge: "PDF PLAYBOOK · INSTANT DOWNLOAD",
-    title: "The ₦500M Offer & Campaign Blueprint",
-    subtitle:
-      "The exact offer-curating and campaign launch workbook behind our highest-converting client campaigns.",
-    description:
-      "Step-by-step templates for building an irresistible offer, mapping a 30-day campaign rollout, briefing influencers, and connecting every click into WhatsApp or web checkout.",
-    image: "/images/story-studio.jpg",
-    priceNGN: 20000,
-    priceUSD: 15,
-    downloadUrl: "/guides/How-to-Get-1000-Customers-Without-Dancing-on-TikTok.pdf",
-    highlights: [
-      "Instant PDF download + automatic email copy",
-      "Offer-building worksheet with real examples",
-      "30-day campaign launch calendar & influencer brief template",
-      "WhatsApp & CRM follow-up message scripts",
-    ],
-    whoItIsFor: [
-      "Founders preparing to launch a new product or seasonal campaign",
-      "Marketing leads who want a proven launch checklist instead of guessing",
-    ],
-    chapters: [
-      {
-        number: "01",
-        title: "Building Your Flagship Offer Before Launch Day",
-        detail: "How to frame value so buyers feel silly saying no.",
-      },
-      {
-        number: "02",
-        title: "30-Day Campaign Rollout & Influencer Briefs",
-        detail: "Warm-up week, launch week, and closing week structured day by day.",
-      },
-      {
-        number: "03",
-        title: "Post-Click Conversion & 14-Day Follow-Up Scripts",
-        detail: "Word-for-word messages to close undecided buyers warmly.",
       },
     ],
   },

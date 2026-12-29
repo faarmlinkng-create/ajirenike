@@ -69,11 +69,11 @@ export default function AboutPage() {
             <div className="lg:col-span-5">
               <div className="relative aspect-[4/4.4] overflow-hidden rounded-2xl border border-white/15 bg-[#141414] shadow-2xl">
                 <img
-                  src="/images/about-portrait-bg.jpg"
-                  alt="Ajirenike portrait"
-                  className="h-full w-full object-cover opacity-80"
+                  src="/images/ajirenike-portrait.jpg"
+                  alt="Ajirenike — Marketing Strategist & Business Builder"
+                  className="h-full w-full object-cover object-top"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/85 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
                   <span className="inline-flex items-center gap-2 rounded-lg bg-[#0A0A0A]/80 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md">
                     <span className="h-2 w-2 rounded-full bg-[#FF5500]" />
