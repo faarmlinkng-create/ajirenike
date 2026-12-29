@@ -411,6 +411,27 @@ export function CoursePlayer({ product }: { product: StoreProduct }) {
                   );
                 })}
               </div>
+
+              {/* Clean Work With Me Ascension Card Inside Learning Workspace */}
+              <div className="mt-6 rounded-xl border border-[#FF5500]/30 bg-[#141110] p-4">
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#FF5500]">
+                  NEED 1-ON-1 HELP?
+                </p>
+                <p className="font-display mt-1 text-sm font-bold text-white">
+                  Want me to build this system for your brand?
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-white/65">
+                  I work with 5 brands every month to set up offers, ads, and
+                  24/7 conversion systems.
+                </p>
+                <Link
+                  href="/book"
+                  className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#FF5500] px-3.5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#E64C00]"
+                >
+                  Apply to Work With Me
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>

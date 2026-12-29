@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation";
-import { getProductBySlug, STORE_PRODUCTS } from "@/lib/products";
+import { STORE_PRODUCTS } from "@/lib/products";
+import { getLiveProductBySlug } from "@/lib/store-db";
 import { CoursePlayer } from "@/components/CoursePlayer";
+
+export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
   return STORE_PRODUCTS.filter((p) => p.type === "video-course").map((p) => ({
@@ -14,7 +17,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = getLiveProductBySlug(slug);
   if (!product) return { title: "Course Portal | Ajirenike" };
   return {
     title: `Learn: ${product.title} | Ajirenike`,
@@ -28,7 +31,7 @@ export default async function LearnCoursePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = getLiveProductBySlug(slug);
   if (!product || product.type !== "video-course") notFound();
 
   return <CoursePlayer product={product} />;

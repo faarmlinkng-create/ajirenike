@@ -1,7 +1,8 @@
 // Supabase-ready backend store for /admin Command Center.
-// Works immediately with seeded realistic data + live runtime mutations,
-// and can be switched to persistent Supabase Postgres in 2 minutes once
-// SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are added.
+// Supports CRM Leads, Strategy Bookings, Dynamic Courses/PDF Catalog,
+// Store Orders (Paystack + Bank Transfer Verification), and Traffic Analytics.
+
+import { STORE_PRODUCTS, type StoreProduct } from "./products";
 
 export interface AdminLead {
   id: string;
@@ -42,7 +43,9 @@ export interface AdminOrder {
   productTitle: string;
   productType: "video-course" | "pdf-playbook";
   amount: string;
-  status: "Paid" | "Pending";
+  paymentMethod: "Paystack / Card" | "Bank Transfer";
+  transferRef?: string;
+  status: "Paid" | "Pending Verification";
   createdAt: string;
 }
 
@@ -57,6 +60,7 @@ interface InMemoryDB {
   leads: AdminLead[];
   bookings: AdminBooking[];
   orders: AdminOrder[];
+  products: StoreProduct[];
   traffic: TrafficEvent[];
 }
 
@@ -64,6 +68,7 @@ const globalForDb = globalThis as unknown as { __ajirenikeDb?: InMemoryDB };
 
 function createSeedDb(): InMemoryDB {
   return {
+    products: STORE_PRODUCTS.map((p) => ({ ...p })),
     leads: [
       {
         id: "APP-DEMO01",
@@ -147,6 +152,7 @@ function createSeedDb(): InMemoryDB {
         productTitle: "The Psychology of Selling Online",
         productType: "video-course",
         amount: "₦45,000",
+        paymentMethod: "Paystack / Card",
         status: "Paid",
         createdAt: new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString(),
       },
@@ -159,8 +165,10 @@ function createSeedDb(): InMemoryDB {
         productTitle: "How to Build a Brand People Love",
         productType: "pdf-playbook",
         amount: "₦15,000",
-        status: "Paid",
-        createdAt: new Date(Date.now() - 1000 * 60 * 60 * 26).toISOString(),
+        paymentMethod: "Bank Transfer",
+        transferRef: "GTB-TRF-992841",
+        status: "Pending Verification",
+        createdAt: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(),
       },
     ],
     traffic: [
@@ -181,6 +189,14 @@ export function getAdminDb(): InMemoryDB {
     globalForDb.__ajirenikeDb = createSeedDb();
   }
   return globalForDb.__ajirenikeDb;
+}
+
+export function getLiveProducts(): StoreProduct[] {
+  return getAdminDb().products;
+}
+
+export function getLiveProductBySlug(slug: string): StoreProduct | undefined {
+  return getAdminDb().products.find((p) => p.slug === slug);
 }
 
 export function addLeadToDb(lead: AdminLead) {

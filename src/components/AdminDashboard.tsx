@@ -4,21 +4,26 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   BarChart3,
+  BookOpen,
   Calendar,
+  CheckCircle2,
   ExternalLink,
   Lock,
   LogOut,
   MessageCircle,
+  Plus,
   ShoppingBag,
   Trash2,
   Users,
 } from "lucide-react";
 import type { AdminBooking, AdminLead, AdminOrder } from "@/lib/store-db";
+import type { ProductType, StoreProduct } from "@/lib/products";
 
 interface AdminPayload {
   leads: AdminLead[];
   bookings: AdminBooking[];
   orders: AdminOrder[];
+  products: StoreProduct[];
   analytics: {
     totalVisits: number;
     mobilePercent: number;
@@ -28,7 +33,7 @@ interface AdminPayload {
   databaseMode: string;
 }
 
-type TabKey = "overview" | "leads" | "bookings" | "orders";
+type TabKey = "overview" | "leads" | "bookings" | "orders" | "products";
 
 export function AdminDashboard() {
   const [password, setPassword] = useState("");
@@ -37,6 +42,17 @@ export function AdminDashboard() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [tab, setTab] = useState<TabKey>("overview");
+
+  // New Course / PDF Upload Form State
+  const [newTitle, setNewTitle] = useState("");
+  const [newSubtitle, setNewSubtitle] = useState("");
+  const [newType, setNewType] = useState<ProductType>("video-course");
+  const [newPriceNGN, setNewPriceNGN] = useState("35000");
+  const [newPriceUSD, setNewPriceUSD] = useState("25");
+  const [newPaystackUrl, setNewPaystackUrl] = useState("");
+  const [newVideoUrl, setNewVideoUrl] = useState("");
+  const [newDownloadUrl, setNewDownloadUrl] = useState("");
+  const [savingProduct, setSavingProduct] = useState(false);
 
   async function fetchDashboard(pass: string) {
     setLoading(true);
@@ -66,7 +82,7 @@ export function AdminDashboard() {
   }
 
   async function updateStatus(
-    entity: "lead" | "booking",
+    entity: "lead" | "booking" | "order",
     id: string,
     status: string
   ) {
@@ -82,7 +98,65 @@ export function AdminDashboard() {
     await fetchDashboard(authedPass);
   }
 
-  async function deleteRecord(entity: "lead" | "booking", id: string) {
+  async function updateProductPrice(
+    slug: string,
+    priceNGN: number,
+    paystackUrl?: string
+  ) {
+    if (!authedPass) return;
+    await fetch("/api/admin", {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        "x-admin-pass": authedPass,
+      },
+      body: JSON.stringify({
+        entity: "product",
+        id: slug,
+        priceNGN,
+        paystackUrl,
+      }),
+    });
+    await fetchDashboard(authedPass);
+  }
+
+  async function handleCreateProduct(e: React.FormEvent) {
+    e.preventDefault();
+    if (!authedPass || !newTitle.trim()) return;
+    setSavingProduct(true);
+    try {
+      await fetch("/api/admin", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-pass": authedPass,
+        },
+        body: JSON.stringify({
+          title: newTitle.trim(),
+          subtitle: newSubtitle.trim(),
+          type: newType,
+          priceNGN: Number(newPriceNGN),
+          priceUSD: Number(newPriceUSD),
+          paystackUrl: newPaystackUrl.trim() || undefined,
+          videoUrl: newVideoUrl.trim() || undefined,
+          downloadUrl: newDownloadUrl.trim() || undefined,
+        }),
+      });
+      setNewTitle("");
+      setNewSubtitle("");
+      setNewPaystackUrl("");
+      setNewVideoUrl("");
+      setNewDownloadUrl("");
+      await fetchDashboard(authedPass);
+    } finally {
+      setSavingProduct(false);
+    }
+  }
+
+  async function deleteRecord(
+    entity: "lead" | "booking" | "product",
+    id: string
+  ) {
     if (!authedPass) return;
     await fetch(`/api/admin?entity=${entity}&id=${encodeURIComponent(id)}`, {
       method: "DELETE",
@@ -113,8 +187,8 @@ export function AdminDashboard() {
             Ajirenike Admin Login
           </h1>
           <p className="mt-1.5 text-xs leading-relaxed text-white/60">
-            View traffic sources, CRM leads, strategy session bookings, and
-            course/PDF orders.
+            Manage traffic, CRM leads, bookings, bank transfer approvals, and
+            upload/price your courses &amp; PDFs.
           </p>
 
           <form onSubmit={handleLogin} className="mt-6 space-y-4">
@@ -203,8 +277,13 @@ export function AdminDashboard() {
               },
               {
                 id: "orders",
-                label: `Store Orders (${data.orders.length})`,
+                label: `Orders & Transfers (${data.orders.length})`,
                 icon: ShoppingBag,
+              },
+              {
+                id: "products",
+                label: `Courses & PDFs (${data.products.length})`,
+                icon: BookOpen,
               },
             ] as const
           ).map((item) => {
@@ -264,13 +343,12 @@ export function AdminDashboard() {
                   {data.orders.length}
                 </p>
                 <p className="mt-1 text-[11px] text-emerald-400">
-                  Instant access active
+                  Paystack + Transfers
                 </p>
               </div>
             </div>
 
             <div className="grid gap-6 lg:grid-cols-2">
-              {/* Traffic Sources */}
               <div className="rounded-2xl border border-white/12 bg-[#111111] p-6">
                 <h2 className="font-display text-lg font-bold text-white">
                   Where Visitors Are Coming From
@@ -300,7 +378,6 @@ export function AdminDashboard() {
                 </div>
               </div>
 
-              {/* Top Pages */}
               <div className="rounded-2xl border border-white/12 bg-[#111111] p-6">
                 <h2 className="font-display text-lg font-bold text-white">
                   Most Visited Pages
@@ -469,7 +546,7 @@ export function AdminDashboard() {
           </div>
         )}
 
-        {/* TAB 4: STORE ORDERS */}
+        {/* TAB 4: STORE ORDERS & BANK TRANSFER APPROVALS */}
         {tab === "orders" && (
           <div className="mt-7 space-y-4">
             {data.orders.map((ord) => (
@@ -482,28 +559,274 @@ export function AdminDashboard() {
                     <h3 className="font-display text-base font-bold text-white sm:text-lg">
                       {ord.productTitle}
                     </h3>
-                    <span className="rounded-md bg-emerald-500/20 px-2 py-0.5 text-[11px] font-bold text-emerald-300">
+                    <span
+                      className={`rounded-md px-2 py-0.5 text-[11px] font-bold ${
+                        ord.status === "Paid"
+                          ? "bg-emerald-500/20 text-emerald-300"
+                          : "bg-amber-500/20 text-amber-300"
+                      }`}
+                    >
                       {ord.amount} · {ord.status}
+                    </span>
+                    <span className="rounded-md bg-white/10 px-2 py-0.5 text-[11px] text-white/75">
+                      {ord.paymentMethod}
                     </span>
                   </div>
                   <p className="mt-1 text-xs text-white/65">
                     Buyer: {ord.buyerName} · {ord.email} · {ord.whatsapp}
                   </p>
+                  {ord.transferRef && (
+                    <p className="mt-1 text-xs font-semibold text-[#FF8C52]">
+                      Transfer Ref: {ord.transferRef}
+                    </p>
+                  )}
                 </div>
 
-                <Link
-                  href={
-                    ord.productType === "video-course"
-                      ? `/learn/${ord.productSlug}`
-                      : `/store/${ord.productSlug}`
-                  }
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-1.5 text-xs font-bold text-white hover:border-[#FF5500]"
-                >
-                  Open Product
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </Link>
+                <div className="flex flex-wrap items-center gap-2">
+                  {ord.status === "Pending Verification" && (
+                    <button
+                      type="button"
+                      onClick={() => updateStatus("order", ord.id, "Paid")}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#FF5500] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#E64C00]"
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      Approve &amp; Email Access
+                    </button>
+                  )}
+
+                  <a
+                    href={buildWhatsAppLink(ord.whatsapp, ord.buyerName)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-500"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    WhatsApp
+                  </a>
+                </div>
               </div>
             ))}
+          </div>
+        )}
+
+        {/* TAB 5: UPLOAD & MANAGE COURSES & PDFs */}
+        {tab === "products" && (
+          <div className="mt-7 grid gap-8 lg:grid-cols-12">
+            {/* Left: Upload / Create New Course or PDF */}
+            <form
+              onSubmit={handleCreateProduct}
+              className="space-y-4 rounded-2xl border border-[#FF5500]/35 bg-[#141110] p-6 lg:col-span-5"
+            >
+              <div className="flex items-center gap-2 text-[#FF5500]">
+                <Plus className="h-5 w-5" />
+                <h2 className="font-display text-lg font-bold text-white">
+                  Upload New Course or PDF
+                </h2>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-white/75">
+                  Product Type
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  {(["video-course", "pdf-playbook"] as const).map((t) => (
+                    <button
+                      key={t}
+                      type="button"
+                      onClick={() => setNewType(t)}
+                      className={`rounded-xl border py-2 text-xs font-bold ${
+                        newType === t
+                          ? "border-[#FF5500] bg-[#FF5500] text-white"
+                          : "border-white/15 bg-[#0A0A0A] text-white/70"
+                      }`}
+                    >
+                      {t === "video-course" ? "Video Course" : "PDF Playbook"}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-white/75">
+                  Title
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={newTitle}
+                  onChange={(e) => setNewTitle(e.target.value)}
+                  placeholder="e.g. WhatsApp Sales Mastery"
+                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#FF5500]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-white/75">
+                  Short Description
+                </label>
+                <textarea
+                  rows={2}
+                  value={newSubtitle}
+                  onChange={(e) => setNewSubtitle(e.target.value)}
+                  placeholder="What problem does this solve for buyers?"
+                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#FF5500]"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-white/75">
+                    Price (₦ NGN)
+                  </label>
+                  <input
+                    type="number"
+                    required
+                    value={newPriceNGN}
+                    onChange={(e) => setNewPriceNGN(e.target.value)}
+                    className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#FF5500]"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-white/75">
+                    Price ($ USD)
+                  </label>
+                  <input
+                    type="number"
+                    required
+                    value={newPriceUSD}
+                    onChange={(e) => setNewPriceUSD(e.target.value)}
+                    className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#FF5500]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-white/75">
+                  Paystack Payment Link (optional — paste anytime)
+                </label>
+                <input
+                  type="url"
+                  value={newPaystackUrl}
+                  onChange={(e) => setNewPaystackUrl(e.target.value)}
+                  placeholder="https://paystack.shop/pay/..."
+                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#FF5500]"
+                />
+              </div>
+
+              {newType === "video-course" && (
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-white/75">
+                    Video Stream URL (MP4 / Cloud Link)
+                  </label>
+                  <input
+                    type="url"
+                    value={newVideoUrl}
+                    onChange={(e) => setNewVideoUrl(e.target.value)}
+                    placeholder="https://..."
+                    className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#FF5500]"
+                  />
+                </div>
+              )}
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-white/75">
+                  Downloadable File / PDF Link
+                </label>
+                <input
+                  type="text"
+                  value={newDownloadUrl}
+                  onChange={(e) => setNewDownloadUrl(e.target.value)}
+                  placeholder="/guides/my-playbook.pdf or Drive link"
+                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#FF5500]"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={savingProduct}
+                className="w-full rounded-xl bg-[#FF5500] px-5 py-3 text-sm font-bold text-white hover:bg-[#E64C00] disabled:opacity-50"
+              >
+                {savingProduct ? "Publishing..." : "Publish to Store"}
+              </button>
+            </form>
+
+            {/* Right: Existing Courses & PDFs List */}
+            <div className="space-y-4 lg:col-span-7">
+              {data.products.map((prod) => (
+                <div
+                  key={prod.slug}
+                  className="rounded-2xl border border-white/12 bg-[#111111] p-5"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div>
+                      <span className="rounded-md bg-[#FF5500]/15 px-2 py-0.5 text-[10px] font-bold uppercase text-[#FF8C52]">
+                        {prod.type === "video-course"
+                          ? "Video Course"
+                          : "PDF Playbook"}
+                      </span>
+                      <h3 className="font-display mt-2 text-lg font-bold text-white">
+                        {prod.title}
+                      </h3>
+                      <p className="mt-1 text-xs font-semibold text-white/75">
+                        ₦{prod.priceNGN.toLocaleString()} / ${prod.priceUSD}
+                        {prod.paystackUrl ? " · Paystack Connected" : " · Bank Transfer + Preview"}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const p = window.prompt(
+                            "Enter new NGN price:",
+                            String(prod.priceNGN)
+                          );
+                          if (p && !Number.isNaN(Number(p))) {
+                            updateProductPrice(prod.slug, Number(p), prod.paystackUrl);
+                          }
+                        }}
+                        className="rounded-lg border border-white/15 px-3 py-1.5 text-xs font-bold text-white hover:border-[#FF5500]"
+                      >
+                        Edit Price
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const link = window.prompt(
+                            "Paste Paystack Payment Link:",
+                            prod.paystackUrl || ""
+                          );
+                          if (link !== null) {
+                            updateProductPrice(prod.slug, prod.priceNGN, link.trim());
+                          }
+                        }}
+                        className="rounded-lg border border-white/15 px-3 py-1.5 text-xs font-bold text-[#FF8C52] hover:border-[#FF5500]"
+                      >
+                        Set Paystack Link
+                      </button>
+
+                      <Link
+                        href={`/store/${prod.slug}`}
+                        className="rounded-lg border border-white/15 p-1.5 text-white/70 hover:border-white"
+                        title="Open in Store"
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                      </Link>
+
+                      <button
+                        type="button"
+                        onClick={() => deleteRecord("product", prod.slug)}
+                        className="rounded-lg border border-white/12 p-1.5 text-white/55 hover:border-red-500 hover:text-red-400"
+                        title="Delete product"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         )}
       </div>

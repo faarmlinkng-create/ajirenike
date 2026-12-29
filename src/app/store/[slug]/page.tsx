@@ -8,8 +8,11 @@ import {
   GraduationCap,
   PlayCircle,
 } from "lucide-react";
-import { getProductBySlug, STORE_PRODUCTS } from "@/lib/products";
+import { STORE_PRODUCTS } from "@/lib/products";
+import { getLiveProductBySlug } from "@/lib/store-db";
 import { ProductCheckoutBox } from "@/components/ProductCheckoutBox";
+
+export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
   return STORE_PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -21,7 +24,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = getLiveProductBySlug(slug);
   if (!product) return { title: "Product | Ajirenike" };
   return {
     title: `${product.title} | Ajirenike Store`,
@@ -35,7 +38,7 @@ export default async function ProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = getLiveProductBySlug(slug);
   if (!product) notFound();
 
   const isCourse = product.type === "video-course";

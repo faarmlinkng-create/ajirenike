@@ -22,6 +22,11 @@ export const SITE_CONFIG = {
   socials: {
     instagram: "https://instagram.com/Ajirenikebabatope",
   },
+  bankTransfer: {
+    bankName: "GTBank / Providus (Update in Admin)",
+    accountName: "Ajirenike Marketing",
+    accountNumber: "0123456789",
+  },
 } as const;
 
 export function formatCurrency(amount: number, currency: CurrencyCode): string {

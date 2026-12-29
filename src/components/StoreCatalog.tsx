@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -11,16 +11,30 @@ import {
   PlayCircle,
 } from "lucide-react";
 import { formatCurrency, type CurrencyCode } from "@/lib/config";
-import { STORE_PRODUCTS, type ProductType } from "@/lib/products";
+import {
+  STORE_PRODUCTS,
+  type ProductType,
+  type StoreProduct,
+} from "@/lib/products";
 
 export function StoreCatalog() {
   const [filter, setFilter] = useState<"all" | ProductType>("all");
   const [currency, setCurrency] = useState<CurrencyCode>("NGN");
+  const [products, setProducts] = useState<StoreProduct[]>(STORE_PRODUCTS);
+
+  useEffect(() => {
+    fetch("/api/products")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.products?.length) setProducts(d.products);
+      })
+      .catch(() => {});
+  }, []);
 
   const filtered =
     filter === "all"
-      ? STORE_PRODUCTS
-      : STORE_PRODUCTS.filter((p) => p.type === filter);
+      ? products
+      : products.filter((p) => p.type === filter);
 
   return (
     <div>
