@@ -1,17 +1,20 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  ArrowLeft,
+  AlertCircle,
   ArrowDown,
+  ArrowLeft,
   CheckCircle2,
   PlayCircle,
-  AlertCircle,
+  ShieldCheck,
+  XCircle,
 } from "lucide-react";
 import { STORE_PRODUCTS } from "@/lib/products";
 import { getLiveProductBySlug } from "@/lib/store-db";
 import { ProductCheckoutBox } from "@/components/ProductCheckoutBox";
 import { SalesDoodleExplainer } from "@/components/SalesDoodleExplainer";
 import { SalesReviewsStrip } from "@/components/SalesImpactVisual";
+import { OfferFaqAccordion } from "@/components/OfferFaqAccordion";
 
 export const dynamic = "force-dynamic";
 
@@ -51,10 +54,37 @@ export default async function ProductDetailPage({
 
   const isCourse = product.type === "video-course";
 
+  const courseFaqs = [
+    {
+      question: isCourse
+        ? "Can I watch online AND download the lessons to my phone?"
+        : "How do I receive the PDF after paying?",
+      answer: isCourse
+        ? "Yes. As soon as your payment is confirmed, you get lifetime access to the online learning portal (with built-in knowledge quizzes) plus direct download links so you can study offline anywhere."
+        : "Immediately. You get a direct download button on screen and an automatic email copy sent straight to your inbox so you never lose it.",
+    },
+    {
+      question: "Can I pay via direct bank transfer instead of using my card?",
+      answer:
+        "Yes. In the order box below, simply switch to Bank Transfer, send your transfer, and enter your transfer reference or sender name. Once verified, your access link lands in your email and WhatsApp.",
+    },
+    {
+      question: "Will this work for my specific industry or location?",
+      answer:
+        "Yes. Everything inside is built on real human buying psychology and practical systems used across skincare, real estate, consumer brands, e-commerce, and services in Nigeria, the UK, Canada, and Dubai.",
+    },
+    {
+      question:
+        "What if I finish this and want Ajirenike to build the system for my brand 1-on-1?",
+      answer:
+        "Inside the portal and your email, you always have a direct link to apply for 1-on-1 work whenever you are ready to scale faster.",
+    },
+  ];
+
   return (
     <main className="min-h-screen bg-[#F8F7F4] text-[#0A0A0A]">
-      {/* 1. DIRECT-RESPONSE HERO (CLEAN BUTTON ONLY — NO FORM CLUTTERING THE TOP) */}
-      <section className="relative overflow-hidden bg-[#0A0A0A] pb-10 pt-24 text-white sm:pb-14 sm:pt-32">
+      {/* 1. THE PROMISE HERO */}
+      <section className="relative overflow-hidden bg-[#0A0A0A] pb-12 pt-24 text-white sm:pb-16 sm:pt-32">
         <img
           src={product.image}
           alt={product.title}
@@ -99,17 +129,28 @@ export default async function ProductDetailPage({
         </div>
       </section>
 
-      {/* 2. "ARE YOU TIRED OF..." PAIN MIRROR (DIRECT-RESPONSE HOOK) */}
-      <section className="mx-auto max-w-4xl px-6 py-10 sm:px-8 sm:py-12">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF5500]">
-          BE HONEST WITH YOURSELF
-        </p>
-        <h2 className="font-display mt-2 text-2xl font-bold leading-snug text-[#0A0A0A] sm:text-4xl">
-          Are you tired of having a great product and still guessing where your
-          next sale will come from?
+      {/* 2. STORY & PAIN MIRROR + 3. ROOT CAUSE + 4. COST OF WAITING + 5. DOODLE */}
+      <section className="mx-auto max-w-4xl px-6 py-12 sm:px-8 sm:py-16">
+        <h2 className="font-display text-2xl font-bold leading-snug text-[#0A0A0A] sm:text-4xl">
+          You know your product is good, yet selling it still feels harder than
+          it should be.
         </h2>
 
-        <div className="mt-5 space-y-3">
+        <div className="mt-4 space-y-4 text-[15px] leading-[1.85] text-[#2A2A2A] sm:text-base">
+          <p>
+            Almost every week, I speak with smart, hardworking business owners
+            who genuinely care about what they sell. Once a customer finally
+            tries their product, they love it.
+          </p>
+          <p>
+            Yet behind the scenes, the founder is exhausted. You spend money
+            boosting posts, reply to endless &ldquo;how much?&rdquo; messages,
+            and still end the month wondering why brands with weaker products
+            seem to sell out effortlessly.
+          </p>
+        </div>
+
+        <div className="mt-7 space-y-2.5">
           {PAIN_QUESTIONS.map((q) => (
             <div
               key={q}
@@ -121,16 +162,31 @@ export default async function ProductDetailPage({
           ))}
         </div>
 
-        <p className="mt-5 text-[15px] leading-[1.8] text-[#2A2A2A] sm:text-base">
-          If you nodded yes to even two of those,{" "}
-          <strong className="text-[#0A0A0A]">you are not alone.</strong> Most
-          founders think they have a product problem or a traffic problem. Trust
-          me, after helping brands cross over ₦2 billion in revenue, I can tell
-          you that 9 times out of 10 it is a{" "}
-          <strong className="text-[#0A0A0A]">
-            buyer psychology and offer problem.
-          </strong>
-        </p>
+        {/* 3. Root Cause */}
+        <div className="mt-9 border-t border-[#0A0A0A]/10 pt-8">
+          <h3 className="font-display text-2xl font-bold text-[#0A0A0A]">
+            It is not because people do not have money.
+          </h3>
+          <p className="mt-3 text-[15px] leading-[1.85] text-[#2A2A2A] sm:text-base">
+            After helping brands drive over ₦2 billion in revenue and acquire
+            more than 100,000 customers, I can tell you calmly that 9 times out
+            of 10, slow sales are not a product problem. They happen because
+            nobody showed you how to frame an offer around real buyer psychology
+            and build a clean path from first click to paid order.
+          </p>
+        </div>
+
+        {/* 4. Cost of Waiting */}
+        <div className="mt-7 rounded-2xl border border-red-200 bg-white p-6">
+          <h3 className="font-display text-lg font-bold text-[#0A0A0A]">
+            What guessing for another 3 months quietly costs you:
+          </h3>
+          <ul className="mt-3 space-y-2 text-sm text-[#3A3A3A]">
+            <li>• More wasted ad money bringing window shoppers who never pay.</li>
+            <li>• Watching ready buyers choose louder competitors every single week.</li>
+            <li>• Burning hours on random tips that never connect into one clear plan.</li>
+          </ul>
+        </div>
 
         <div className="mt-6">
           <a
@@ -142,52 +198,46 @@ export default async function ProductDetailPage({
           </a>
         </div>
 
-        {/* 3. HAND-DRAWN DOODLE EXPLAINING THE ROOT CAUSE & FIX */}
-        <div className="my-8">
+        {/* 5. Hand-Drawn Doodle */}
+        <div className="my-9">
           <SalesDoodleExplainer
             leftTop="Boosting Posts"
             leftBottom="'How Much?' DMs"
-            arrowLabel="What Changes"
+            arrowLabel="Inside This Guide"
             rightTop="Clear Psychology"
             rightBottom="Daily Paying Buyers"
-            caption="Once you fix how people see your offer, selling stops feeling like begging."
+            caption="Once you understand how real buyers decide, selling stops feeling forced."
           />
         </div>
 
-        {/* 4. REAL BUYER REVIEWS RIGHT IN THE MIDDLE OF THE PAGE */}
-        <div className="my-10">
+        {/* 6. WHAT YOU GET INSIDE + 7. OUTCOMES */}
+        <div className="rounded-2xl border border-[#0A0A0A]/10 bg-white p-6 shadow-sm sm:p-8">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF5500]">
-            REAL FEEDBACK FROM FOUNDERS
+            WHAT IS INSIDE
           </p>
-          <h2 className="font-display mt-1.5 text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
-            What happens when people actually apply this.
-          </h2>
-          <div className="mt-5">
-            <SalesReviewsStrip variant="store" />
-          </div>
-        </div>
-
-        {/* 5. WHAT IS INSIDE + WHO IT IS FOR */}
-        <div className="rounded-2xl border border-[#0A0A0A]/10 bg-white p-6 shadow-sm sm:p-7">
-          <h2 className="font-display text-xl font-bold text-[#0A0A0A] sm:text-2xl">
-            Everything you get inside {product.title}:
+          <h2 className="font-display mt-2 text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
+            So instead of leaving you with theory, here is everything you get
+            inside {product.title}:
           </h2>
 
           {isCourse && product.modules ? (
-            <div className="mt-4 space-y-2.5">
+            <div className="mt-5 space-y-3">
               {product.modules.map((mod) => (
                 <div
                   key={mod.id}
-                  className="flex items-start gap-3 rounded-xl bg-[#F8F7F4] px-4 py-3"
+                  className="flex items-start gap-3 rounded-xl bg-[#F8F7F4] p-4"
                 >
                   <span className="mt-0.5 rounded bg-[#0A0A0A] px-2 py-0.5 text-[11px] font-bold text-white">
                     {mod.number}
                   </span>
                   <div>
-                    <p className="font-display text-sm font-bold text-[#0A0A0A]">
-                      {mod.title}
+                    <p className="font-display text-base font-bold text-[#0A0A0A]">
+                      {mod.title}{" "}
+                      <span className="text-xs font-normal text-[#666666]">
+                        ({mod.duration})
+                      </span>
                     </p>
-                    <p className="mt-0.5 text-xs text-[#555555]">
+                    <p className="mt-1 text-xs leading-relaxed text-[#4A4A4A] sm:text-sm">
                       {mod.summary}
                     </p>
                   </div>
@@ -196,34 +246,34 @@ export default async function ProductDetailPage({
             </div>
           ) : (
             product.chapters && (
-              <div className="mt-4 space-y-2.5">
+              <div className="mt-5 space-y-3">
                 {product.chapters.map((ch) => (
-                  <div
-                    key={ch.number}
-                    className="rounded-xl bg-[#F8F7F4] px-4 py-3"
-                  >
-                    <p className="font-display text-sm font-bold text-[#0A0A0A]">
+                  <div key={ch.number} className="rounded-xl bg-[#F8F7F4] p-4">
+                    <p className="font-display text-base font-bold text-[#0A0A0A]">
                       <span className="mr-1.5 text-[#FF5500]">
                         {ch.number}.
                       </span>
                       {ch.title}
                     </p>
-                    <p className="mt-0.5 text-xs text-[#555555]">{ch.detail}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-[#4A4A4A] sm:text-sm">
+                      {ch.detail}
+                    </p>
                   </div>
                 ))}
               </div>
             )
           )}
 
-          <div className="mt-5 border-t border-[#0A0A0A]/10 pt-5">
+          {/* Outcomes */}
+          <div className="mt-6 border-t border-[#0A0A0A]/10 pt-5">
             <p className="text-xs font-bold uppercase tracking-wider text-[#FF5500]">
-              Built for you if:
+              What you walk away able to do immediately:
             </p>
-            <ul className="mt-2.5 space-y-2">
-              {product.whoItIsFor.map((item) => (
+            <ul className="mt-3 space-y-2">
+              {product.highlights.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2 text-sm text-[#333333]"
+                  className="flex items-start gap-2 text-sm text-[#222222]"
                 >
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5500]" />
                   <span>{item}</span>
@@ -232,18 +282,135 @@ export default async function ProductDetailPage({
             </ul>
           </div>
         </div>
+
+        {/* 8. REAL BUYER REVIEWS */}
+        <div className="mt-12">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF5500]">
+            REVIEWS FROM FOUNDERS
+          </p>
+          <h2 className="font-display mt-1.5 text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
+            What happens when people apply this.
+          </h2>
+          <div className="mt-5">
+            <SalesReviewsStrip variant="store" />
+          </div>
+        </div>
+
+        {/* 9. HOW TO GET STARTED (INSTANT ACCESS STEPS) */}
+        <div className="mt-12 border-t border-[#0A0A0A]/10 pt-10">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF5500]">
+            HOW TO GET STARTED
+          </p>
+          <h2 className="font-display mt-1.5 text-2xl font-bold text-[#0A0A0A]">
+            Three simple steps to start today.
+          </h2>
+          <div className="mt-5 grid gap-4 sm:grid-cols-3">
+            {[
+              {
+                step: "01",
+                title: "Choose Pay Online or Bank Transfer",
+                detail:
+                  "Scroll to the order box below and pick whichever payment method is easiest for you.",
+              },
+              {
+                step: "02",
+                title: "Get Your Access Link in Your Email",
+                detail: isCourse
+                  ? "Receive immediate access to watch online, download offline, and take every quiz."
+                  : "Receive your instant PDF download right on screen and in your inbox.",
+              },
+              {
+                step: "03",
+                title: "Apply Directly to Your Business",
+                detail:
+                  "Use the frameworks immediately, and apply for 1-on-1 help anytime you want to scale faster.",
+              },
+            ].map((s) => (
+              <div
+                key={s.step}
+                className="rounded-2xl border border-[#0A0A0A]/10 bg-white p-5"
+              >
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#0A0A0A] text-xs font-bold text-[#FF5500]">
+                  {s.step}
+                </span>
+                <h3 className="font-display mt-3 text-sm font-bold text-[#0A0A0A]">
+                  {s.title}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#4A4A4A]">
+                  {s.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 10. WHO IT IS FOR / WHO SHOULD WAIT */}
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <div className="rounded-2xl border border-[#FF5500]/35 bg-white p-6">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#FF5500]">
+              MADE FOR YOU IF
+            </p>
+            <ul className="mt-3 space-y-2.5">
+              {product.whoItIsFor.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2 text-sm text-[#222222]"
+                >
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5500]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-2xl border border-[#0A0A0A]/10 bg-white p-6">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#666666]">
+              DO NOT BUY THIS IF
+            </p>
+            <ul className="mt-3 space-y-2.5 text-sm text-[#555555]">
+              <li className="flex items-start gap-2">
+                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#999999]" />
+                <span>
+                  You are looking for a magic button without applying what you
+                  learn.
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#999999]" />
+                <span>
+                  You prefer hoarding courses instead of taking action this
+                  week.
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* 11. OFFER-SPECIFIC FAQ */}
+        <div className="mt-12">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF5500]">
+            COMMON QUESTIONS
+          </p>
+          <h2 className="font-display mt-1.5 text-2xl font-bold text-[#0A0A0A]">
+            Quick answers before you order.
+          </h2>
+          <div className="mt-4">
+            <OfferFaqAccordion faqs={courseFaqs} />
+          </div>
+        </div>
       </section>
 
-      {/* 6. DEDICATED CLEAN ORDER / PAYMENT SECTION AT THE BOTTOM */}
+      {/* 12. DEDICATED CLEAN ORDER / PAYMENT SECTION AT THE BOTTOM */}
       <section
         id="order-now"
         className="bg-[#0A0A0A] py-12 text-white sm:py-16"
       >
         <div className="mx-auto max-w-xl px-6 sm:px-8">
           <div className="text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF5500]">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#FF5500]">
+              <ShieldCheck className="h-4 w-4" />
               GET INSTANT ACCESS
-            </p>
+            </div>
             <h2 className="font-display mt-2 text-2xl font-bold text-white sm:text-4xl">
               Order {product.title} Below
             </h2>

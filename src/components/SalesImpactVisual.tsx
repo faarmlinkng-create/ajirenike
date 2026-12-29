@@ -54,7 +54,7 @@ export function SalesImpactChart({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FF5500]">
-            VISUAL IMPACT BREAKDOWN
+            BEFORE VS. AFTER
           </p>
           <h3 className="font-display mt-1.5 text-xl font-bold text-white sm:text-2xl">
             {title}
@@ -62,7 +62,7 @@ export function SalesImpactChart({
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#FF5500]/15 px-3 py-1.5 text-xs font-bold text-[#FF8C52]">
           <TrendingUp className="h-3.5 w-3.5" />
-          Real Benchmark Lift
+          What Changes
         </span>
       </div>
 
