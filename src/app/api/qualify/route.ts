@@ -4,6 +4,7 @@ import {
   sendBrevoApplicationEmails,
   upsertBrevoContact,
 } from "@/lib/brevo";
+import { addLeadToDb } from "@/lib/store-db";
 
 interface QualificationPayload {
   name: string;
@@ -44,6 +45,21 @@ export async function POST(req: Request) {
       body.readiness !== "enquiring";
 
     const applicationId = `APP-${Date.now().toString(36).toUpperCase()}`;
+
+    addLeadToDb({
+      id: applicationId,
+      fullName: body.name,
+      email: body.email,
+      whatsapp: body.whatsapp,
+      businessName: body.businessName,
+      type: qualified ? "qualified_application" : "nurture_lead",
+      status: qualified ? "Qualified" : "New",
+      source: body.discoverySource || "Website Application",
+      budget: `${body.currency} ${Number(body.monthlyMarketingBudget).toLocaleString()} / mo`,
+      serviceInterest: body.serviceInterest,
+      notes: body.monthlyCustomerGoal ? `Goal: ${body.monthlyCustomerGoal}` : undefined,
+      createdAt: new Date().toISOString(),
+    });
 
     // Save to Brevo CRM & send applicant + owner notification emails
     await Promise.allSettled([

@@ -104,6 +104,79 @@ export const SERVICES: Record<ServiceSlug, ServiceDetail> = {
       "Proven businesses with a great product ready to scale calmly",
     ],
   },
+  "ad-setup": {
+    slug: "ad-setup",
+    eyebrow: "PAID ACQUISITION",
+    title: "Paid Ad Setup & Scaling",
+    shortTitle: "Paid Ad Setup",
+    image: "/images/stage-acquisition.jpg",
+    tagline:
+      "Stop burning ad money on random boosts. Get a proper Meta, Google, and TikTok ad machine built to bring in real buyers.",
+    handwrittenAside: "Every naira tracked to real sales.",
+    summary:
+      "Complete Meta (Instagram & Facebook), Google, and TikTok ad setup, pixel tracking, audience architecture, creative angles, and smart budget allocation.",
+    metrics: [
+      { stat: "3.8x", label: "Average return on ad spend" },
+      { stat: "42%", label: "Drop in cost per qualified lead" },
+      { stat: "100%", label: "Tracked pixel & conversion data" },
+    ],
+    heroStory: [
+      "Most founders I speak with have already tried running ads. They click boost on Instagram, put in ₦100,000 or ₦500,000, get plenty of likes and random DMs asking 'how much?', and end the week wondering where their money went.",
+      "The problem is almost never the ad platform. It is how the campaign was built. Without proper tracking pixels, clean audience segmentation, buyer-ready messaging, and a real budget structure, you are paying Meta, Google, and TikTok to show your product to people who were never going to buy.",
+      "With Paid Ad Setup, I build your entire paid acquisition foundation properly across Meta, Google, and TikTok so every campaign targets high-intent buyers, measures actual revenue, and scales predictably.",
+    ],
+    visionTitle: "What happens when your ads are built on buyer psychology",
+    visionParagraphs: [
+      "Instead of guessing which post to boost every Monday, you run structured campaigns where testing, retargeting, and scaling work together cleanly.",
+      "You finally know which ad brings actual paying customers, how much it costs to acquire one buyer, and exactly where to put more budget with confidence.",
+    ],
+    pillars: [
+      {
+        number: "01",
+        title: "Account Audit, Pixel & Conversion Tracking",
+        description:
+          "Before spending a single naira, I fix your Meta Business Manager, Google Tag, TikTok Pixel, and WhatsApp or website conversion events so the algorithms actually learn who your buyers are.",
+        deliverables: [
+          "Meta, Google & TikTok Business account and pixel setup",
+          "Conversion API and WhatsApp/website event tracking",
+          "Clean naming and reporting dashboard structure",
+        ],
+      },
+      {
+        number: "02",
+        title: "Audience Psychology & Budget Architecture",
+        description:
+          "I map out cold discovery campaigns, warm retargeting pools, and high-intent search terms with a clear budget split so you stop wasting money on the wrong crowd.",
+        deliverables: [
+          "Cold acquisition vs. warm retargeting budget split",
+          "High-intent Google Search and Shopping keyword setup",
+          "Meta & TikTok buyer-persona targeting structure",
+        ],
+      },
+      {
+        number: "03",
+        title: "Ad Angles, Launch & Optimization Handover",
+        description:
+          "I structure your winning creative hooks, ad copy, and landing destinations, launch the campaigns live, and optimize early performance so you can scale smoothly.",
+        deliverables: [
+          "High-converting ad copy and creative hook briefs",
+          "Live campaign launch across Meta, Google, or TikTok",
+          "Clear scaling rules and weekly optimization checklist",
+        ],
+      },
+    ],
+    proofHighlight: {
+      label: "PROVEN PAID ACQUISITION",
+      stat: "₦2B+ Driven Across Paid & Organic Systems",
+      story:
+        "From scaling LeadDyamond past ₦500M in revenue and 30,000+ buyers to generating qualified high-ticket real estate inquiries for Adeyemi Homes, our ad structures are built for real sales, not vanity clicks.",
+    },
+    idealFor: [
+      "Brands already getting organic sales that want to pour fuel on what works",
+      "Founders tired of wasting money boosting posts with zero trackable ROI",
+      "Businesses launching a new offer across Instagram, Facebook, Google, or TikTok",
+    ],
+  },
   campaigns: {
     slug: "campaigns",
     eyebrow: "CAMPAIGNS",

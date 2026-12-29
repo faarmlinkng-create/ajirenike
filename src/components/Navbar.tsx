@@ -14,6 +14,11 @@ const SERVICE_LINKS = [
     desc: "End-to-end offers, ads, sales automation & retention",
   },
   {
+    href: "/services/ad-setup",
+    label: "Paid Ad Setup & Scaling",
+    desc: "Meta, Google & TikTok ad setup, tracking & budgets",
+  },
+  {
     href: "/services/campaigns",
     label: "Brand Campaigns",
     desc: "Product launches, repositioning and getting noticed",
@@ -120,6 +125,17 @@ export function Navbar() {
           </div>
 
           <Link
+            href="/store"
+            className={`whitespace-nowrap text-sm font-medium transition-colors ${
+              pathname?.startsWith("/store") || pathname?.startsWith("/learn")
+                ? "text-[#FF5500]"
+                : "text-white/80 hover:text-white"
+            }`}
+          >
+            Courses &amp; Store
+          </Link>
+
+          <Link
             href="/work"
             className={`whitespace-nowrap text-sm font-medium transition-colors ${
               pathname === "/work"
@@ -214,20 +230,27 @@ export function Navbar() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5 border-t border-white/10 pt-4">
+              <div className="grid grid-cols-3 gap-2 border-t border-white/10 pt-4">
+                <Link
+                  href="/store"
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-xl border border-[#FF5500]/40 bg-[#FF5500]/10 px-3 py-3 text-center text-xs font-bold text-[#FF8C52]"
+                >
+                  Courses
+                </Link>
                 <Link
                   href="/work"
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-center text-sm font-semibold text-white"
+                  className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 text-center text-xs font-semibold text-white"
                 >
-                  Work &amp; Results
+                  Results
                 </Link>
                 <Link
                   href="/about"
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-center text-sm font-semibold text-white"
+                  className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 text-center text-xs font-semibold text-white"
                 >
-                  About Ajirenike
+                  About
                 </Link>
               </div>
             </div>

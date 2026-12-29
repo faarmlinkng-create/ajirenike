@@ -22,6 +22,7 @@ import { LeadMagnetPopup } from "@/components/LeadMagnetPopup";
 
 const SERVICE_CARDS = [
   SERVICES["growth-system"],
+  SERVICES["ad-setup"],
   SERVICES["campaigns"],
   SERVICES["creatives"],
   SERVICES["whatsapp-ai"],

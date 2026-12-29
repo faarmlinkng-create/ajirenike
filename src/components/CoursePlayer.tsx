@@ -1,0 +1,420 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  CheckCircle2,
+  Download,
+  GraduationCap,
+  Play,
+  RotateCcw,
+} from "lucide-react";
+import type { StoreProduct } from "@/lib/products";
+
+export function CoursePlayer({ product }: { product: StoreProduct }) {
+  const modules = product.modules || [];
+  const storageKey = `ajirenike_course_progress_${product.slug}`;
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [completedIds, setCompletedIds] = useState<string[]>([]);
+  const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
+  const [quizSubmitted, setQuizSubmitted] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved) {
+        const parsed = JSON.parse(saved) as string[];
+        if (Array.isArray(parsed)) setCompletedIds(parsed);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [storageKey]);
+
+  const activeModule = modules[activeIndex];
+  const progressPercent =
+    modules.length > 0
+      ? Math.round((completedIds.length / modules.length) * 100)
+      : 0;
+
+  function markModuleComplete(modId: string) {
+    setCompletedIds((prev) => {
+      const next = prev.includes(modId) ? prev : [...prev, modId];
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }
+
+  if (!activeModule) {
+    return (
+      <div className="mx-auto max-w-3xl px-6 py-32 text-center text-white">
+        <p className="text-lg">No modules found for this course.</p>
+        <Link href="/store" className="mt-4 inline-block text-[#FF5500] underline">
+          Back to Store
+        </Link>
+      </div>
+    );
+  }
+
+  const isQuizSubmitted = Boolean(quizSubmitted[activeModule.id]);
+  const correctCount = activeModule.quiz.filter(
+    (q) => selectedAnswers[q.id] === q.correctIndex
+  ).length;
+  const allAnswered = activeModule.quiz.every(
+    (q) => selectedAnswers[q.id] !== undefined
+  );
+
+  function handleSubmitQuiz() {
+    setQuizSubmitted((prev) => ({ ...prev, [activeModule.id]: true }));
+    if (correctCount === activeModule.quiz.length) {
+      markModuleComplete(activeModule.id);
+    }
+  }
+
+  function handleRetryQuiz() {
+    const cleared = { ...selectedAnswers };
+    activeModule.quiz.forEach((q) => {
+      delete cleared[q.id];
+    });
+    setSelectedAnswers(cleared);
+    setQuizSubmitted((prev) => ({ ...prev, [activeModule.id]: false }));
+  }
+
+  const courseFinished =
+    modules.length > 0 && completedIds.length === modules.length;
+
+  return (
+    <div className="min-h-screen bg-[#0A0A0A] pb-20 pt-24 text-white sm:pt-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        {/* Top Course Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+          <div>
+            <Link
+              href={`/store/${product.slug}`}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/60 transition-colors hover:text-[#FF5500]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Course Overview
+            </Link>
+            <h1 className="font-display mt-1.5 text-xl font-bold text-white sm:text-2xl">
+              {product.title}
+            </h1>
+          </div>
+
+          {/* Live Progress Pill */}
+          <div className="flex items-center gap-3 rounded-xl border border-white/12 bg-[#121212] px-4 py-2.5">
+            <div className="w-28 sm:w-36">
+              <div className="flex items-center justify-between text-[11px] font-semibold">
+                <span className="text-white/65">Your Progress</span>
+                <span className="text-[#FF5500]">{progressPercent}%</span>
+              </div>
+              <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="h-full rounded-full bg-[#FF5500] transition-all duration-500"
+                  style={{ width: `${progressPercent}%` }}
+                />
+              </div>
+            </div>
+            <span className="text-xs font-bold text-white/80">
+              {completedIds.length}/{modules.length}
+            </span>
+          </div>
+        </div>
+
+        {/* Main Workspace Grid */}
+        <div className="mt-7 grid gap-7 lg:grid-cols-12">
+          {/* Left: Video Player + Takeaways + Interactive Quiz */}
+          <div className="space-y-6 lg:col-span-8">
+            {/* Video Lesson Frame */}
+            <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#111111]">
+              <div className="relative flex aspect-video flex-col items-center justify-center bg-[#080808] p-6 text-center">
+                {activeModule.videoUrl ? (
+                  <video
+                    src={activeModule.videoUrl}
+                    controls
+                    className="h-full w-full object-contain"
+                  />
+                ) : (
+                  <>
+                    <img
+                      src={product.image}
+                      alt={activeModule.title}
+                      className="absolute inset-0 h-full w-full object-cover opacity-25"
+                    />
+                    <div className="relative z-10 flex flex-col items-center">
+                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#FF5500] text-white shadow-2xl">
+                        <Play className="ml-1 h-7 w-7 fill-current" />
+                      </span>
+                      <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-[#FF8C52]">
+                        MODULE {activeModule.number} · {activeModule.duration}
+                      </p>
+                      <h2 className="font-display mt-1.5 max-w-lg text-lg font-bold text-white sm:text-2xl">
+                        {activeModule.title}
+                      </h2>
+                      <p className="mt-2 max-w-md text-xs text-white/65">
+                        Upload your MP4 or embed link in{" "}
+                        <code className="text-white/90">src/lib/products.ts</code>{" "}
+                        to stream this lesson live here.
+                      </p>
+                    </div>
+                  </>
+                )}
+              </div>
+
+              {/* Lesson Controls & Offline Download */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 p-4 sm:p-5">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#FF5500]">
+                    Module {activeModule.number} of 0{modules.length}
+                  </p>
+                  <p className="mt-0.5 text-sm text-white/80">
+                    {activeModule.summary}
+                  </p>
+                </div>
+
+                <a
+                  href={activeModule.downloadUrl}
+                  download
+                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-white/15 bg-white/[0.05] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:border-[#FF5500] hover:text-[#FF8C52]"
+                >
+                  <Download className="h-4 w-4 text-[#FF5500]" />
+                  Download Lesson &amp; Notes
+                </a>
+              </div>
+            </div>
+
+            {/* Key Takeaways */}
+            <div className="rounded-2xl border border-white/12 bg-[#111111] p-5 sm:p-6">
+              <h3 className="font-display text-lg font-bold text-white">
+                Key Takeaways From This Lesson
+              </h3>
+              <ul className="mt-3.5 space-y-2.5">
+                {activeModule.keyTakeaways.map((point) => (
+                  <li
+                    key={point}
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-white/80"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5500]" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Interactive Knowledge Check Quiz */}
+            <div className="rounded-2xl border border-[#FF5500]/35 bg-[#141110] p-5 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <GraduationCap className="h-5 w-5 text-[#FF5500]" />
+                  <h3 className="font-display text-lg font-bold text-white">
+                    Quick Knowledge Check
+                  </h3>
+                </div>
+                <span className="text-xs font-semibold text-white/60">
+                  Test what you just learned to complete this module
+                </span>
+              </div>
+
+              <div className="mt-5 space-y-6">
+                {activeModule.quiz.map((q, qIdx) => {
+                  const chosen = selectedAnswers[q.id];
+                  const isCorrect = chosen === q.correctIndex;
+
+                  return (
+                    <div key={q.id} className="space-y-2.5">
+                      <p className="text-sm font-semibold text-white sm:text-base">
+                        {qIdx + 1}. {q.question}
+                      </p>
+
+                      <div className="space-y-2">
+                        {q.options.map((opt, optIdx) => {
+                          const isSelected = chosen === optIdx;
+                          let style =
+                            "border-white/12 bg-white/[0.03] text-white/80 hover:border-white/30";
+                          if (isQuizSubmitted) {
+                            if (optIdx === q.correctIndex) {
+                              style =
+                                "border-emerald-500/70 bg-emerald-500/15 text-white";
+                            } else if (isSelected) {
+                              style =
+                                "border-red-500/70 bg-red-500/15 text-white/90";
+                            }
+                          } else if (isSelected) {
+                            style =
+                              "border-[#FF5500] bg-[#FF5500]/15 text-white";
+                          }
+
+                          return (
+                            <button
+                              key={opt}
+                              type="button"
+                              disabled={isQuizSubmitted}
+                              onClick={() =>
+                                setSelectedAnswers((prev) => ({
+                                  ...prev,
+                                  [q.id]: optIdx,
+                                }))
+                              }
+                              className={`flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left text-xs transition-all sm:text-sm ${style}`}
+                            >
+                              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-current text-[10px] font-bold">
+                                {String.fromCharCode(65 + optIdx)}
+                              </span>
+                              <span>{opt}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {isQuizSubmitted && (
+                        <p
+                          className={`rounded-lg px-3.5 py-2.5 text-xs leading-relaxed ${
+                            isCorrect
+                              ? "bg-emerald-500/15 text-emerald-200"
+                              : "bg-amber-500/15 text-amber-200"
+                          }`}
+                        >
+                          <strong>{isCorrect ? "Spot on:" : "Key insight:"}</strong>{" "}
+                          {q.explanation}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+                {!isQuizSubmitted ? (
+                  <button
+                    type="button"
+                    disabled={!allAnswered}
+                    onClick={handleSubmitQuiz}
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#FF5500] px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-[#E64C00] disabled:opacity-45 sm:text-sm"
+                  >
+                    Check My Answers
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                ) : (
+                  <>
+                    <div className="text-sm font-bold text-white">
+                      Score: {correctCount} / {activeModule.quiz.length}{" "}
+                      {correctCount === activeModule.quiz.length
+                        ? "— Module Completed!"
+                        : "— Review & Retry"}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {correctCount < activeModule.quiz.length && (
+                        <button
+                          type="button"
+                          onClick={handleRetryQuiz}
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 px-4 py-2.5 text-xs font-bold text-white hover:border-[#FF5500]"
+                        >
+                          <RotateCcw className="h-3.5 w-3.5" />
+                          Try Again
+                        </button>
+                      )}
+                      {activeIndex < modules.length - 1 && (
+                        <button
+                          type="button"
+                          onClick={() => setActiveIndex((i) => i + 1)}
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#FF5500] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#E64C00]"
+                        >
+                          Next Module
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+
+            {/* Course Completion Celebration + Soft 1-on-1 CTA */}
+            {courseFinished && (
+              <div className="rounded-2xl border border-[#FF5500] bg-gradient-to-br from-[#FF5500]/20 via-[#141110] to-[#111111] p-6 sm:p-8">
+                <div className="flex items-center gap-2.5 text-[#FF8C52]">
+                  <Award className="h-6 w-6" />
+                  <span className="text-xs font-bold uppercase tracking-[0.2em]">
+                    COURSE COMPLETED · 100%
+                  </span>
+                </div>
+                <h3 className="font-display mt-3 text-2xl font-bold text-white">
+                  You finished {product.title}.
+                </h3>
+                <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/75">
+                  You now understand the psychology and structure behind steady
+                  sales. If you want me to sit down with you 1-on-1 and build
+                  this entire system directly for your business, apply below.
+                </p>
+                <div className="mt-5">
+                  <Link
+                    href="/book"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#FF5500] px-6 py-3 text-sm font-bold text-white hover:bg-[#E64C00]"
+                  >
+                    Apply to Work With Me 1-on-1
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Right: Module List Sidebar */}
+          <div className="lg:col-span-4">
+            <div className="rounded-2xl border border-white/12 bg-[#111111] p-5 lg:sticky lg:top-28">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#FF5500]">
+                COURSE MODULES
+              </p>
+              <div className="mt-4 space-y-2.5">
+                {modules.map((mod, idx) => {
+                  const isActive = idx === activeIndex;
+                  const isDone = completedIds.includes(mod.id);
+                  return (
+                    <button
+                      key={mod.id}
+                      type="button"
+                      onClick={() => setActiveIndex(idx)}
+                      className={`flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-all ${
+                        isActive
+                          ? "border-[#FF5500] bg-[#FF5500]/12"
+                          : "border-white/10 bg-white/[0.02] hover:border-white/25"
+                      }`}
+                    >
+                      <span
+                        className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold ${
+                          isDone
+                            ? "bg-emerald-500 text-white"
+                            : isActive
+                              ? "bg-[#FF5500] text-white"
+                              : "bg-white/10 text-white/70"
+                        }`}
+                      >
+                        {isDone ? "✓" : mod.number}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-bold leading-snug text-white sm:text-sm">
+                          {mod.title}
+                        </p>
+                        <p className="mt-1 text-[11px] text-white/55">
+                          {mod.duration} · {mod.quiz.length} quiz
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

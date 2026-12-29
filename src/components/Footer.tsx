@@ -54,6 +54,14 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
+                    href="/services/ad-setup"
+                    className="transition-colors hover:text-white"
+                  >
+                    Paid Ad Setup
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/services/campaigns"
                     className="transition-colors hover:text-white"
                   >
@@ -92,6 +100,14 @@ export function Footer() {
                 Explore
               </h3>
               <ul className="mt-3 space-y-2 text-xs text-white/75 sm:text-sm">
+                <li>
+                  <Link
+                    href="/store"
+                    className="transition-colors hover:text-white"
+                  >
+                    Courses &amp; Playbooks
+                  </Link>
+                </li>
                 <li>
                   <Link
                     href="/work"
