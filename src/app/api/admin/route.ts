@@ -15,7 +15,7 @@ import type { ProductType, StoreProduct } from "@/lib/products";
 const ADMIN_PASS = process.env.ADMIN_PASSWORD || "ajirenike2026";
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://ajirenike.netlify.app";
+  "https://ajirenike.com";
 
 function isAuthorized(req: Request): boolean {
   const token = req.headers.get("x-admin-pass");

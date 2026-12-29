@@ -3,3 +3,15 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+[[redirects]]
+  from = "https://ajirenike.netlify.app/*"
+  to = "https://ajirenike.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://ajirenike.netlify.app/*"
+  to = "https://ajirenike.com/:splat"
+  status = 301
+  force = true

@@ -2,7 +2,7 @@ const BREVO_BASE_URL = "https://api.brevo.com/v3";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://ajirenike.vercel.app";
+  "https://ajirenike.com";
 
 const PDF_DOWNLOAD_URL = `${SITE_URL}/guides/How-to-Get-1000-Customers-Without-Dancing-on-TikTok.pdf`;
 const BOOKING_URL = `${SITE_URL}/book`;
