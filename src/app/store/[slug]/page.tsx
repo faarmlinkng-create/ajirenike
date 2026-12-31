@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   AlertCircle,
-  ArrowDown,
   ArrowLeft,
   CheckCircle2,
   ShieldCheck,
@@ -12,10 +11,13 @@ import { STORE_PRODUCTS } from "@/lib/products";
 import { getProductStory } from "@/lib/product-stories";
 import { fetchLiveProductBySlug } from "@/lib/store-db";
 import { ProductCheckoutBox } from "@/components/ProductCheckoutBox";
+import {
+  ProductModalTriggerButton,
+  ProductStickyModalBar,
+} from "@/components/ProductCheckoutModal";
 import { SalesDoodleExplainer } from "@/components/SalesDoodleExplainer";
 import { SalesReviewsStrip } from "@/components/SalesImpactVisual";
 import { OfferFaqAccordion } from "@/components/OfferFaqAccordion";
-import { StickyMobileCta } from "@/components/StickyMobileCta";
 import { JsonLd } from "@/components/JsonLd";
 import {
   SITE_URL,
@@ -141,17 +143,16 @@ export default async function ProductDetailPage({
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a
-              href="#order-now"
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-[#FF5500] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-[#E64C00]"
-            >
-              {isFree
-                ? isCourse
-                  ? "Watch Free"
-                  : "Get Free Copy"
-                : "Buy Now"}
-              <ArrowDown className="h-4 w-4 shrink-0" />
-            </a>
+            <ProductModalTriggerButton
+              product={product}
+              label={
+                isFree
+                  ? isCourse
+                    ? "Watch Free"
+                    : "Get Free Copy"
+                  : "Buy Now"
+              }
+            />
           </div>
         </div>
       </section>
@@ -208,13 +209,16 @@ export default async function ProductDetailPage({
         </div>
 
         <div className="mt-6">
-          <a
-            href="#order-now"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#FF5500] px-6 py-3 text-sm font-bold text-white hover:bg-[#E64C00]"
-          >
-            Buy Now
-            <ArrowDown className="h-4 w-4" />
-          </a>
+          <ProductModalTriggerButton
+            product={product}
+            label={
+              isFree
+                ? isCourse
+                  ? "Watch Free"
+                  : "Get Free Copy"
+                : "Buy Now"
+            }
+          />
         </div>
 
         {/* 5. Custom Hand-Drawn Doodle */}
@@ -473,15 +477,14 @@ export default async function ProductDetailPage({
         </div>
       </section>
 
-      <StickyMobileCta
-        label={product.title}
+      <ProductStickyModalBar
+        product={product}
         sublabel={
           isFree
             ? "Free Access"
             : `₦${product.priceNGN.toLocaleString()} / $${product.priceUSD}`
         }
         ctaText={isFree ? "Get Free Copy" : "Buy Now"}
-        href="#order-now"
       />
     </main>
   );
