@@ -77,6 +77,8 @@ export function Navbar() {
     setMobileOpen(false);
   }, [pathname]);
 
+  if (pathname?.startsWith("/admin")) return null;
+
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3.5 sm:px-6 sm:pt-4">

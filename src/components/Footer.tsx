@@ -1,9 +1,15 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/config";
 import { BrandLogo } from "./BrandLogo";
 
 export function Footer() {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/admin")) return null;
+
   return (
     <footer className="relative mt-0 border-t-2 border-[#FF5500]/30 bg-[#050505] text-white shadow-[0_-20px_50px_rgba(0,0,0,0.6)]">
       <div className="mx-auto max-w-7xl px-5 pb-10 pt-14 sm:px-8 sm:pb-12 sm:pt-16">

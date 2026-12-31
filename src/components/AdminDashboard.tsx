@@ -3,23 +3,35 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
+  AlertCircle,
+  ArrowRight,
   BarChart3,
   BookOpen,
   Calendar,
   CheckCircle2,
   Copy,
+  Download,
   ExternalLink,
+  Eye,
+  EyeOff,
   Flame,
   Instagram,
+  Loader2,
   Lock,
   LogOut,
   Mail,
+  Menu,
   MessageCircle,
   Plus,
+  RefreshCw,
+  Search,
   Send,
+  Shield,
   ShoppingBag,
   Trash2,
+  Upload,
   Users,
+  X,
 } from "lucide-react";
 import type {
   AdminBooking,
@@ -73,20 +85,24 @@ type TabKey =
 
 export function AdminDashboard() {
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [authedPass, setAuthedPass] = useState<string | null>(null);
   const [data, setData] = useState<AdminPayload | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const [tab, setTab] = useState<TabKey>("overview");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [leadSearch, setLeadSearch] = useState("");
 
-  // New Course / PDF Upload Form State
+  // Course / PDF Studio State
   const [newTitle, setNewTitle] = useState("");
   const [newSubtitle, setNewSubtitle] = useState("");
   const [newType, setNewType] = useState<ProductType>("video-course");
   const [newPriceNGN, setNewPriceNGN] = useState("35000");
   const [newPriceUSD, setNewPriceUSD] = useState("25");
   const [newPaystackUrl, setNewPaystackUrl] = useState("");
-  const [newVideoUrl, setNewVideoUrl] = useState("");
   const [newDownloadUrl, setNewDownloadUrl] = useState("");
   const [newHighlightsText, setNewHighlightsText] = useState("");
   const [newWhoText, setNewWhoText] = useState("");
@@ -97,7 +113,14 @@ export function AdminDashboard() {
       duration: string;
       summary: string;
     }>
-  >([{ title: "Module 1: Foundation & Core System", videoUrl: "", duration: "15 mins", summary: "" }]);
+  >([
+    {
+      title: "Module 1: Foundation & Core System",
+      videoUrl: "",
+      duration: "15 mins",
+      summary: "",
+    },
+  ]);
   const [uploadingPdf, setUploadingPdf] = useState(false);
   const [uploadPdfMsg, setUploadPdfMsg] = useState("");
   const [savingProduct, setSavingProduct] = useState(false);
@@ -107,7 +130,7 @@ export function AdminDashboard() {
   const [reelCategory, setReelCategory] = useState("Paid Ads & Psychology");
   const [reelUrl, setReelUrl] = useState("");
   const [reelTakeaway, setReelTakeaway] = useState("");
-  const [reelDuration, setReelDuration] = useState("0:60");
+  const [reelDuration, setReelDuration] = useState("Reel");
   const [reelThumb, setReelThumb] = useState("/images/ajirenike-portrait.jpg");
   const [savingReel, setSavingReel] = useState(false);
 
@@ -123,31 +146,66 @@ export function AdminDashboard() {
   const [emailStatus, setEmailStatus] = useState("");
   const [copiedTplId, setCopiedTplId] = useState<string | null>(null);
 
-  async function fetchDashboard(pass: string) {
-    setLoading(true);
+  function showToast(msg: string) {
+    setNotice(msg);
+    setTimeout(() => setNotice(""), 4500);
+  }
+
+  async function fetchDashboard(pass: string, silent = false) {
+    if (silent) setRefreshing(true);
+    else setLoading(true);
     setError("");
     try {
       const res = await fetch("/api/admin", {
         headers: { "x-admin-pass": pass },
+        cache: "no-store",
       });
       if (!res.ok) {
         setError("Incorrect passcode. Please try again.");
-        setLoading(false);
         return;
       }
       const json = (await res.json()) as AdminPayload;
       setData(json);
       setAuthedPass(pass);
     } catch {
-      setError("Could not reach server.");
+      setError("Could not reach server. Please try again.");
     } finally {
       setLoading(false);
+      setRefreshing(false);
     }
   }
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
     await fetchDashboard(password);
+  }
+
+  function exportLeadsCsv() {
+    if (!data) return;
+    const rows = [
+      ["Name", "Email", "WhatsApp", "Business", "Source", "Status", "Budget", "Date"],
+      ...data.leads.map((l) => [
+        l.fullName,
+        l.email,
+        l.whatsapp,
+        l.businessName || "",
+        l.source,
+        l.status,
+        l.budget || "",
+        l.createdAt,
+      ]),
+    ];
+    const csv = rows
+      .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","))
+      .join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `ajirenike-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("Leads CSV exported.");
   }
 
   async function updateStatus(
@@ -164,7 +222,12 @@ export function AdminDashboard() {
       },
       body: JSON.stringify({ entity, id, status }),
     });
-    await fetchDashboard(authedPass);
+    showToast(
+      entity === "order" && status === "Paid"
+        ? "Payment approved & access email sent!"
+        : `Status updated to ${status}.`
+    );
+    await fetchDashboard(authedPass, true);
   }
 
   async function updateProductPrice(
@@ -179,14 +242,10 @@ export function AdminDashboard() {
         "Content-Type": "application/json",
         "x-admin-pass": authedPass,
       },
-      body: JSON.stringify({
-        entity: "product",
-        id: slug,
-        priceNGN,
-        paystackUrl,
-      }),
+      body: JSON.stringify({ entity: "product", id: slug, priceNGN, paystackUrl }),
     });
-    await fetchDashboard(authedPass);
+    showToast("Product updated live.");
+    await fetchDashboard(authedPass, true);
   }
 
   async function handlePdfUpload(e: React.ChangeEvent<HTMLInputElement>) {
@@ -212,7 +271,8 @@ export function AdminDashboard() {
         setUploadPdfMsg(json.error || "Upload failed.");
       } else {
         setNewDownloadUrl(json.url);
-        setUploadPdfMsg(`Uploaded "${json.fileName}" to Supabase Storage!`);
+        setUploadPdfMsg(`Uploaded "${json.fileName}" to Supabase Storage.`);
+        showToast("PDF uploaded to Supabase Storage.");
       }
     } catch {
       setUploadPdfMsg("Network error while uploading file.");
@@ -249,7 +309,6 @@ export function AdminDashboard() {
           priceNGN: Number(newPriceNGN),
           priceUSD: Number(newPriceUSD),
           paystackUrl: newPaystackUrl.trim() || undefined,
-          videoUrl: newVideoUrl.trim() || undefined,
           downloadUrl: newDownloadUrl.trim() || undefined,
           highlights,
           whoItIsFor,
@@ -262,7 +321,6 @@ export function AdminDashboard() {
       setNewTitle("");
       setNewSubtitle("");
       setNewPaystackUrl("");
-      setNewVideoUrl("");
       setNewDownloadUrl("");
       setNewHighlightsText("");
       setNewWhoText("");
@@ -275,7 +333,8 @@ export function AdminDashboard() {
           summary: "",
         },
       ]);
-      await fetchDashboard(authedPass);
+      showToast("Course / Playbook published live to ajirenike.com/store.");
+      await fetchDashboard(authedPass, true);
     } finally {
       setSavingProduct(false);
     }
@@ -305,7 +364,8 @@ export function AdminDashboard() {
       setReelTitle("");
       setReelUrl("");
       setReelTakeaway("");
-      await fetchDashboard(authedPass);
+      showToast("Instagram Reel published live on your Homepage.");
+      await fetchDashboard(authedPass, true);
     } finally {
       setSavingReel(false);
     }
@@ -339,10 +399,10 @@ export function AdminDashboard() {
       if (!res.ok) {
         setEmailStatus(json.error || "Could not send email.");
       } else {
-        setEmailStatus(
-          `Sent successfully to ${json.sentCount} recipient${json.sentCount === 1 ? "" : "s"} via Brevo!`
-        );
-        await fetchDashboard(authedPass);
+        const msg = `Sent to ${json.sentCount} recipient${json.sentCount === 1 ? "" : "s"} via Brevo!`;
+        setEmailStatus(msg);
+        showToast(msg);
+        await fetchDashboard(authedPass, true);
       }
     } catch {
       setEmailStatus("Network error while sending campaign.");
@@ -356,11 +416,18 @@ export function AdminDashboard() {
     id: string
   ) {
     if (!authedPass) return;
+    if (
+      typeof window !== "undefined" &&
+      !window.confirm("Remove this item permanently?")
+    ) {
+      return;
+    }
     await fetch(`/api/admin?entity=${entity}&id=${encodeURIComponent(id)}`, {
       method: "DELETE",
       headers: { "x-admin-pass": authedPass },
     });
-    await fetchDashboard(authedPass);
+    showToast("Item deleted.");
+    await fetchDashboard(authedPass, true);
   }
 
   function buildWhatsAppLink(phone: string, name: string) {
@@ -371,1318 +438,1537 @@ export function AdminDashboard() {
     return `https://wa.me/${clean}?text=${text}`;
   }
 
+  // ========================================================
+  // LOGIN SCREEN (REVIA CRISP LIGHT EXECUTIVE CARD)
+  // ========================================================
   if (!authedPass || !data) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#0A0A0A] px-5 pt-20 text-white">
-        <div className="w-full max-w-md rounded-2xl border border-white/12 bg-[#111111] p-7 shadow-2xl sm:p-8">
-          <div className="flex items-center gap-2.5 text-[#FF5500]">
-            <Lock className="h-5 w-5" />
-            <span className="text-xs font-bold uppercase tracking-[0.2em]">
-              PRIVATE COMMAND CENTER
-            </span>
+      <div className="flex min-h-screen items-center justify-center bg-slate-50 p-5 text-slate-900">
+        <div className="w-full max-w-[400px] space-y-6 rounded-3xl border border-slate-200 bg-white p-7 shadow-xl shadow-slate-900/[0.08]">
+          <div className="space-y-2 text-center">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-950 text-white shadow-sm">
+              <Shield className="h-6 w-6 text-[#FF5500]" />
+            </div>
+            <h1 className="font-display text-xl font-black tracking-tight text-slate-950">
+              <span className="text-[#FF5500]">●</span> ajirenike Admin
+            </h1>
+            <p className="text-xs text-slate-500">
+              Owner control console for leads, traffic, courses, reels &amp; email.
+            </p>
           </div>
-          <h1 className="font-display mt-3 text-2xl font-bold text-white">
-            Ajirenike Admin Login
-          </h1>
-          <p className="mt-1.5 text-xs leading-relaxed text-white/60">
-            Manage traffic, CRM leads, bookings, bank transfer approvals, and
-            upload/price your courses &amp; PDFs.
-          </p>
 
-          <form onSubmit={handleLogin} className="mt-6 space-y-4">
-            <div>
-              <label className="mb-1.5 block text-xs font-semibold text-white/75">
+          {error && (
+            <div className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-semibold text-rose-700">
+              <AlertCircle className="h-4 w-4 shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleLogin} className="space-y-4">
+            <div className="space-y-1.5">
+              <label className="block text-xs font-bold text-slate-700">
                 Admin Passcode
               </label>
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter your admin passcode"
-                className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-4 py-3 text-sm text-white outline-none focus:border-[#FF5500]"
-              />
+              <div className="relative">
+                <Lock className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  type={showPassword ? "text" : "password"}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your admin passcode"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-11 text-sm text-slate-950 focus:border-[#FF5500] focus:bg-white focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  aria-label={showPassword ? "Hide passcode" : "Show passcode"}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
             </div>
-            {error && (
-              <p className="rounded-lg bg-red-500/15 px-3 py-2 text-xs text-red-300">
-                {error}
-              </p>
-            )}
+
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-[#FF5500] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#E64C00] disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-950 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#FF5500] disabled:opacity-50"
             >
-              {loading ? "Signing In..." : "Open Command Center"}
+              {loading ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <>
+                  <span>Sign In to Console</span>
+                  <ArrowRight className="h-4 w-4" />
+                </>
+              )}
             </button>
           </form>
         </div>
-      </main>
+      </div>
     );
   }
 
-  return (
-    <main className="min-h-screen bg-[#0A0A0A] pb-20 pt-24 text-white sm:pt-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Top Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FF5500]">
-              {data.databaseMode}
-            </p>
-            <h1 className="font-display mt-1 text-2xl font-bold sm:text-3xl">
-              Ajirenike Command Center
-            </h1>
-          </div>
+  const pendingOrdersCount = data.orders.filter(
+    (o) => o.status === "Pending Verification"
+  ).length;
 
-          <div className="flex items-center gap-2.5">
-            <Link
-              href="/store"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-white hover:border-[#FF5500]"
-            >
-              View Store
-              <ExternalLink className="h-3.5 w-3.5" />
-            </Link>
-            <button
-              type="button"
-              onClick={() => {
-                setAuthedPass(null);
-                setData(null);
-                setPassword("");
-              }}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 px-3.5 py-2 text-xs font-semibold text-white/75 hover:border-red-500 hover:text-red-300"
-            >
-              <LogOut className="h-3.5 w-3.5" />
-              Log Out
-            </button>
+  const navItems: {
+    id: TabKey;
+    label: string;
+    icon: React.ElementType;
+    badge?: number;
+  }[] = [
+    { id: "overview", label: "Overview & Heatmap", icon: BarChart3 },
+    { id: "leads", label: "Leads & CRM", icon: Users, badge: data.leads.length },
+    {
+      id: "bookings",
+      label: "Strategy Calls",
+      icon: Calendar,
+      badge: data.bookings.length,
+    },
+    {
+      id: "orders",
+      label: "Orders & Transfers",
+      icon: ShoppingBag,
+      badge: pendingOrdersCount || data.orders.length,
+    },
+    {
+      id: "products",
+      label: "Courses & PDFs",
+      icon: BookOpen,
+      badge: data.products.length,
+    },
+    {
+      id: "reels",
+      label: "Instagram Reels",
+      icon: Instagram,
+      badge: data.reels.length,
+    },
+    { id: "email", label: "Email Campaigns", icon: Mail },
+  ];
+
+  const filteredLeads = data.leads.filter((l) => {
+    const q = leadSearch.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      l.fullName.toLowerCase().includes(q) ||
+      l.email.toLowerCase().includes(q) ||
+      (l.businessName || "").toLowerCase().includes(q) ||
+      l.source.toLowerCase().includes(q)
+    );
+  });
+
+  // ========================================================
+  // MAIN EXECUTIVE CONSOLE (REVIA SIDEBAR + LIGHT WORKSPACE)
+  // ========================================================
+  return (
+    <div className="flex min-h-screen bg-slate-50 text-slate-900">
+      {/* DESKTOP SIDEBAR */}
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-slate-200 bg-white lg:flex">
+        <div className="flex items-center gap-3 border-b border-slate-100 p-5">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-950 text-white">
+            <Shield className="h-5 w-5 text-[#FF5500]" />
+          </div>
+          <div className="min-w-0">
+            <div className="font-display truncate text-sm font-black text-slate-950">
+              <span className="text-[#FF5500]">●</span> ajirenike
+            </div>
+            <div className="truncate text-[11px] text-slate-500">
+              {data.databaseMode}
+            </div>
           </div>
         </div>
 
-        {/* Navigation Tabs */}
-        <div className="mt-6 flex flex-wrap gap-2">
-          {(
-            [
-              { id: "overview", label: "Traffic & Overview", icon: BarChart3 },
-              {
-                id: "leads",
-                label: `Leads & CRM (${data.leads.length})`,
-                icon: Users,
-              },
-              {
-                id: "bookings",
-                label: `Bookings (${data.bookings.length})`,
-                icon: Calendar,
-              },
-              {
-                id: "orders",
-                label: `Orders & Transfers (${data.orders.length})`,
-                icon: ShoppingBag,
-              },
-              {
-                id: "products",
-                label: `Courses & PDFs (${data.products.length})`,
-                icon: BookOpen,
-              },
-              {
-                id: "reels",
-                label: `IG Reels (${data.reels.length})`,
-                icon: Instagram,
-              },
-              {
-                id: "email",
-                label: "Email Campaigns",
-                icon: Mail,
-              },
-            ] as const
-          ).map((item) => {
+        <nav className="flex-1 space-y-1 overflow-y-auto p-3">
+          {navItems.map((item) => {
             const Icon = item.icon;
+            const active = tab === item.id;
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id)}
-                className={`inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-4 py-2.5 text-xs font-bold transition-colors sm:text-sm ${
-                  tab === item.id
-                    ? "bg-[#FF5500] text-white"
-                    : "border border-white/12 bg-[#111111] text-white/75 hover:border-white/30"
+                className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-xs font-bold transition-all ${
+                  active
+                    ? "bg-[#FF5500] text-white shadow-sm"
+                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"
                 }`}
               >
-                <Icon className="h-4 w-4 shrink-0" />
-                {item.label}
+                <span className="inline-flex items-center gap-2.5 truncate">
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span className="truncate">{item.label}</span>
+                </span>
+                {item.badge !== undefined && item.badge > 0 && (
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-black ${
+                      active
+                        ? "bg-white/20 text-white"
+                        : "bg-orange-100 text-[#FF5500]"
+                    }`}
+                  >
+                    {item.badge}
+                  </span>
+                )}
               </button>
             );
           })}
+        </nav>
+
+        <div className="space-y-1.5 border-t border-slate-100 p-3">
+          <a
+            href="/"
+            target="_blank"
+            rel="noreferrer"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-100 px-3.5 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-200"
+          >
+            <ExternalLink className="h-3.5 w-3.5" />
+            <span>Open Live Site</span>
+          </a>
+          <button
+            type="button"
+            onClick={() => {
+              setAuthedPass(null);
+              setData(null);
+              setPassword("");
+            }}
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-50 px-3.5 py-2.5 text-xs font-bold text-rose-700 hover:bg-rose-100"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            <span>Sign Out</span>
+          </button>
         </div>
+      </aside>
 
-        {/* TAB 1: OVERVIEW & TRAFFIC */}
-        {tab === "overview" && (
-          <div className="mt-7 space-y-6">
-            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-              <div className="rounded-2xl border border-white/12 bg-[#111111] p-5">
-                <p className="text-xs text-white/60">Tracked Visits</p>
-                <p className="font-display mt-1 text-3xl font-bold text-white">
-                  {data.analytics.totalVisits}
-                </p>
-                <p className="mt-1 text-[11px] text-[#FF8C52]">
-                  {data.analytics.mobilePercent}% Mobile visitors
-                </p>
+      {/* MOBILE DRAWER */}
+      {sidebarOpen && (
+        <div className="fixed inset-0 z-[120] flex bg-slate-950/50 backdrop-blur-xs lg:hidden">
+          <div className="flex h-full w-72 flex-col bg-white shadow-2xl">
+            <div className="flex items-center justify-between border-b border-slate-200 p-4">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-950 text-white">
+                  <Shield className="h-4 w-4 text-[#FF5500]" />
+                </div>
+                <span className="font-display text-sm font-black text-slate-950">
+                  <span className="text-[#FF5500]">●</span> ajirenike
+                </span>
               </div>
-              <div className="rounded-2xl border border-white/12 bg-[#111111] p-5">
-                <p className="text-xs text-white/60">CRM Leads</p>
-                <p className="font-display mt-1 text-3xl font-bold text-white">
-                  {data.leads.length}
-                </p>
-                <p className="mt-1 text-[11px] text-white/55">
-                  Pop-up + Applications
-                </p>
-              </div>
-              <div className="rounded-2xl border border-white/12 bg-[#111111] p-5">
-                <p className="text-xs text-white/60">Strategy Bookings</p>
-                <p className="font-display mt-1 text-3xl font-bold text-white">
-                  {data.bookings.length}
-                </p>
-                <p className="mt-1 text-[11px] text-white/55">
-                  90-Day Sessions
-                </p>
-              </div>
-              <div className="rounded-2xl border border-white/12 bg-[#111111] p-5">
-                <p className="text-xs text-white/60">Course &amp; PDF Orders</p>
-                <p className="font-display mt-1 text-3xl font-bold text-white">
-                  {data.orders.length}
-                </p>
-                <p className="mt-1 text-[11px] text-emerald-400">
-                  Paystack + Transfers
-                </p>
-              </div>
+              <button
+                type="button"
+                onClick={() => setSidebarOpen(false)}
+                className="rounded-xl bg-slate-100 p-2 text-slate-600"
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
+            <nav className="flex-1 space-y-1 overflow-y-auto p-3">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const active = tab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      setTab(item.id);
+                      setSidebarOpen(false);
+                    }}
+                    className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-3.5 py-3 text-xs font-bold ${
+                      active
+                        ? "bg-[#FF5500] text-white"
+                        : "text-slate-700 hover:bg-slate-100"
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-2.5">
+                      <Icon className="h-4 w-4" />
+                      <span>{item.label}</span>
+                    </span>
+                    {item.badge !== undefined && item.badge > 0 && (
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-black ${
+                          active
+                            ? "bg-white/20 text-white"
+                            : "bg-orange-100 text-[#FF5500]"
+                        }`}
+                      >
+                        {item.badge}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </nav>
+            <div className="space-y-2 border-t border-slate-200 p-3">
+              <a
+                href="/"
+                target="_blank"
+                rel="noreferrer"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-100 py-2.5 text-xs font-bold text-slate-800"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                <span>Open Live Site</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthedPass(null);
+                  setData(null);
+                  setPassword("");
+                }}
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-50 py-2.5 text-xs font-bold text-rose-700"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                <span>Sign Out</span>
+              </button>
+            </div>
+          </div>
+          <div className="flex-1" onClick={() => setSidebarOpen(false)} />
+        </div>
+      )}
 
-            <div className="grid gap-6 lg:grid-cols-2">
-              <div className="rounded-2xl border border-white/12 bg-[#111111] p-6">
-                <h2 className="font-display text-lg font-bold text-white">
-                  Where Visitors Are Coming From
-                </h2>
-                <div className="mt-4 space-y-3">
-                  {data.analytics.topSources.map((src) => {
-                    const pct = Math.round(
-                      (src.count / Math.max(data.analytics.totalVisits, 1)) * 100
-                    );
-                    return (
-                      <div key={src.source}>
-                        <div className="flex justify-between text-xs font-semibold">
-                          <span className="text-white/85">{src.source}</span>
-                          <span className="text-white/60">
-                            {src.count} visits ({pct}%)
-                          </span>
+      {/* MAIN WORKSPACE */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Sticky Top Header */}
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-slate-200 bg-white/95 px-4 py-3.5 backdrop-blur-md sm:px-8">
+          <div className="flex min-w-0 items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(true)}
+              aria-label="Open admin menu"
+              className="rounded-xl border border-slate-200 bg-slate-100 p-2 text-slate-800 lg:hidden"
+            >
+              <Menu className="h-4 w-4" />
+            </button>
+            <div className="min-w-0">
+              <h1 className="font-display truncate text-base font-black text-slate-950 sm:text-lg">
+                {navItems.find((n) => n.id === tab)?.label || "Overview"}
+              </h1>
+              <p className="hidden text-[11px] text-slate-500 sm:block">
+                ajirenike.com — Owner Control Console
+              </p>
+            </div>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => fetchDashboard(authedPass, true)}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-200"
+            >
+              <RefreshCw
+                className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`}
+              />
+              <span className="hidden sm:inline">Refresh</span>
+            </button>
+            <button
+              type="button"
+              onClick={exportLeadsCsv}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-slate-950 px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#FF5500]"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>Export CSV</span>
+            </button>
+          </div>
+        </header>
+
+        {/* Main Content Canvas */}
+        <div className="mx-auto w-full max-w-7xl space-y-6 p-4 sm:p-8">
+          {notice && (
+            <div className="flex items-center justify-between gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs font-bold text-emerald-800 shadow-sm">
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                {notice}
+              </span>
+              <button
+                type="button"
+                onClick={() => setNotice("")}
+                className="text-[11px] text-emerald-700 hover:underline"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
+
+          {/* ===================================================
+              TAB 1: OVERVIEW & HEATMAP
+             =================================================== */}
+          {tab === "overview" && (
+            <div className="space-y-6">
+              {/* Top 4 KPI Cards */}
+              <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-md shadow-slate-900/[0.04]">
+                  <span className="text-xs font-semibold text-slate-500">
+                    Tracked Visits
+                  </span>
+                  <div className="font-display mt-1 text-2xl font-black text-slate-950 sm:text-3xl">
+                    {data.analytics.totalVisits.toLocaleString()}
+                  </div>
+                  <p className="mt-1 text-[11px] font-semibold text-[#FF5500]">
+                    {data.analytics.mobilePercent}% Mobile visitors
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-md shadow-slate-900/[0.04]">
+                  <span className="text-xs font-semibold text-slate-500">
+                    CRM Leads
+                  </span>
+                  <div className="font-display mt-1 text-2xl font-black text-[#FF5500] sm:text-3xl">
+                    {data.leads.length}
+                  </div>
+                  <p className="mt-1 text-[11px] text-slate-500">
+                    {data.analytics.funnel.leadConversionRate}% conversion rate
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-md shadow-slate-900/[0.04]">
+                  <span className="text-xs font-semibold text-slate-500">
+                    Strategy Calls
+                  </span>
+                  <div className="font-display mt-1 text-2xl font-black text-slate-950 sm:text-3xl">
+                    {data.bookings.length}
+                  </div>
+                  <p className="mt-1 text-[11px] text-slate-500">
+                    90-Day Sessions
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-md shadow-slate-900/[0.04]">
+                  <span className="text-xs font-semibold text-slate-500">
+                    Store Orders
+                  </span>
+                  <div className="font-display mt-1 text-2xl font-black text-emerald-700 sm:text-3xl">
+                    {data.orders.length}
+                  </div>
+                  <p className="mt-1 text-[11px] text-emerald-600">
+                    Paystack + Transfers
+                  </p>
+                </div>
+              </div>
+
+              {/* Sources & Top Pages */}
+              <div className="grid gap-6 lg:grid-cols-12">
+                <div className="space-y-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/[0.04] lg:col-span-6">
+                  <h2 className="text-sm font-black text-slate-950">
+                    Where Visitors Are Coming From
+                  </h2>
+                  <div className="space-y-3">
+                    {data.analytics.topSources.length === 0 ? (
+                      <p className="text-xs text-slate-500">
+                        Traffic sources will appear automatically as people visit
+                        ajirenike.com.
+                      </p>
+                    ) : (
+                      data.analytics.topSources.map((src) => {
+                        const pct = Math.round(
+                          (src.count / Math.max(data.analytics.totalVisits, 1)) *
+                            100
+                        );
+                        return (
+                          <div key={src.source}>
+                            <div className="flex justify-between text-xs font-bold">
+                              <span className="text-slate-800">{src.source}</span>
+                              <span className="text-slate-500">
+                                {src.count} visits ({pct}%)
+                              </span>
+                            </div>
+                            <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                              <div
+                                className="h-full rounded-full bg-[#FF5500]"
+                                style={{ width: `${pct}%` }}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })
+                    )}
+                  </div>
+                </div>
+
+                <div className="space-y-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/[0.04] lg:col-span-6">
+                  <h2 className="text-sm font-black text-slate-950">
+                    Most Visited Pages
+                  </h2>
+                  <div className="space-y-2.5">
+                    {data.analytics.topPages.map((pg) => (
+                      <div
+                        key={pg.path}
+                        className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 px-4 py-2.5 text-xs"
+                      >
+                        <span className="truncate font-mono text-slate-700">
+                          {pg.path}
+                        </span>
+                        <span className="shrink-0 font-black text-[#FF5500]">
+                          {pg.count} views
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Funnel & Click Heatmap */}
+              <div className="grid gap-6 lg:grid-cols-12">
+                <div className="space-y-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/[0.04] lg:col-span-6">
+                  <div>
+                    <h2 className="text-sm font-black text-slate-950">
+                      Conversion Funnel &amp; Scroll Depth
+                    </h2>
+                    <p className="mt-0.5 text-xs text-slate-500">
+                      How visitors move from landing on your site to paying you.
+                    </p>
+                  </div>
+                  <div className="space-y-3">
+                    {[
+                      {
+                        label: "1. Website Visits",
+                        val: data.analytics.funnel.visits,
+                        pct: 100,
+                        color: "bg-slate-800",
+                      },
+                      {
+                        label: "2. CRM Leads Captured",
+                        val: data.analytics.funnel.leads,
+                        pct: Math.min(
+                          100,
+                          Math.round(
+                            (data.analytics.funnel.leads /
+                              Math.max(data.analytics.funnel.visits, 1)) *
+                              100
+                          )
+                        ),
+                        color: "bg-amber-500",
+                      },
+                      {
+                        label: "3. Qualified Applicants",
+                        val: data.analytics.funnel.qualified,
+                        pct: Math.min(
+                          100,
+                          Math.round(
+                            (data.analytics.funnel.qualified /
+                              Math.max(data.analytics.funnel.leads, 1)) *
+                              100
+                          )
+                        ),
+                        color: "bg-[#FF5500]",
+                      },
+                      {
+                        label: "4. Paid Clients & Buyers",
+                        val: data.analytics.funnel.paid,
+                        pct: Math.min(
+                          100,
+                          Math.round(
+                            (data.analytics.funnel.paid /
+                              Math.max(data.analytics.funnel.leads, 1)) *
+                              100
+                          )
+                        ),
+                        color: "bg-emerald-600",
+                      },
+                    ].map((step) => (
+                      <div key={step.label}>
+                        <div className="flex justify-between text-xs font-bold">
+                          <span className="text-slate-700">{step.label}</span>
+                          <span className="text-slate-950">{step.val}</span>
                         </div>
-                        <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-white/10">
+                        <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
                           <div
-                            className="h-full rounded-full bg-[#FF5500]"
-                            style={{ width: `${pct}%` }}
+                            className={`h-full rounded-full ${step.color}`}
+                            style={{
+                              width: `${Math.max(step.val > 0 ? 6 : 0, step.pct)}%`,
+                            }}
                           />
                         </div>
                       </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-white/12 bg-[#111111] p-6">
-                <h2 className="font-display text-lg font-bold text-white">
-                  Most Visited Pages
-                </h2>
-                <div className="mt-4 space-y-2.5">
-                  {data.analytics.topPages.map((pg) => (
-                    <div
-                      key={pg.path}
-                      className="flex items-center justify-between rounded-xl border border-white/8 bg-white/[0.02] px-4 py-2.5 text-xs"
-                    >
-                      <span className="font-mono text-white/85">{pg.path}</span>
-                      <span className="font-bold text-[#FF8C52]">
-                        {pg.count} views
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* CONVERSION FUNNEL & SCROLL DEPTH */}
-            <div className="grid gap-6 lg:grid-cols-2">
-              <div className="rounded-2xl border border-white/12 bg-[#111111] p-6">
-                <h2 className="font-display text-lg font-bold text-white">
-                  Conversion Funnel
-                </h2>
-                <p className="mt-1 text-xs text-white/55">
-                  How visitors move from landing on ajirenike.com to paying you.
-                </p>
-                <div className="mt-5 space-y-3">
-                  {[
-                    {
-                      label: "1. Website Visits",
-                      val: data.analytics.funnel.visits,
-                      pct: 100,
-                      color: "bg-white/30",
-                    },
-                    {
-                      label: "2. CRM Leads Captured",
-                      val: data.analytics.funnel.leads,
-                      pct: Math.min(
-                        100,
-                        Math.round(
-                          (data.analytics.funnel.leads /
-                            Math.max(data.analytics.funnel.visits, 1)) *
-                            100
-                        )
-                      ),
-                      color: "bg-[#FF8C52]",
-                    },
-                    {
-                      label: "3. Qualified Applicants",
-                      val: data.analytics.funnel.qualified,
-                      pct: Math.min(
-                        100,
-                        Math.round(
-                          (data.analytics.funnel.qualified /
-                            Math.max(data.analytics.funnel.leads, 1)) *
-                            100
-                        )
-                      ),
-                      color: "bg-[#FF5500]",
-                    },
-                    {
-                      label: "4. Paid Clients & Course Buyers",
-                      val: data.analytics.funnel.paid,
-                      pct: Math.min(
-                        100,
-                        Math.round(
-                          (data.analytics.funnel.paid /
-                            Math.max(data.analytics.funnel.leads, 1)) *
-                            100
-                        )
-                      ),
-                      color: "bg-emerald-500",
-                    },
-                  ].map((step) => (
-                    <div key={step.label}>
-                      <div className="flex justify-between text-xs font-semibold">
-                        <span className="text-white/85">{step.label}</span>
-                        <span className="text-white/70">{step.val}</span>
-                      </div>
-                      <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-white/10">
-                        <div
-                          className={`h-full rounded-full ${step.color}`}
-                          style={{ width: `${Math.max(step.val > 0 ? 6 : 0, step.pct)}%` }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-5 grid grid-cols-2 gap-3 border-t border-white/10 pt-4 text-xs">
-                  <div className="rounded-xl bg-white/[0.03] p-3">
-                    <p className="text-white/55">Scrolled Past 50%</p>
-                    <p className="font-display mt-0.5 text-xl font-bold text-white">
-                      {data.analytics.heatmap.scroll50Percent}%
-                    </p>
+                    ))}
                   </div>
-                  <div className="rounded-xl bg-white/[0.03] p-3">
-                    <p className="text-white/55">Reached Bottom CTA (90%)</p>
-                    <p className="font-display mt-0.5 text-xl font-bold text-[#FF8C52]">
-                      {data.analytics.heatmap.scroll90Percent}%
-                    </p>
+
+                  <div className="grid grid-cols-2 gap-3 border-t border-slate-100 pt-4">
+                    <div className="rounded-xl bg-slate-50 p-3">
+                      <p className="text-[11px] font-semibold text-slate-500">
+                        Scrolled Past 50%
+                      </p>
+                      <p className="font-display mt-0.5 text-xl font-black text-slate-950">
+                        {data.analytics.heatmap.scroll50Percent}%
+                      </p>
+                    </div>
+                    <div className="rounded-xl bg-slate-50 p-3">
+                      <p className="text-[11px] font-semibold text-slate-500">
+                        Reached Bottom (90%)
+                      </p>
+                      <p className="font-display mt-0.5 text-xl font-black text-[#FF5500]">
+                        {data.analytics.heatmap.scroll90Percent}%
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {/* CLICK HEATMAP MATRIX */}
-              <div className="rounded-2xl border border-white/12 bg-[#111111] p-6">
-                <div className="flex items-center justify-between gap-2">
+                {/* Click Heatmap Grid */}
+                <div className="space-y-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/[0.04] lg:col-span-6">
                   <div>
-                    <h2 className="font-display flex items-center gap-2 text-lg font-bold text-white">
-                      <Flame className="h-5 w-5 text-[#FF5500]" />
+                    <h2 className="flex items-center gap-2 text-sm font-black text-slate-950">
+                      <Flame className="h-4 w-4 text-[#FF5500]" />
                       Click Heatmap ({data.analytics.heatmap.totalClicks} taps)
                     </h2>
-                    <p className="mt-1 text-xs text-white/55">
-                      Brighter orange zones show where people tap most on your pages.
+                    <p className="mt-0.5 text-xs text-slate-500">
+                      Darker orange zones show where visitors tap most on your
+                      pages.
                     </p>
                   </div>
-                </div>
 
-                {(() => {
-                  const maxCell = Math.max(
-                    1,
-                    ...data.analytics.heatmap.heatGrid.flat()
-                  );
-                  const rowLabels = [
-                    "Top / Hero (0-20%)",
-                    "Upper Mid (20-40%)",
-                    "Middle (40-60%)",
-                    "Lower Mid (60-80%)",
-                    "Bottom CTA (80-100%)",
-                  ];
-                  return (
-                    <div className="mt-4 space-y-2">
-                      {data.analytics.heatmap.heatGrid.map((row, rIdx) => (
-                        <div
-                          key={rowLabels[rIdx]}
-                          className="grid grid-cols-4 items-center gap-2"
-                        >
-                          <span className="text-[10px] font-semibold text-white/55">
-                            {rowLabels[rIdx]}
-                          </span>
-                          {row.map((val, cIdx) => {
-                            const intensity = val / maxCell;
-                            const bg =
-                              val === 0
-                                ? "rgba(255,255,255,0.03)"
-                                : `rgba(255, 85, 0, ${0.2 + intensity * 0.75})`;
-                            return (
-                              <div
-                                key={cIdx}
-                                style={{ backgroundColor: bg }}
-                                className="flex h-9 items-center justify-center rounded-lg border border-white/10 text-xs font-bold text-white"
-                              >
-                                {val}
-                              </div>
-                            );
-                          })}
-                        </div>
-                      ))}
-                      <div className="grid grid-cols-4 gap-2 pt-1 text-center text-[10px] text-white/40">
-                        <span />
-                        <span>Left</span>
-                        <span>Center</span>
-                        <span>Right</span>
-                      </div>
-                    </div>
-                  );
-                })()}
-              </div>
-            </div>
-
-            {/* TOP CLICKED BUTTONS + PEAK TRAFFIC HOURS (WAT) */}
-            <div className="grid gap-6 lg:grid-cols-2">
-              <div className="rounded-2xl border border-white/12 bg-[#111111] p-6">
-                <h2 className="font-display text-lg font-bold text-white">
-                  Most Clicked Buttons &amp; Links
-                </h2>
-                <div className="mt-4 space-y-2.5">
-                  {data.analytics.heatmap.topClickedButtons.length === 0 ? (
-                    <p className="text-xs text-white/50">
-                      Click data will appear automatically as visitors tap buttons
-                      and links on ajirenike.com.
-                    </p>
-                  ) : (
-                    data.analytics.heatmap.topClickedButtons.map((btn, i) => (
-                      <div
-                        key={`${btn.path}-${btn.label}-${i}`}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-white/8 bg-white/[0.02] px-4 py-2.5 text-xs"
-                      >
-                        <div className="min-w-0">
-                          <p className="truncate font-semibold text-white">
-                            {btn.label}
-                          </p>
-                          <p className="font-mono text-[10px] text-white/45">
-                            {btn.path}
-                          </p>
-                        </div>
-                        <span className="shrink-0 font-bold text-[#FF8C52]">
-                          {btn.count} clicks
-                        </span>
-                      </div>
-                    ))
-                  )}
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-white/12 bg-[#111111] p-6">
-                <h2 className="font-display text-lg font-bold text-white">
-                  Peak Visitor Hours (Nigeria WAT)
-                </h2>
-                <p className="mt-1 text-xs text-white/55">
-                  Best hours to post Reels and send email campaigns.
-                </p>
-                {(() => {
-                  const maxHour = Math.max(
-                    1,
-                    ...data.analytics.heatmap.hourlyCounts
-                  );
-                  return (
-                    <div className="mt-5 flex h-36 items-end gap-1">
-                      {data.analytics.heatmap.hourlyCounts.map((cnt, hr) => {
-                        const hPct = Math.round((cnt / maxHour) * 100);
-                        return (
+                  {(() => {
+                    const maxCell = Math.max(
+                      1,
+                      ...data.analytics.heatmap.heatGrid.flat()
+                    );
+                    const rowLabels = [
+                      "Top / Hero",
+                      "Upper Mid",
+                      "Middle",
+                      "Lower Mid",
+                      "Bottom CTA",
+                    ];
+                    return (
+                      <div className="space-y-2">
+                        {data.analytics.heatmap.heatGrid.map((row, rIdx) => (
                           <div
-                            key={hr}
-                            className="group relative flex flex-1 flex-col items-center justify-end"
-                            title={`${hr}:00 WAT — ${cnt} visits`}
+                            key={rowLabels[rIdx]}
+                            className="grid grid-cols-4 items-center gap-2"
                           >
-                            <div
-                              className="w-full rounded-t bg-[#FF5500]/80 transition-all group-hover:bg-[#FF5500]"
-                              style={{ height: `${Math.max(cnt > 0 ? 12 : 4, hPct)}%` }}
-                            />
-                            {hr % 4 === 0 && (
-                              <span className="mt-1.5 text-[9px] text-white/45">
-                                {hr}h
-                              </span>
-                            )}
+                            <span className="text-[11px] font-bold text-slate-500">
+                              {rowLabels[rIdx]}
+                            </span>
+                            {row.map((val, cIdx) => {
+                              const intensity = val / maxCell;
+                              const bg =
+                                val === 0
+                                  ? "#F8FAFC"
+                                  : `rgba(255, 85, 0, ${0.15 + intensity * 0.8})`;
+                              return (
+                                <div
+                                  key={cIdx}
+                                  style={{ backgroundColor: bg }}
+                                  className={`flex h-9 items-center justify-center rounded-xl border border-slate-200 text-xs font-black ${
+                                    val > 0 && intensity > 0.45
+                                      ? "text-white"
+                                      : "text-slate-700"
+                                  }`}
+                                >
+                                  {val}
+                                </div>
+                              );
+                            })}
                           </div>
-                        );
-                      })}
-                    </div>
-                  );
-                })()}
+                        ))}
+                        <div className="grid grid-cols-4 gap-2 pt-1 text-center text-[10px] font-semibold text-slate-400">
+                          <span />
+                          <span>Left</span>
+                          <span>Center</span>
+                          <span>Right</span>
+                        </div>
+                      </div>
+                    );
+                  })()}
+                </div>
+              </div>
+
+              {/* Most Clicked Buttons + Peak Hours */}
+              <div className="grid gap-6 lg:grid-cols-12">
+                <div className="space-y-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/[0.04] lg:col-span-6">
+                  <h2 className="text-sm font-black text-slate-950">
+                    Most Clicked Buttons &amp; Links
+                  </h2>
+                  <div className="space-y-2">
+                    {data.analytics.heatmap.topClickedButtons.length === 0 ? (
+                      <p className="text-xs text-slate-500">
+                        Button clicks will appear here as visitors interact with
+                        ajirenike.com.
+                      </p>
+                    ) : (
+                      data.analytics.heatmap.topClickedButtons.map((btn, i) => (
+                        <div
+                          key={`${btn.path}-${btn.label}-${i}`}
+                          className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50 px-4 py-2.5 text-xs"
+                        >
+                          <div className="min-w-0">
+                            <p className="truncate font-bold text-slate-900">
+                              {btn.label}
+                            </p>
+                            <p className="font-mono text-[10px] text-slate-400">
+                              {btn.path}
+                            </p>
+                          </div>
+                          <span className="shrink-0 font-black text-[#FF5500]">
+                            {btn.count} clicks
+                          </span>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+
+                <div className="space-y-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/[0.04] lg:col-span-6">
+                  <div>
+                    <h2 className="text-sm font-black text-slate-950">
+                      Peak Visitor Hours (Nigeria WAT)
+                    </h2>
+                    <p className="mt-0.5 text-xs text-slate-500">
+                      Best hours of the day to post Reels and send broadcasts.
+                    </p>
+                  </div>
+                  {(() => {
+                    const maxHour = Math.max(
+                      1,
+                      ...data.analytics.heatmap.hourlyCounts
+                    );
+                    return (
+                      <div className="flex h-36 items-end gap-1 pt-2">
+                        {data.analytics.heatmap.hourlyCounts.map((cnt, hr) => {
+                          const hPct = Math.round((cnt / maxHour) * 100);
+                          return (
+                            <div
+                              key={hr}
+                              className="flex h-full flex-1 flex-col items-center justify-end"
+                              title={`${hr}:00 WAT — ${cnt} visits`}
+                            >
+                              <div
+                                className="w-full rounded-t-md bg-[#FF5500] transition-all hover:bg-slate-950"
+                                style={{
+                                  height: `${Math.max(cnt > 0 ? 12 : 4, hPct)}%`,
+                                }}
+                              />
+                              {hr % 4 === 0 && (
+                                <span className="mt-1.5 text-[9px] font-bold text-slate-400">
+                                  {hr}h
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    );
+                  })()}
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {/* TAB 2: LEADS & CRM */}
-        {tab === "leads" && (
-          <div className="mt-7 space-y-4">
-            {data.leads.map((lead) => (
-              <div
-                key={lead.id}
-                className="rounded-2xl border border-white/12 bg-[#111111] p-5"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-display text-lg font-bold text-white">
-                        {lead.fullName}
-                      </h3>
-                      {lead.businessName && (
-                        <span className="rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-white/80">
-                          {lead.businessName}
-                        </span>
-                      )}
-                      <span className="rounded-md bg-[#FF5500]/15 px-2 py-0.5 text-[11px] font-bold text-[#FF8C52]">
-                        {lead.source}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-xs text-white/65">
-                      {lead.email} · {lead.whatsapp}
-                      {lead.budget ? ` · Budget: ${lead.budget}` : ""}
-                    </p>
-                    {lead.notes && (
-                      <p className="mt-2 text-xs text-white/75">{lead.notes}</p>
-                    )}
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2">
-                    <select
-                      value={lead.status}
-                      onChange={(e) =>
-                        updateStatus("lead", lead.id, e.target.value)
-                      }
-                      className="rounded-lg border border-white/15 bg-[#0A0A0A] px-2.5 py-1.5 text-xs font-semibold text-white outline-none focus:border-[#FF5500]"
-                    >
-                      <option value="New">New</option>
-                      <option value="Qualified">Qualified</option>
-                      <option value="Contacted">Contacted</option>
-                      <option value="Paid">Paid</option>
-                      <option value="Archived">Archived</option>
-                    </select>
-
-                    <a
-                      href={buildWhatsAppLink(lead.whatsapp, lead.fullName)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-500"
-                    >
-                      <MessageCircle className="h-3.5 w-3.5" />
-                      WhatsApp
-                    </a>
-
-                    <button
-                      type="button"
-                      onClick={() => deleteRecord("lead", lead.id)}
-                      className="rounded-lg border border-white/12 p-1.5 text-white/55 hover:border-red-500 hover:text-red-400"
-                      title="Delete lead"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
+          {/* ===================================================
+              TAB 2: LEADS & CRM
+             =================================================== */}
+          {tab === "leads" && (
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="relative w-full max-w-sm">
+                  <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <input
+                    value={leadSearch}
+                    onChange={(e) => setLeadSearch(e.target.value)}
+                    placeholder="Search leads by name, email, business..."
+                    className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-xs text-slate-900 focus:border-[#FF5500] focus:outline-none"
+                  />
                 </div>
+                <span className="text-xs font-bold text-slate-500">
+                  Showing {filteredLeads.length} of {data.leads.length} leads
+                </span>
               </div>
-            ))}
-          </div>
-        )}
 
-        {/* TAB 3: BOOKINGS */}
-        {tab === "bookings" && (
-          <div className="mt-7 space-y-4">
-            {data.bookings.map((bk) => (
-              <div
-                key={bk.id}
-                className="rounded-2xl border border-white/12 bg-[#111111] p-5"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-display text-lg font-bold text-white">
-                        {bk.clientName} ({bk.businessName})
-                      </h3>
-                      <span
-                        className={`rounded-md px-2 py-0.5 text-[11px] font-bold ${
-                          bk.paymentStatus === "Paid"
-                            ? "bg-emerald-500/20 text-emerald-300"
-                            : "bg-amber-500/20 text-amber-300"
-                        }`}
-                      >
-                        {bk.paymentStatus} · {bk.amount}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-xs font-semibold text-[#FF8C52]">
-                      {bk.date} at {bk.time} · {bk.service}
-                    </p>
-                    <p className="mt-1 text-xs text-white/65">
-                      {bk.email} · {bk.whatsapp}
-                    </p>
-                    {bk.notes && (
-                      <p className="mt-2 text-xs text-white/75">{bk.notes}</p>
-                    )}
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2">
-                    <select
-                      value={bk.status}
-                      onChange={(e) =>
-                        updateStatus("booking", bk.id, e.target.value)
-                      }
-                      className="rounded-lg border border-white/15 bg-[#0A0A0A] px-2.5 py-1.5 text-xs font-semibold text-white outline-none focus:border-[#FF5500]"
-                    >
-                      <option value="Confirmed">Confirmed</option>
-                      <option value="Completed">Completed</option>
-                      <option value="Rescheduled">Rescheduled</option>
-                      <option value="Cancelled">Cancelled</option>
-                    </select>
-
-                    <a
-                      href={buildWhatsAppLink(bk.whatsapp, bk.clientName)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-500"
-                    >
-                      <MessageCircle className="h-3.5 w-3.5" />
-                      WhatsApp
-                    </a>
-
-                    <button
-                      type="button"
-                      onClick={() => deleteRecord("booking", bk.id)}
-                      className="rounded-lg border border-white/12 p-1.5 text-white/55 hover:border-red-500 hover:text-red-400"
-                      title="Delete booking"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
+              {filteredLeads.length === 0 ? (
+                <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center text-xs text-slate-500">
+                  No leads found yet. Every PDF download, course signup, and
+                  booking application lands here automatically.
                 </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* TAB 4: STORE ORDERS & BANK TRANSFER APPROVALS */}
-        {tab === "orders" && (
-          <div className="mt-7 space-y-4">
-            {data.orders.map((ord) => (
-              <div
-                key={ord.id}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/12 bg-[#111111] p-5"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-display text-base font-bold text-white sm:text-lg">
-                      {ord.productTitle}
-                    </h3>
-                    <span
-                      className={`rounded-md px-2 py-0.5 text-[11px] font-bold ${
-                        ord.status === "Paid"
-                          ? "bg-emerald-500/20 text-emerald-300"
-                          : "bg-amber-500/20 text-amber-300"
-                      }`}
-                    >
-                      {ord.amount} · {ord.status}
-                    </span>
-                    <span className="rounded-md bg-white/10 px-2 py-0.5 text-[11px] text-white/75">
-                      {ord.paymentMethod}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-white/65">
-                    Buyer: {ord.buyerName} · {ord.email} · {ord.whatsapp}
-                  </p>
-                  {ord.transferRef && (
-                    <p className="mt-1 text-xs font-semibold text-[#FF8C52]">
-                      Transfer Ref: {ord.transferRef}
-                    </p>
-                  )}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  {ord.status === "Pending Verification" && (
-                    <button
-                      type="button"
-                      onClick={() => updateStatus("order", ord.id, "Paid")}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#FF5500] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#E64C00]"
-                    >
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                      Approve &amp; Email Access
-                    </button>
-                  )}
-
-                  <a
-                    href={buildWhatsAppLink(ord.whatsapp, ord.buyerName)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-500"
+              ) : (
+                filteredLeads.map((lead) => (
+                  <div
+                    key={lead.id}
+                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
                   >
-                    <MessageCircle className="h-3.5 w-3.5" />
-                    WhatsApp
-                  </a>
+                    <div className="flex flex-wrap items-start justify-between gap-4">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="font-display text-base font-black text-slate-950">
+                            {lead.fullName}
+                          </h3>
+                          {lead.businessName && (
+                            <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">
+                              {lead.businessName}
+                            </span>
+                          )}
+                          <span className="rounded-md bg-orange-50 px-2 py-0.5 text-[11px] font-bold text-[#FF5500]">
+                            {lead.source}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-xs text-slate-500">
+                          {lead.email} · {lead.whatsapp}
+                          {lead.budget ? ` · Budget: ${lead.budget}` : ""}
+                        </p>
+                        {lead.notes && (
+                          <p className="mt-2 text-xs text-slate-700">
+                            {lead.notes}
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        <select
+                          value={lead.status}
+                          onChange={(e) =>
+                            updateStatus("lead", lead.id, e.target.value)
+                          }
+                          className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 focus:border-[#FF5500] focus:outline-none"
+                        >
+                          <option value="New">New</option>
+                          <option value="Qualified">Qualified</option>
+                          <option value="Contacted">Contacted</option>
+                          <option value="Paid">Paid</option>
+                          <option value="Archived">Archived</option>
+                        </select>
+
+                        <a
+                          href={buildWhatsAppLink(lead.whatsapp, lead.fullName)}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" />
+                          WhatsApp
+                        </a>
+
+                        <button
+                          type="button"
+                          onClick={() => deleteRecord("lead", lead.id)}
+                          className="rounded-xl border border-slate-200 p-1.5 text-slate-400 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600"
+                          title="Delete lead"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          )}
+
+          {/* ===================================================
+              TAB 3: STRATEGY BOOKINGS
+             =================================================== */}
+          {tab === "bookings" && (
+            <div className="space-y-4">
+              {data.bookings.length === 0 ? (
+                <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center text-xs text-slate-500">
+                  No 90-Day Strategy Session bookings yet.
                 </div>
-              </div>
-            ))}
-          </div>
-        )}
+              ) : (
+                data.bookings.map((bk) => (
+                  <div
+                    key={bk.id}
+                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-4">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="font-display text-base font-black text-slate-950">
+                            {bk.clientName}
+                          </h3>
+                          <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">
+                            {bk.businessName}
+                          </span>
+                          <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
+                            {bk.amount} · {bk.paymentStatus}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-xs text-slate-500">
+                          {bk.service} · {bk.date} at {bk.time}
+                        </p>
+                        <p className="mt-0.5 text-xs text-slate-500">
+                          {bk.email} · {bk.whatsapp}
+                        </p>
+                      </div>
 
-        {/* TAB 5: UPLOAD & MANAGE COURSES & PDFs */}
-        {tab === "products" && (
-          <div className="mt-7 grid gap-8 lg:grid-cols-12">
-            {/* Left: Upload / Create New Course or PDF */}
-            <form
-              onSubmit={handleCreateProduct}
-              className="space-y-4 rounded-2xl border border-[#FF5500]/35 bg-[#141110] p-6 lg:col-span-5"
-            >
-              <div className="flex items-center gap-2 text-[#FF5500]">
-                <Plus className="h-5 w-5" />
-                <h2 className="font-display text-lg font-bold text-white">
-                  Upload New Course or PDF
-                </h2>
-              </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <select
+                          value={bk.status}
+                          onChange={(e) =>
+                            updateStatus("booking", bk.id, e.target.value)
+                          }
+                          className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800"
+                        >
+                          <option value="Confirmed">Confirmed</option>
+                          <option value="Completed">Completed</option>
+                          <option value="Rescheduled">Rescheduled</option>
+                          <option value="Cancelled">Cancelled</option>
+                        </select>
+                        <a
+                          href={buildWhatsAppLink(bk.whatsapp, bk.clientName)}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" />
+                          WhatsApp
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => deleteRecord("booking", bk.id)}
+                          className="rounded-xl border border-slate-200 p-1.5 text-slate-400 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          )}
 
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-white/75">
-                  Product Type
-                </label>
+          {/* ===================================================
+              TAB 4: ORDERS & BANK TRANSFERS
+             =================================================== */}
+          {tab === "orders" && (
+            <div className="space-y-4">
+              {data.orders.length === 0 ? (
+                <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center text-xs text-slate-500">
+                  No course or PDF orders yet.
+                </div>
+              ) : (
+                data.orders.map((ord) => (
+                  <div
+                    key={ord.id}
+                    className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="font-display text-base font-black text-slate-950">
+                          {ord.buyerName}
+                        </h3>
+                        <span
+                          className={`rounded-md px-2 py-0.5 text-[11px] font-bold ${
+                            ord.status === "Paid"
+                              ? "bg-emerald-50 text-emerald-700"
+                              : "bg-amber-50 text-amber-700"
+                          }`}
+                        >
+                          {ord.status}
+                        </span>
+                        <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">
+                          {ord.paymentMethod}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs font-semibold text-slate-700">
+                        {ord.productTitle} · {ord.amount}
+                      </p>
+                      <p className="mt-0.5 text-xs text-slate-500">
+                        {ord.email} · {ord.whatsapp}
+                        {ord.transferRef ? ` · Ref: ${ord.transferRef}` : ""}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      {ord.status !== "Paid" && (
+                        <button
+                          type="button"
+                          onClick={() => updateStatus("order", ord.id, "Paid")}
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#FF5500] px-3.5 py-2 text-xs font-bold text-white hover:bg-slate-950"
+                        >
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                          Approve &amp; Email Access
+                        </button>
+                      )}
+                      <a
+                        href={buildWhatsAppLink(ord.whatsapp, ord.buyerName)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-700"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" />
+                        WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          )}
+
+          {/* ===================================================
+              TAB 5: COURSES & PDFs STUDIO
+             =================================================== */}
+          {tab === "products" && (
+            <div className="grid gap-6 lg:grid-cols-12">
+              <form
+                onSubmit={handleCreateProduct}
+                className="space-y-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/[0.04] lg:col-span-5"
+              >
+                <div className="flex items-center gap-2">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-orange-50 text-[#FF5500]">
+                    <Plus className="h-4 w-4" />
+                  </div>
+                  <h2 className="text-sm font-black text-slate-950">
+                    Upload New Course or PDF
+                  </h2>
+                </div>
+
                 <div className="grid grid-cols-2 gap-2">
                   {(["video-course", "pdf-playbook"] as const).map((t) => (
                     <button
                       key={t}
                       type="button"
                       onClick={() => setNewType(t)}
-                      className={`rounded-xl border py-2 text-xs font-bold ${
+                      className={`rounded-xl border py-2 text-xs font-bold transition-all ${
                         newType === t
                           ? "border-[#FF5500] bg-[#FF5500] text-white"
-                          : "border-white/15 bg-[#0A0A0A] text-white/70"
+                          : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
                       }`}
                     >
                       {t === "video-course" ? "Video Course" : "PDF Playbook"}
                     </button>
                   ))}
                 </div>
-              </div>
 
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-white/75">
-                  Title
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={newTitle}
-                  onChange={(e) => setNewTitle(e.target.value)}
-                  placeholder="e.g. WhatsApp Sales Mastery"
-                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#FF5500]"
-                />
-              </div>
-
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-white/75">
-                  Short Description
-                </label>
-                <textarea
-                  rows={2}
-                  value={newSubtitle}
-                  onChange={(e) => setNewSubtitle(e.target.value)}
-                  placeholder="What problem does this solve for buyers?"
-                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#FF5500]"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-white/75">
-                    Price (₦ NGN)
+                  <label className="mb-1 block text-xs font-bold text-slate-700">
+                    Title
                   </label>
                   <input
-                    type="number"
+                    type="text"
                     required
-                    value={newPriceNGN}
-                    onChange={(e) => setNewPriceNGN(e.target.value)}
-                    className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#FF5500]"
+                    value={newTitle}
+                    onChange={(e) => setNewTitle(e.target.value)}
+                    placeholder="e.g. WhatsApp Sales Mastery"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 focus:border-[#FF5500] focus:bg-white focus:outline-none"
                   />
                 </div>
+
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-white/75">
-                    Price ($ USD)
+                  <label className="mb-1 block text-xs font-bold text-slate-700">
+                    Short Description
                   </label>
-                  <input
-                    type="number"
-                    required
-                    value={newPriceUSD}
-                    onChange={(e) => setNewPriceUSD(e.target.value)}
-                    className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#FF5500]"
+                  <textarea
+                    rows={2}
+                    value={newSubtitle}
+                    onChange={(e) => setNewSubtitle(e.target.value)}
+                    placeholder="What problem does this solve for buyers?"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 focus:border-[#FF5500] focus:bg-white focus:outline-none"
                   />
                 </div>
-              </div>
 
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-white/75">
-                  Paystack Payment Link (optional — paste anytime)
-                </label>
-                <input
-                  type="url"
-                  value={newPaystackUrl}
-                  onChange={(e) => setNewPaystackUrl(e.target.value)}
-                  placeholder="https://paystack.shop/pay/..."
-                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#FF5500]"
-                />
-              </div>
-
-              {newType === "video-course" && (
-                <div className="space-y-3 rounded-xl border border-white/10 bg-[#0A0A0A]/80 p-3.5">
-                  <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold text-[#FF8C52]">
-                      Course Modules (YouTube Unlisted / Drive / MP4)
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="mb-1 block text-xs font-bold text-slate-700">
+                      Price (₦ NGN — 0 for Free)
                     </label>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setCourseModules((prev) => [
-                          ...prev,
-                          {
-                            title: `Module ${prev.length + 1}: `,
-                            videoUrl: "",
-                            duration: "15 mins",
-                            summary: "",
-                          },
-                        ])
-                      }
-                      className="rounded-lg bg-[#FF5500]/20 px-2.5 py-1 text-[11px] font-bold text-[#FF8C52] hover:bg-[#FF5500] hover:text-white"
-                    >
-                      + Add Module
-                    </button>
+                    <input
+                      type="number"
+                      required
+                      value={newPriceNGN}
+                      onChange={(e) => setNewPriceNGN(e.target.value)}
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 focus:border-[#FF5500] focus:bg-white focus:outline-none"
+                    />
                   </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-bold text-slate-700">
+                      Price ($ USD)
+                    </label>
+                    <input
+                      type="number"
+                      required
+                      value={newPriceUSD}
+                      onChange={(e) => setNewPriceUSD(e.target.value)}
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 focus:border-[#FF5500] focus:bg-white focus:outline-none"
+                    />
+                  </div>
+                </div>
 
-                  {courseModules.map((mod, idx) => (
-                    <div
-                      key={idx}
-                      className="space-y-2 rounded-xl border border-white/10 bg-[#121212] p-3"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-bold text-white/75">
-                          Module {idx + 1}
-                        </span>
-                        {courseModules.length > 1 && (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setCourseModules((prev) =>
-                                prev.filter((_, i) => i !== idx)
-                              )
-                            }
-                            className="text-[11px] font-semibold text-red-400 hover:underline"
-                          >
-                            Remove
-                          </button>
-                        )}
-                      </div>
-                      <input
-                        type="text"
-                        value={mod.title}
-                        onChange={(e) =>
-                          setCourseModules((prev) =>
-                            prev.map((m, i) =>
-                              i === idx ? { ...m, title: e.target.value } : m
-                            )
-                          )
+                {newType === "video-course" && (
+                  <div className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
+                    <div className="flex items-center justify-between">
+                      <label className="text-xs font-black text-slate-800">
+                        Modules (YouTube Unlisted / Drive / MP4)
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setCourseModules((prev) => [
+                            ...prev,
+                            {
+                              title: `Module ${prev.length + 1}: `,
+                              videoUrl: "",
+                              duration: "15 mins",
+                              summary: "",
+                            },
+                          ])
                         }
-                        placeholder={`Module ${idx + 1} title`}
-                        className="w-full rounded-lg border border-white/12 bg-[#0A0A0A] px-3 py-2 text-xs text-white outline-none focus:border-[#FF5500]"
-                      />
-                      <div className="grid grid-cols-3 gap-2">
-                        <input
-                          type="url"
-                          value={mod.videoUrl}
-                          onChange={(e) =>
-                            setCourseModules((prev) =>
-                              prev.map((m, i) =>
-                                i === idx
-                                  ? { ...m, videoUrl: e.target.value }
-                                  : m
-                              )
-                            )
-                          }
-                          placeholder="YouTube / Drive / MP4 link"
-                          className="col-span-2 rounded-lg border border-white/12 bg-[#0A0A0A] px-3 py-2 text-xs text-white outline-none focus:border-[#FF5500]"
-                        />
+                        className="rounded-lg bg-orange-100 px-2.5 py-1 text-[11px] font-bold text-[#FF5500] hover:bg-[#FF5500] hover:text-white"
+                      >
+                        + Add Module
+                      </button>
+                    </div>
+
+                    {courseModules.map((mod, idx) => (
+                      <div
+                        key={idx}
+                        className="space-y-2 rounded-xl border border-slate-200 bg-white p-3"
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="text-[11px] font-black text-slate-700">
+                            Module {idx + 1}
+                          </span>
+                          {courseModules.length > 1 && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setCourseModules((prev) =>
+                                  prev.filter((_, i) => i !== idx)
+                                )
+                              }
+                              className="text-[11px] font-bold text-rose-600 hover:underline"
+                            >
+                              Remove
+                            </button>
+                          )}
+                        </div>
                         <input
                           type="text"
-                          value={mod.duration}
+                          value={mod.title}
                           onChange={(e) =>
                             setCourseModules((prev) =>
                               prev.map((m, i) =>
-                                i === idx
-                                  ? { ...m, duration: e.target.value }
-                                  : m
+                                i === idx ? { ...m, title: e.target.value } : m
                               )
                             )
                           }
-                          placeholder="15 mins"
-                          className="rounded-lg border border-white/12 bg-[#0A0A0A] px-3 py-2 text-xs text-white outline-none focus:border-[#FF5500]"
+                          placeholder={`Module ${idx + 1} title`}
+                          className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-[#FF5500] focus:bg-white focus:outline-none"
+                        />
+                        <div className="grid grid-cols-3 gap-2">
+                          <input
+                            type="url"
+                            value={mod.videoUrl}
+                            onChange={(e) =>
+                              setCourseModules((prev) =>
+                                prev.map((m, i) =>
+                                  i === idx
+                                    ? { ...m, videoUrl: e.target.value }
+                                    : m
+                                )
+                              )
+                            }
+                            placeholder="YouTube / Drive / MP4 link"
+                            className="col-span-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-[#FF5500] focus:bg-white focus:outline-none"
+                          />
+                          <input
+                            type="text"
+                            value={mod.duration}
+                            onChange={(e) =>
+                              setCourseModules((prev) =>
+                                prev.map((m, i) =>
+                                  i === idx
+                                    ? { ...m, duration: e.target.value }
+                                    : m
+                                )
+                              )
+                            }
+                            placeholder="15 mins"
+                            className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-[#FF5500] focus:bg-white focus:outline-none"
+                          />
+                        </div>
+                        <input
+                          type="text"
+                          value={mod.summary}
+                          onChange={(e) =>
+                            setCourseModules((prev) =>
+                              prev.map((m, i) =>
+                                i === idx ? { ...m, summary: e.target.value } : m
+                              )
+                            )
+                          }
+                          placeholder="1-line summary of this module"
+                          className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-[#FF5500] focus:bg-white focus:outline-none"
                         />
                       </div>
-                      <input
-                        type="text"
-                        value={mod.summary}
-                        onChange={(e) =>
-                          setCourseModules((prev) =>
-                            prev.map((m, i) =>
-                              i === idx ? { ...m, summary: e.target.value } : m
-                            )
-                          )
-                        }
-                        placeholder="1-line summary of what this module teaches"
-                        className="w-full rounded-lg border border-white/12 bg-[#0A0A0A] px-3 py-2 text-xs text-white outline-none focus:border-[#FF5500]"
-                      />
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              <div className="space-y-2 rounded-xl border border-white/10 bg-[#0A0A0A]/80 p-3.5">
-                <label className="block text-xs font-bold text-white/80">
-                  Upload PDF File Directly (up to 4.5MB) OR Paste Link
-                </label>
-                <div className="flex flex-wrap items-center gap-2">
-                  <label className="cursor-pointer rounded-lg border border-[#FF5500]/50 bg-[#FF5500]/15 px-3 py-2 text-xs font-bold text-[#FF8C52] hover:bg-[#FF5500] hover:text-white">
-                    {uploadingPdf ? "Uploading PDF..." : "Choose PDF File"}
-                    <input
-                      type="file"
-                      accept=".pdf,application/pdf"
-                      onChange={handlePdfUpload}
-                      disabled={uploadingPdf}
-                      className="hidden"
-                    />
-                  </label>
-                  <span className="text-[11px] text-white/50">
-                    or paste Google Drive / PDF link below
-                  </span>
-                </div>
-                {uploadPdfMsg && (
-                  <p className="text-[11px] font-semibold text-emerald-400">
-                    {uploadPdfMsg}
-                  </p>
+                    ))}
+                  </div>
                 )}
-                <input
-                  type="text"
-                  value={newDownloadUrl}
-                  onChange={(e) => setNewDownloadUrl(e.target.value)}
-                  placeholder="/guides/my-playbook.pdf or Drive link"
-                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#FF5500]"
-                />
-              </div>
 
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-white/75">
-                  What Buyers Will Learn (1 point per line — builds the sales page)
-                </label>
-                <textarea
-                  rows={3}
-                  value={newHighlightsText}
-                  onChange={(e) => setNewHighlightsText(e.target.value)}
-                  placeholder="How to write offers people buy immediately&#10;How to fix 'how much?' DMs&#10;Step-by-step follow-up templates"
-                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2 text-xs text-white outline-none focus:border-[#FF5500]"
-                />
-              </div>
+                <div className="space-y-2 rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
+                  <label className="block text-xs font-black text-slate-800">
+                    Upload PDF Directly (up to 4.5MB) or Paste Link
+                  </label>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-slate-950 px-3 py-2 text-xs font-bold text-white hover:bg-[#FF5500]">
+                      <Upload className="h-3.5 w-3.5" />
+                      {uploadingPdf ? "Uploading..." : "Choose PDF File"}
+                      <input
+                        type="file"
+                        accept=".pdf,application/pdf"
+                        onChange={handlePdfUpload}
+                        disabled={uploadingPdf}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
+                  {uploadPdfMsg && (
+                    <p className="text-[11px] font-bold text-emerald-700">
+                      {uploadPdfMsg}
+                    </p>
+                  )}
+                  <input
+                    type="text"
+                    value={newDownloadUrl}
+                    onChange={(e) => setNewDownloadUrl(e.target.value)}
+                    placeholder="Or paste Google Drive / PDF link here"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-900 focus:border-[#FF5500] focus:outline-none"
+                  />
+                </div>
 
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-white/75">
-                  Who This Is For (1 point per line — optional)
-                </label>
-                <textarea
-                  rows={2}
-                  value={newWhoText}
-                  onChange={(e) => setNewWhoText(e.target.value)}
-                  placeholder="Founders tired of inconsistent Instagram sales&#10;Brands ready to build a repeatable conversion system"
-                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2 text-xs text-white outline-none focus:border-[#FF5500]"
-                />
-              </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-slate-700">
+                    What Buyers Will Learn (1 point per line)
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={newHighlightsText}
+                    onChange={(e) => setNewHighlightsText(e.target.value)}
+                    placeholder="How to write offers people buy immediately&#10;How to fix 'how much?' DMs"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-slate-900 focus:border-[#FF5500] focus:bg-white focus:outline-none"
+                  />
+                </div>
 
-              <button
-                type="submit"
-                disabled={savingProduct}
-                className="w-full rounded-xl bg-[#FF5500] px-5 py-3 text-sm font-bold text-white hover:bg-[#E64C00] disabled:opacity-50"
-              >
-                {savingProduct ? "Publishing..." : "Publish to Store"}
-              </button>
-            </form>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-slate-700">
+                    Who This Is For (1 point per line — optional)
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={newWhoText}
+                    onChange={(e) => setNewWhoText(e.target.value)}
+                    placeholder="Founders tired of inconsistent sales"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-slate-900 focus:border-[#FF5500] focus:bg-white focus:outline-none"
+                  />
+                </div>
 
-            {/* Right: Existing Courses & PDFs List */}
-            <div className="space-y-4 lg:col-span-7">
-              {data.products.map((prod) => (
-                <div
-                  key={prod.slug}
-                  className="rounded-2xl border border-white/12 bg-[#111111] p-5"
+                <button
+                  type="submit"
+                  disabled={savingProduct}
+                  className="w-full rounded-xl bg-[#FF5500] px-5 py-3 text-xs font-bold text-white shadow-sm hover:bg-slate-950 disabled:opacity-50"
                 >
-                  <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div>
-                      <span className="rounded-md bg-[#FF5500]/15 px-2 py-0.5 text-[10px] font-bold uppercase text-[#FF8C52]">
-                        {prod.type === "video-course"
-                          ? "Video Course"
-                          : "PDF Playbook"}
-                      </span>
-                      <h3 className="font-display mt-2 text-lg font-bold text-white">
-                        {prod.title}
-                      </h3>
-                      <p className="mt-1 text-xs font-semibold text-white/75">
-                        ₦{prod.priceNGN.toLocaleString()} / ${prod.priceUSD}
-                        {prod.paystackUrl ? " · Paystack Connected" : " · Bank Transfer + Preview"}
-                      </p>
+                  {savingProduct ? "Publishing..." : "Publish to Store"}
+                </button>
+              </form>
+
+              <div className="space-y-3 lg:col-span-7">
+                {data.products.map((prod) => (
+                  <div
+                    key={prod.slug}
+                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-4">
+                      <div>
+                        <span className="rounded-md bg-orange-50 px-2 py-0.5 text-[10px] font-black uppercase text-[#FF5500]">
+                          {prod.type === "video-course"
+                            ? "Video Course"
+                            : "PDF Playbook"}
+                        </span>
+                        <h3 className="font-display mt-2 text-base font-black text-slate-950">
+                          {prod.title}
+                        </h3>
+                        <p className="mt-1 text-xs font-bold text-slate-600">
+                          {prod.priceNGN === 0
+                            ? "Free (Lead-Gated)"
+                            : `₦${prod.priceNGN.toLocaleString()} / $${prod.priceUSD}`}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const p = window.prompt(
+                              "Enter new NGN price (0 for Free):",
+                              String(prod.priceNGN)
+                            );
+                            if (p !== null && !Number.isNaN(Number(p))) {
+                              updateProductPrice(
+                                prod.slug,
+                                Number(p),
+                                prod.paystackUrl
+                              );
+                            }
+                          }}
+                          className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 hover:border-[#FF5500]"
+                        >
+                          Edit Price
+                        </button>
+
+                        <Link
+                          href={`/store/${prod.slug}`}
+                          target="_blank"
+                          className="rounded-xl border border-slate-200 p-1.5 text-slate-500 hover:border-slate-900 hover:text-slate-950"
+                          title="Open live page"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                        </Link>
+
+                        <button
+                          type="button"
+                          onClick={() => deleteRecord("product", prod.slug)}
+                          className="rounded-xl border border-slate-200 p-1.5 text-slate-400 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600"
+                          title="Delete product"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
                     </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
-                    <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const p = window.prompt(
-                            "Enter new NGN price:",
-                            String(prod.priceNGN)
-                          );
-                          if (p && !Number.isNaN(Number(p))) {
-                            updateProductPrice(prod.slug, Number(p), prod.paystackUrl);
-                          }
-                        }}
-                        className="rounded-lg border border-white/15 px-3 py-1.5 text-xs font-bold text-white hover:border-[#FF5500]"
-                      >
-                        Edit Price
-                      </button>
+          {/* ===================================================
+              TAB 6: INSTAGRAM REELS MANAGER
+             =================================================== */}
+          {tab === "reels" && (
+            <div className="grid gap-6 lg:grid-cols-12">
+              <form
+                onSubmit={handleCreateReel}
+                className="space-y-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/[0.04] lg:col-span-5"
+              >
+                <div className="flex items-center gap-2">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-orange-50 text-[#FF5500]">
+                    <Instagram className="h-4 w-4" />
+                  </div>
+                  <h2 className="text-sm font-black text-slate-950">
+                    Publish Instagram Reel
+                  </h2>
+                </div>
 
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const link = window.prompt(
-                            "Paste Paystack Payment Link:",
-                            prod.paystackUrl || ""
-                          );
-                          if (link !== null) {
-                            updateProductPrice(prod.slug, prod.priceNGN, link.trim());
-                          }
-                        }}
-                        className="rounded-lg border border-white/15 px-3 py-1.5 text-xs font-bold text-[#FF8C52] hover:border-[#FF5500]"
-                      >
-                        Set Paystack Link
-                      </button>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-slate-700">
+                    Searchable Video Title *
+                  </label>
+                  <input
+                    required
+                    value={reelTitle}
+                    onChange={(e) => setReelTitle(e.target.value)}
+                    placeholder="e.g. Why your Instagram ads only bring 'how much?' DMs"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 focus:border-[#FF5500] focus:bg-white focus:outline-none"
+                  />
+                </div>
 
-                      <Link
-                        href={`/store/${prod.slug}`}
-                        className="rounded-lg border border-white/15 p-1.5 text-white/70 hover:border-white"
-                        title="Open in Store"
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-slate-700">
+                    Instagram Reel URL *
+                  </label>
+                  <input
+                    required
+                    value={reelUrl}
+                    onChange={(e) => setReelUrl(e.target.value)}
+                    placeholder="https://www.instagram.com/reel/..."
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 focus:border-[#FF5500] focus:bg-white focus:outline-none"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="mb-1 block text-xs font-bold text-slate-700">
+                      Topic Tag
+                    </label>
+                    <input
+                      value={reelCategory}
+                      onChange={(e) => setReelCategory(e.target.value)}
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 focus:border-[#FF5500] focus:bg-white focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-bold text-slate-700">
+                      Cover Image
+                    </label>
+                    <select
+                      value={reelThumb}
+                      onChange={(e) => setReelThumb(e.target.value)}
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs text-slate-900 focus:border-[#FF5500] focus:bg-white focus:outline-none"
+                    >
+                      <option value="/images/ajirenike-portrait.jpg">
+                        Ajirenike Portrait
+                      </option>
+                      <option value="/images/service-growth.jpg">
+                        Growth Visual
+                      </option>
+                      <option value="/images/service-whatsapp.jpg">
+                        WhatsApp Visual
+                      </option>
+                      <option value="/images/service-campaigns.jpg">
+                        Campaigns Visual
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-slate-700">
+                    3-Line Key Takeaway (SEO Summary)
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={reelTakeaway}
+                    onChange={(e) => setReelTakeaway(e.target.value)}
+                    placeholder="Write the main lesson from this Reel..."
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 focus:border-[#FF5500] focus:bg-white focus:outline-none"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={savingReel}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF5500] px-4 py-3 text-xs font-bold text-white hover:bg-slate-950 disabled:opacity-50"
+                >
+                  <Plus className="h-4 w-4" />
+                  {savingReel ? "Publishing..." : "Publish Reel to Homepage"}
+                </button>
+              </form>
+
+              <div className="space-y-3 lg:col-span-7">
+                {data.reels.map((reel) => (
+                  <div
+                    key={reel.id}
+                    className="flex items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+                  >
+                    <div className="flex gap-3.5">
+                      <img
+                        src={reel.thumbnail}
+                        alt={reel.title}
+                        className="h-20 w-14 shrink-0 rounded-xl object-cover object-top"
+                      />
+                      <div>
+                        <span className="text-[10px] font-black uppercase tracking-wider text-[#FF5500]">
+                          {reel.category}
+                        </span>
+                        <h3 className="font-display mt-0.5 text-sm font-black text-slate-950">
+                          {reel.title}
+                        </h3>
+                        <p className="mt-1 line-clamp-2 text-xs text-slate-600">
+                          {reel.takeaway}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-2">
+                      <a
+                        href={reel.instagramUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="rounded-xl border border-slate-200 p-1.5 text-slate-500 hover:border-slate-900 hover:text-slate-950"
                       >
                         <ExternalLink className="h-4 w-4" />
-                      </Link>
-
+                      </a>
                       <button
                         type="button"
-                        onClick={() => deleteRecord("product", prod.slug)}
-                        className="rounded-lg border border-white/12 p-1.5 text-white/55 hover:border-red-500 hover:text-red-400"
-                        title="Delete product"
+                        onClick={() => deleteRecord("reel", reel.id)}
+                        className="rounded-xl border border-slate-200 p-1.5 text-slate-400 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {/* TAB 6: INSTAGRAM REELS MANAGER */}
-        {tab === "reels" && (
-          <div className="mt-7 grid gap-6 lg:grid-cols-12">
-            <form
-              onSubmit={handleCreateReel}
-              className="space-y-4 rounded-2xl border border-white/12 bg-[#111111] p-6 lg:col-span-5"
-            >
-              <div className="flex items-center gap-2 text-[#FF5500]">
-                <Instagram className="h-5 w-5" />
-                <h2 className="font-display text-lg font-bold text-white">
-                  Publish Instagram Reel to Homepage
-                </h2>
-              </div>
-              <p className="text-xs leading-relaxed text-white/60">
-                Paste any public Instagram Reel link from @Ajirenikebabatope + a
-                short 3-line summary. Humans watch your Reel; Google &amp; ChatGPT
-                index your summary.
-              </p>
-
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-white/75">
-                  Searchable Video Title *
-                </label>
-                <input
-                  required
-                  value={reelTitle}
-                  onChange={(e) => setReelTitle(e.target.value)}
-                  placeholder="e.g. Why your Instagram ads only bring 'how much?' DMs"
-                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#FF5500]"
-                />
-              </div>
-
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-white/75">
-                  Instagram Reel URL *
-                </label>
-                <input
-                  required
-                  value={reelUrl}
-                  onChange={(e) => setReelUrl(e.target.value)}
-                  placeholder="https://www.instagram.com/reel/..."
-                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#FF5500]"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-white/75">
-                    Topic Tag
-                  </label>
-                  <input
-                    value={reelCategory}
-                    onChange={(e) => setReelCategory(e.target.value)}
-                    placeholder="Paid Ads & Psychology"
-                    className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#FF5500]"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-white/75">
-                    Duration
-                  </label>
-                  <input
-                    value={reelDuration}
-                    onChange={(e) => setReelDuration(e.target.value)}
-                    placeholder="0:58"
-                    className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#FF5500]"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-white/75">
-                  Cover Image
-                </label>
-                <select
-                  value={reelThumb}
-                  onChange={(e) => setReelThumb(e.target.value)}
-                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#FF5500]"
-                >
-                  <option value="/images/ajirenike-portrait.jpg">
-                    Ajirenike Portrait (Recommended)
-                  </option>
-                  <option value="/images/service-growth.jpg">
-                    Growth System Dark Visual
-                  </option>
-                  <option value="/images/service-whatsapp.jpg">
-                    WhatsApp AI Visual
-                  </option>
-                  <option value="/images/service-campaigns.jpg">
-                    Campaigns Visual
-                  </option>
-                </select>
-              </div>
-
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-white/75">
-                  3-Line Key Takeaway (SEO &amp; Reader Summary)
-                </label>
-                <textarea
-                  rows={3}
-                  value={reelTakeaway}
-                  onChange={(e) => setReelTakeaway(e.target.value)}
-                  placeholder="Write the main lesson from this video in plain everyday English..."
-                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#FF5500]"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={savingReel}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF5500] px-4 py-3 text-xs font-bold text-white hover:bg-[#E64C00] disabled:opacity-50"
-              >
-                <Plus className="h-4 w-4" />
-                {savingReel ? "Publishing..." : "Publish Reel to Homepage"}
-              </button>
-            </form>
-
-            <div className="space-y-3 lg:col-span-7">
-              {data.reels.map((reel) => (
-                <div
-                  key={reel.id}
-                  className="flex items-start justify-between gap-4 rounded-2xl border border-white/12 bg-[#111111] p-4"
-                >
-                  <div className="flex gap-3.5">
-                    <img
-                      src={reel.thumbnail}
-                      alt={reel.title}
-                      className="h-20 w-14 shrink-0 rounded-lg object-cover object-top"
-                    />
-                    <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF8C52]">
-                        {reel.category} · {reel.duration}
-                      </span>
-                      <h3 className="font-display mt-0.5 text-sm font-bold text-white">
-                        {reel.title}
-                      </h3>
-                      <p className="mt-1 line-clamp-2 text-xs text-white/60">
-                        {reel.takeaway}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-2">
-                    <a
-                      href={reel.instagramUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="rounded-lg border border-white/15 p-1.5 text-white/70 hover:border-white"
-                      title="Open Instagram Reel"
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => deleteRecord("reel", reel.id)}
-                      className="rounded-lg border border-white/12 p-1.5 text-white/55 hover:border-red-500 hover:text-red-400"
-                      title="Delete Reel"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* TAB 7: EMAIL CAMPAIGNS & AUTOMATED SEQUENCE */}
-        {tab === "email" && (
-          <div className="mt-7 space-y-8">
+          {/* ===================================================
+              TAB 7: EMAIL CAMPAIGNS & AUTOMATED SEQUENCES
+             =================================================== */}
+          {tab === "email" && (
             <div className="grid gap-6 lg:grid-cols-12">
-              {/* Broadcast Composer */}
               <form
                 onSubmit={handleSendBroadcast}
-                className="space-y-4 rounded-2xl border border-white/12 bg-[#111111] p-6 lg:col-span-6"
+                className="space-y-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/[0.04] lg:col-span-6"
               >
-                <div className="flex items-center gap-2 text-[#FF5500]">
-                  <Send className="h-5 w-5" />
-                  <h2 className="font-display text-lg font-bold text-white">
-                    Send Email Broadcast (via Brevo)
+                <div className="flex items-center gap-2">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-orange-50 text-[#FF5500]">
+                    <Send className="h-4 w-4" />
+                  </div>
+                  <h2 className="text-sm font-black text-slate-950">
+                    Send Email Broadcast (Brevo)
                   </h2>
                 </div>
-                <p className="text-xs text-white/60">
-                  Pick a ready-made template on the right or write your own
-                  update. Use{" "}
-                  <code className="rounded bg-white/10 px-1 py-0.5 text-[#FF8C52]">
-                    {"{{firstName}}"}
-                  </code>{" "}
-                  to personalize every email.
-                </p>
 
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-white/75">
-                    Send To Audience
+                  <label className="mb-1 block text-xs font-bold text-slate-700">
+                    Audience
                   </label>
                   <select
                     value={emailAudience}
                     onChange={(e) =>
-                      setEmailAudience(
-                        e.target.value as typeof emailAudience
-                      )
+                      setEmailAudience(e.target.value as typeof emailAudience)
                     }
-                    className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#FF5500]"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold text-slate-900 focus:border-[#FF5500] focus:bg-white focus:outline-none"
                   >
                     <option value="test_self">
-                      Send Test Email to Myself Only (bajirenike@gmail.com)
+                      Test Email to Myself (bajirenike@gmail.com)
                     </option>
                     <option value="all">
                       All CRM Leads ({data.leads.length} contacts)
                     </option>
-                    <option value="lead_magnet">
-                      Free PDF Downloaders Only
-                    </option>
+                    <option value="lead_magnet">Free PDF Downloaders</option>
                     <option value="qualified_application">
-                      Qualified Applicants Only
+                      Qualified Applicants
                     </option>
-                    <option value="nurture_lead">
-                      Nurture Leads Only
-                    </option>
+                    <option value="nurture_lead">Nurture Leads</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-white/75">
-                    Email Subject Line *
+                  <label className="mb-1 block text-xs font-bold text-slate-700">
+                    Subject Line *
                   </label>
                   <input
                     required
                     value={emailSubject}
                     onChange={(e) => setEmailSubject(e.target.value)}
-                    placeholder="e.g. Why people ask 'how much?' in your DM and disappear"
-                    className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#FF5500]"
+                    placeholder="Subject line..."
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 focus:border-[#FF5500] focus:bg-white focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-white/75">
-                    Message Body *
+                  <label className="mb-1 block text-xs font-bold text-slate-700">
+                    Message Body * (use {"{{firstName}}"})
                   </label>
                   <textarea
                     required
                     rows={8}
                     value={emailBody}
                     onChange={(e) => setEmailBody(e.target.value)}
-                    placeholder="Hey {{firstName}},&#10;&#10;Write your story or update here..."
-                    className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs leading-relaxed text-white outline-none focus:border-[#FF5500]"
+                    placeholder="Hey {{firstName}},..."
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs leading-relaxed text-slate-900 focus:border-[#FF5500] focus:bg-white focus:outline-none"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-white/75">
-                      Button Label (Optional)
-                    </label>
-                    <input
-                      value={emailCtaLabel}
-                      onChange={(e) => setEmailCtaLabel(e.target.value)}
-                      placeholder="Watch on Instagram"
-                      className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#FF5500]"
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-white/75">
-                      Button Link (Optional)
-                    </label>
-                    <input
-                      value={emailCtaUrl}
-                      onChange={(e) => setEmailCtaUrl(e.target.value)}
-                      placeholder="https://ajirenike.com/book"
-                      className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#FF5500]"
-                    />
-                  </div>
+                  <input
+                    value={emailCtaLabel}
+                    onChange={(e) => setEmailCtaLabel(e.target.value)}
+                    placeholder="Button text (optional)"
+                    className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 focus:border-[#FF5500] focus:bg-white focus:outline-none"
+                  />
+                  <input
+                    value={emailCtaUrl}
+                    onChange={(e) => setEmailCtaUrl(e.target.value)}
+                    placeholder="Button link (optional)"
+                    className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 focus:border-[#FF5500] focus:bg-white focus:outline-none"
+                  />
                 </div>
 
                 {emailStatus && (
-                  <p className="rounded-xl border border-[#FF5500]/30 bg-[#FF5500]/10 px-3.5 py-2.5 text-xs font-semibold text-[#FF8C52]">
+                  <p className="rounded-xl border border-orange-200 bg-orange-50 px-3.5 py-2.5 text-xs font-bold text-[#FF5500]">
                     {emailStatus}
                   </p>
                 )}
@@ -1690,67 +1976,42 @@ export function AdminDashboard() {
                 <button
                   type="submit"
                   disabled={sendingEmail}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF5500] px-4 py-3 text-xs font-bold text-white hover:bg-[#E64C00] disabled:opacity-50"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF5500] px-4 py-3 text-xs font-bold text-white hover:bg-slate-950 disabled:opacity-50"
                 >
                   <Send className="h-4 w-4" />
                   {sendingEmail ? "Sending via Brevo..." : "Send Email Campaign"}
                 </button>
-
-                {data.campaigns.length > 0 && (
-                  <div className="border-t border-white/10 pt-4">
-                    <p className="text-xs font-bold text-white/75">
-                      Recent Broadcasts Sent
-                    </p>
-                    <div className="mt-2 space-y-2">
-                      {data.campaigns.slice(0, 5).map((cmp) => (
-                        <div
-                          key={cmp.id}
-                          className="flex items-center justify-between rounded-lg bg-white/[0.03] px-3 py-2 text-[11px]"
-                        >
-                          <span className="truncate font-semibold text-white/85">
-                            {cmp.subject}
-                          </span>
-                          <span className="shrink-0 text-[#FF8C52]">
-                            {cmp.recipientCount} sent
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
               </form>
 
-              {/* 8 Ready-To-Use Automated Sequence Templates */}
               <div className="space-y-3 lg:col-span-6">
-                <div className="rounded-2xl border border-white/12 bg-[#111111] p-5">
-                  <h2 className="font-display text-lg font-bold text-white">
-                    Your 8-Email Welcome &amp; Monthly Sequence
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                  <h2 className="text-sm font-black text-slate-950">
+                    8-Email Welcome &amp; Monthly Sequence
                   </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-white/60">
-                    Tap <strong>Load into Composer</strong> to send any email
-                    right now, or tap <strong>Copy</strong> to paste straight
-                    into Brevo Automation so it sends automatically every month.
+                  <p className="mt-1 text-xs text-slate-500">
+                    Load any email into the composer to send now, or copy it
+                    straight into Brevo Automation.
                   </p>
                 </div>
 
-                <div className="max-h-[680px] space-y-3 overflow-y-auto pr-1">
+                <div className="max-h-[650px] space-y-3 overflow-y-auto pr-1">
                   {EMAIL_SEQUENCE_TEMPLATES.map((tpl) => (
                     <div
                       key={tpl.id}
-                      className="rounded-2xl border border-white/12 bg-[#111111] p-4"
+                      className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="rounded-md bg-[#FF5500]/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FF8C52]">
+                        <span className="rounded-md bg-orange-50 px-2 py-0.5 text-[10px] font-black uppercase text-[#FF5500]">
                           {tpl.timing}
                         </span>
-                        <span className="text-[11px] text-white/50">
+                        <span className="text-[11px] font-semibold text-slate-400">
                           {tpl.goal}
                         </span>
                       </div>
-                      <h3 className="font-display mt-2 text-sm font-bold text-white">
+                      <h3 className="font-display mt-2 text-sm font-black text-slate-950">
                         {tpl.subject}
                       </h3>
-                      <p className="mt-1.5 line-clamp-2 text-xs text-white/60">
+                      <p className="mt-1 line-clamp-2 text-xs text-slate-600">
                         {tpl.body}
                       </p>
                       <div className="mt-3 flex flex-wrap gap-2">
@@ -1761,11 +2022,9 @@ export function AdminDashboard() {
                             setEmailBody(tpl.body);
                             setEmailCtaLabel(tpl.ctaLabel);
                             setEmailCtaUrl(tpl.ctaUrl);
-                            setEmailStatus(
-                              `Loaded "${tpl.timing}" into composer.`
-                            );
+                            showToast(`Loaded "${tpl.timing}" into composer.`);
                           }}
-                          className="rounded-lg bg-[#FF5500] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#E64C00]"
+                          className="rounded-xl bg-[#FF5500] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-slate-950"
                         >
                           Load into Composer
                         </button>
@@ -1778,12 +2037,10 @@ export function AdminDashboard() {
                             setCopiedTplId(tpl.id);
                             setTimeout(() => setCopiedTplId(null), 2000);
                           }}
-                          className="inline-flex items-center gap-1 rounded-lg border border-white/15 px-3 py-1.5 text-[11px] font-bold text-white/80 hover:border-white"
+                          className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-bold text-slate-700 hover:border-slate-900"
                         >
                           <Copy className="h-3 w-3" />
-                          {copiedTplId === tpl.id
-                            ? "Copied!"
-                            : "Copy for Brevo"}
+                          {copiedTplId === tpl.id ? "Copied!" : "Copy for Brevo"}
                         </button>
                       </div>
                     </div>
@@ -1791,9 +2048,9 @@ export function AdminDashboard() {
                 </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
-    </main>
+    </div>
   );
 }
