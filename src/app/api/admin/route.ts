@@ -111,9 +111,56 @@ export async function GET(req: Request) {
   const qualifiedCount = leads.filter(
     (l) => l.type === "qualified_application" || l.status === "Qualified"
   ).length;
-  const paidCount =
-    orders.filter((o) => o.status === "Paid").length +
-    bookings.filter((b) => b.paymentStatus === "Paid").length;
+  const paidOrders = orders.filter((o) => o.status === "Paid");
+  const paidBookings = bookings.filter((b) => b.paymentStatus === "Paid");
+  const paidCount = paidOrders.length + paidBookings.length;
+
+  const parseNgnAmount = (raw?: string): number => {
+    if (!raw || raw.includes("$") || raw.toLowerCase().includes("free")) return 0;
+    const digits = raw.replace(/[^\d.]/g, "");
+    const num = Number(digits);
+    return Number.isFinite(num) ? num : 0;
+  };
+
+  const totalRevenueNGN =
+    paidOrders.reduce((sum, o) => sum + parseNgnAmount(o.amount), 0) +
+    paidBookings.reduce((sum, b) => sum + parseNgnAmount(b.amount), 0);
+
+  const recentActivity = traffic.slice(0, 14).map((ev, idx) => {
+    if (ev.path.startsWith("__click::")) {
+      const parts = ev.path.split("::");
+      return {
+        id: `act-${idx}-${ev.timestamp}`,
+        kind: "click" as const,
+        label: `Clicked "${parts[2] || "Button"}"`,
+        path: parts[1] || "/",
+        source: ev.source,
+        device: ev.device,
+        timestamp: ev.timestamp,
+      };
+    }
+    if (ev.path.startsWith("__scroll::")) {
+      const parts = ev.path.split("::");
+      return {
+        id: `act-${idx}-${ev.timestamp}`,
+        kind: "scroll" as const,
+        label: `Scrolled ${parts[2] || "50"}% down page`,
+        path: parts[1] || "/",
+        source: ev.source,
+        device: ev.device,
+        timestamp: ev.timestamp,
+      };
+    }
+    return {
+      id: `act-${idx}-${ev.timestamp}`,
+      kind: "visit" as const,
+      label: `Visited ${ev.path}`,
+      path: ev.path,
+      source: ev.source,
+      device: ev.device,
+      timestamp: ev.timestamp,
+    };
+  });
 
   return NextResponse.json({
     leads,
@@ -124,10 +171,12 @@ export async function GET(req: Request) {
     campaigns,
     analytics: {
       totalVisits: pageViews,
+      totalRevenueNGN,
       mobilePercent:
         pageViews > 0 ? Math.round((mobileCount / pageViews) * 100) : 0,
       topSources,
       topPages,
+      recentActivity,
       heatmap: {
         totalClicks,
         topClickedButtons,
@@ -405,6 +454,15 @@ export async function PATCH(req: Request) {
     paystackUrl?: string;
     downloadUrl?: string;
     title?: string;
+    subtitle?: string;
+    highlights?: string[];
+    whoItIsFor?: string[];
+    modules?: Array<{
+      title: string;
+      videoUrl?: string;
+      duration?: string;
+      summary?: string;
+    }>;
   };
 
   if (body.entity === "lead" || body.entity === "booking") {
@@ -476,15 +534,63 @@ export async function PATCH(req: Request) {
     if (!target) {
       return NextResponse.json({ error: "Product not found" }, { status: 404 });
     }
+    const nextDownloadUrl =
+      body.downloadUrl !== undefined ? body.downloadUrl : target.downloadUrl;
+    const nextModules =
+      body.modules && body.modules.length > 0
+        ? body.modules.map((mod, idx) => {
+            const existingMod = target.modules?.[idx];
+            return {
+              id: existingMod?.id || `${target.slug}-m${idx + 1}`,
+              number: String(idx + 1).padStart(2, "0"),
+              title: mod.title.trim() || `Module ${idx + 1}`,
+              duration: mod.duration?.trim() || existingMod?.duration || "15 mins",
+              summary:
+                mod.summary?.trim() ||
+                existingMod?.summary ||
+                "Watch this module and apply the framework to your brand.",
+              keyTakeaways: existingMod?.keyTakeaways || [
+                "Apply the exact buyer psychology taught in this lesson.",
+              ],
+              videoUrl: mod.videoUrl?.trim() || undefined,
+              downloadUrl: nextDownloadUrl,
+              quiz: existingMod?.quiz || [
+                {
+                  id: `${target.slug}-q${idx + 1}`,
+                  question: `Have you completed Module ${idx + 1}: ${mod.title.trim()}?`,
+                  options: [
+                    "Yes, I watched it and noted my action step",
+                    "Not yet, I will review it again",
+                  ],
+                  correctIndex: 0,
+                  explanation: "Great! Mark this module done and keep moving.",
+                },
+              ],
+            };
+          })
+        : target.modules;
+
     const updated: StoreProduct = {
       ...target,
-      ...(body.title !== undefined ? { title: body.title } : {}),
+      ...(body.title !== undefined && body.title.trim()
+        ? { title: body.title.trim() }
+        : {}),
+      ...(body.subtitle !== undefined && body.subtitle.trim()
+        ? { subtitle: body.subtitle.trim(), description: body.subtitle.trim() }
+        : {}),
       ...(body.priceNGN !== undefined ? { priceNGN: Number(body.priceNGN) } : {}),
       ...(body.priceUSD !== undefined ? { priceUSD: Number(body.priceUSD) } : {}),
       ...(body.paystackUrl !== undefined
         ? { paystackUrl: body.paystackUrl || undefined }
         : {}),
-      ...(body.downloadUrl !== undefined ? { downloadUrl: body.downloadUrl } : {}),
+      downloadUrl: nextDownloadUrl,
+      ...(body.highlights && body.highlights.length > 0
+        ? { highlights: body.highlights }
+        : {}),
+      ...(body.whoItIsFor && body.whoItIsFor.length > 0
+        ? { whoItIsFor: body.whoItIsFor }
+        : {}),
+      ...(target.type === "video-course" ? { modules: nextModules } : {}),
     };
     await saveProductToDb(updated);
     return NextResponse.json({ ok: true, product: updated });

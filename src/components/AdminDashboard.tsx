@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
+  Activity,
   AlertCircle,
   ArrowRight,
   BarChart3,
@@ -22,6 +23,7 @@ import {
   Mail,
   Menu,
   MessageCircle,
+  Pencil,
   Plus,
   RefreshCw,
   Search,
@@ -52,9 +54,19 @@ interface AdminPayload {
   campaigns: EmailCampaignLog[];
   analytics: {
     totalVisits: number;
+    totalRevenueNGN: number;
     mobilePercent: number;
     topSources: { source: string; count: number }[];
     topPages: { path: string; count: number }[];
+    recentActivity: {
+      id: string;
+      kind: "visit" | "click" | "scroll";
+      label: string;
+      path: string;
+      source: string;
+      device: "Mobile" | "Desktop";
+      timestamp: string;
+    }[];
     heatmap: {
       totalClicks: number;
       topClickedButtons: { label: string; path: string; count: number }[];
@@ -97,6 +109,7 @@ export function AdminDashboard() {
   const [leadSearch, setLeadSearch] = useState("");
 
   // Course / PDF Studio State
+  const [editingSlug, setEditingSlug] = useState<string | null>(null);
   const [newTitle, setNewTitle] = useState("");
   const [newSubtitle, setNewSubtitle] = useState("");
   const [newType, setNewType] = useState<ProductType>("video-course");
@@ -162,17 +175,104 @@ export function AdminDashboard() {
       });
       if (!res.ok) {
         setError("Incorrect passcode. Please try again.");
+        try {
+          sessionStorage.removeItem("ajirenike_admin_pass");
+        } catch {
+          // ignore
+        }
         return;
       }
       const json = (await res.json()) as AdminPayload;
       setData(json);
       setAuthedPass(pass);
+      try {
+        sessionStorage.setItem("ajirenike_admin_pass", pass);
+      } catch {
+        // ignore
+      }
     } catch {
       setError("Could not reach server. Please try again.");
     } finally {
       setLoading(false);
       setRefreshing(false);
     }
+  }
+
+  useEffect(() => {
+    try {
+      const savedPass = sessionStorage.getItem("ajirenike_admin_pass");
+      if (savedPass) {
+        void fetchDashboard(savedPass);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  function handleSignOut() {
+    try {
+      sessionStorage.removeItem("ajirenike_admin_pass");
+    } catch {
+      // ignore
+    }
+    setAuthedPass(null);
+    setData(null);
+    setPassword("");
+  }
+
+  function startEditProduct(prod: StoreProduct) {
+    setEditingSlug(prod.slug);
+    setNewType(prod.type);
+    setNewTitle(prod.title);
+    setNewSubtitle(prod.subtitle);
+    setNewPriceNGN(String(prod.priceNGN));
+    setNewPriceUSD(String(prod.priceUSD));
+    setNewPaystackUrl(prod.paystackUrl || "");
+    setNewDownloadUrl(prod.downloadUrl || "");
+    setNewHighlightsText((prod.highlights || []).join("\n"));
+    setNewWhoText((prod.whoItIsFor || []).join("\n"));
+    setUploadPdfMsg("");
+    if (prod.modules && prod.modules.length > 0) {
+      setCourseModules(
+        prod.modules.map((m) => ({
+          title: m.title,
+          videoUrl: m.videoUrl || "",
+          duration: m.duration || "15 mins",
+          summary: m.summary || "",
+        }))
+      );
+    } else {
+      setCourseModules([
+        {
+          title: "Module 1: Foundation & Core System",
+          videoUrl: "",
+          duration: "15 mins",
+          summary: "",
+        },
+      ]);
+    }
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function resetProductForm() {
+    setEditingSlug(null);
+    setNewTitle("");
+    setNewSubtitle("");
+    setNewPaystackUrl("");
+    setNewDownloadUrl("");
+    setNewHighlightsText("");
+    setNewWhoText("");
+    setUploadPdfMsg("");
+    setCourseModules([
+      {
+        title: "Module 1: Foundation & Core System",
+        videoUrl: "",
+        duration: "15 mins",
+        summary: "",
+      },
+    ]);
   }
 
   async function handleLogin(e: React.FormEvent) {
@@ -295,13 +395,15 @@ export function AdminDashboard() {
         .map((s) => s.trim())
         .filter(Boolean);
 
+      const isEdit = Boolean(editingSlug);
       await fetch("/api/admin", {
-        method: "POST",
+        method: isEdit ? "PATCH" : "POST",
         headers: {
           "Content-Type": "application/json",
           "x-admin-pass": authedPass,
         },
         body: JSON.stringify({
+          ...(isEdit ? { entity: "product", id: editingSlug } : {}),
           title: newTitle.trim(),
           subtitle: newSubtitle.trim(),
           description: newSubtitle.trim(),
@@ -318,22 +420,12 @@ export function AdminDashboard() {
               : undefined,
         }),
       });
-      setNewTitle("");
-      setNewSubtitle("");
-      setNewPaystackUrl("");
-      setNewDownloadUrl("");
-      setNewHighlightsText("");
-      setNewWhoText("");
-      setUploadPdfMsg("");
-      setCourseModules([
-        {
-          title: "Module 1: Foundation & Core System",
-          videoUrl: "",
-          duration: "15 mins",
-          summary: "",
-        },
-      ]);
-      showToast("Course / Playbook published live to ajirenike.com/store.");
+      resetProductForm();
+      showToast(
+        isEdit
+          ? "Course / Playbook updated live!"
+          : "Course / Playbook published live to ajirenike.com/store."
+      );
       await fetchDashboard(authedPass, true);
     } finally {
       setSavingProduct(false);
@@ -632,11 +724,7 @@ export function AdminDashboard() {
           </a>
           <button
             type="button"
-            onClick={() => {
-              setAuthedPass(null);
-              setData(null);
-              setPassword("");
-            }}
+            onClick={handleSignOut}
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-50 px-3.5 py-2.5 text-xs font-bold text-rose-700 hover:bg-rose-100"
           >
             <LogOut className="h-3.5 w-3.5" />
@@ -715,11 +803,7 @@ export function AdminDashboard() {
               </a>
               <button
                 type="button"
-                onClick={() => {
-                  setAuthedPass(null);
-                  setData(null);
-                  setPassword("");
-                }}
+                onClick={handleSignOut}
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-50 py-2.5 text-xs font-bold text-rose-700"
               >
                 <LogOut className="h-3.5 w-3.5" />
@@ -803,6 +887,18 @@ export function AdminDashboard() {
               <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-md shadow-slate-900/[0.04]">
                   <span className="text-xs font-semibold text-slate-500">
+                    Confirmed Revenue
+                  </span>
+                  <div className="font-display mt-1 text-2xl font-black text-emerald-700 sm:text-3xl">
+                    ₦{(data.analytics.totalRevenueNGN || 0).toLocaleString()}
+                  </div>
+                  <p className="mt-1 text-[11px] font-semibold text-emerald-600">
+                    {data.orders.length} orders · {data.bookings.length} calls
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-md shadow-slate-900/[0.04]">
+                  <span className="text-xs font-semibold text-slate-500">
                     Tracked Visits
                   </span>
                   <div className="font-display mt-1 text-2xl font-black text-slate-950 sm:text-3xl">
@@ -827,25 +923,13 @@ export function AdminDashboard() {
 
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-md shadow-slate-900/[0.04]">
                   <span className="text-xs font-semibold text-slate-500">
-                    Strategy Calls
+                    Total Clicks
                   </span>
                   <div className="font-display mt-1 text-2xl font-black text-slate-950 sm:text-3xl">
-                    {data.bookings.length}
+                    {data.analytics.heatmap.totalClicks}
                   </div>
                   <p className="mt-1 text-[11px] text-slate-500">
-                    90-Day Sessions
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-md shadow-slate-900/[0.04]">
-                  <span className="text-xs font-semibold text-slate-500">
-                    Store Orders
-                  </span>
-                  <div className="font-display mt-1 text-2xl font-black text-emerald-700 sm:text-3xl">
-                    {data.orders.length}
-                  </div>
-                  <p className="mt-1 text-[11px] text-emerald-600">
-                    Paystack + Transfers
+                    {data.analytics.heatmap.scroll90Percent}% reach bottom CTA
                   </p>
                 </div>
               </div>
@@ -1154,6 +1238,40 @@ export function AdminDashboard() {
                   })()}
                 </div>
               </div>
+
+              {/* LIVE RECENT ACTIVITY FEED */}
+              <div className="space-y-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/[0.04]">
+                <h2 className="flex items-center gap-2 text-sm font-black text-slate-950">
+                  <Activity className="h-4 w-4 text-[#FF5500]" />
+                  Live Recent Site Activity
+                </h2>
+                <div className="divide-y divide-slate-100">
+                  {(data.analytics.recentActivity || []).length === 0 ? (
+                    <p className="py-3 text-xs text-slate-500">
+                      Recent visits, scroll milestones, and button clicks will
+                      stream here automatically.
+                    </p>
+                  ) : (
+                    data.analytics.recentActivity.map((ev) => (
+                      <div
+                        key={ev.id}
+                        className="flex flex-wrap items-center justify-between gap-2 py-3 text-xs"
+                      >
+                        <span className="font-semibold text-slate-800">
+                          {ev.label}
+                        </span>
+                        <span className="text-[11px] text-slate-400">
+                          {ev.source} · {ev.device} ·{" "}
+                          {new Date(ev.timestamp).toLocaleTimeString("en-NG", {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })}
+                        </span>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
             </div>
           )}
 
@@ -1406,13 +1524,30 @@ export function AdminDashboard() {
                 onSubmit={handleCreateProduct}
                 className="space-y-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/[0.04] lg:col-span-5"
               >
-                <div className="flex items-center gap-2">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-orange-50 text-[#FF5500]">
-                    <Plus className="h-4 w-4" />
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-orange-50 text-[#FF5500]">
+                      {editingSlug ? (
+                        <Pencil className="h-4 w-4" />
+                      ) : (
+                        <Plus className="h-4 w-4" />
+                      )}
+                    </div>
+                    <h2 className="text-sm font-black text-slate-950">
+                      {editingSlug
+                        ? "Edit Course / PDF"
+                        : "Upload New Course or PDF"}
+                    </h2>
                   </div>
-                  <h2 className="text-sm font-black text-slate-950">
-                    Upload New Course or PDF
-                  </h2>
+                  {editingSlug && (
+                    <button
+                      type="button"
+                      onClick={resetProductForm}
+                      className="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600 hover:bg-slate-200"
+                    >
+                      Cancel Edit
+                    </button>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
@@ -1659,7 +1794,11 @@ export function AdminDashboard() {
                   disabled={savingProduct}
                   className="w-full rounded-xl bg-[#FF5500] px-5 py-3 text-xs font-bold text-white shadow-sm hover:bg-slate-950 disabled:opacity-50"
                 >
-                  {savingProduct ? "Publishing..." : "Publish to Store"}
+                  {savingProduct
+                    ? "Saving..."
+                    : editingSlug
+                      ? "Save Changes Live"
+                      : "Publish to Store"}
                 </button>
               </form>
 
@@ -1689,6 +1828,15 @@ export function AdminDashboard() {
                       <div className="flex flex-wrap items-center gap-2">
                         <button
                           type="button"
+                          onClick={() => startEditProduct(prod)}
+                          className="inline-flex items-center gap-1 rounded-xl bg-slate-950 px-3 py-1.5 text-xs font-bold text-white hover:bg-[#FF5500]"
+                        >
+                          <Pencil className="h-3 w-3" />
+                          Edit / Add Videos
+                        </button>
+
+                        <button
+                          type="button"
                           onClick={() => {
                             const p = window.prompt(
                               "Enter new NGN price (0 for Free):",
@@ -1704,7 +1852,7 @@ export function AdminDashboard() {
                           }}
                           className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 hover:border-[#FF5500]"
                         >
-                          Edit Price
+                          Price
                         </button>
 
                         <Link
