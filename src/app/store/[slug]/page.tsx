@@ -5,7 +5,6 @@ import {
   ArrowDown,
   ArrowLeft,
   CheckCircle2,
-  PlayCircle,
   ShieldCheck,
   XCircle,
 } from "lucide-react";
@@ -142,33 +141,17 @@ export default async function ProductDetailPage({
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            {isFree ? (
-              <a
-                href={product.downloadUrl}
-                download
-                className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-[#FF5500] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-[#E64C00]"
-              >
-                Download Free PDF
-                <ArrowDown className="h-4 w-4 shrink-0" />
-              </a>
-            ) : (
-              <a
-                href="#order-now"
-                className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-[#FF5500] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-[#E64C00]"
-              >
-                Buy Now
-                <ArrowDown className="h-4 w-4 shrink-0" />
-              </a>
-            )}
-            {isCourse && (
-              <Link
-                href={`/learn/${product.slug}`}
-                className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-white/20 bg-white/[0.06] px-5 py-3.5 text-sm font-bold text-white hover:border-[#FF5500]"
-              >
-                <PlayCircle className="h-4 w-4 text-[#FF5500]" />
-                Preview Course
-              </Link>
-            )}
+            <a
+              href="#order-now"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-[#FF5500] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-[#E64C00]"
+            >
+              {isFree
+                ? isCourse
+                  ? "Watch Free"
+                  : "Get Free Copy"
+                : "Buy Now"}
+              <ArrowDown className="h-4 w-4 shrink-0" />
+            </a>
           </div>
         </div>
       </section>
@@ -475,11 +458,12 @@ export default async function ProductDetailPage({
               GET INSTANT ACCESS
             </div>
             <h2 className="font-display mt-2 text-2xl font-bold text-white sm:text-4xl">
-              Order {product.title} Below
+              {isFree ? `Get ${product.title}` : `Order ${product.title} Below`}
             </h2>
             <p className="mt-2 text-xs text-white/70 sm:text-sm">
-              Pay online with Paystack or make a direct bank transfer. Your
-              access link goes straight to your email.
+              {isFree
+                ? "Enter your details below to unlock instant access and receive your copy by email."
+                : "Pay online with Paystack or make a direct bank transfer. Your access link goes straight to your email."}
             </p>
           </div>
 
@@ -493,11 +477,11 @@ export default async function ProductDetailPage({
         label={product.title}
         sublabel={
           isFree
-            ? "100% Free PDF · 1-Click Download"
+            ? "Free Access"
             : `₦${product.priceNGN.toLocaleString()} / $${product.priceUSD}`
         }
-        ctaText={isFree ? "Download Free" : "Buy Now"}
-        href={isFree ? product.downloadUrl : "#order-now"}
+        ctaText={isFree ? "Get Free Copy" : "Buy Now"}
+        href="#order-now"
       />
     </main>
   );

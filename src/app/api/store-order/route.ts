@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { formatCurrency, type CurrencyCode } from "@/lib/config";
-import { addLeadToDb, addOrderToDb, getLiveProductBySlug } from "@/lib/store-db";
+import {
+  addLeadToDb,
+  addOrderToDb,
+  fetchLiveProductBySlug,
+} from "@/lib/store-db";
 import { upsertBrevoContact } from "@/lib/brevo";
 
 interface OrderPayload {
@@ -9,7 +13,7 @@ interface OrderPayload {
   whatsapp: string;
   productSlug: string;
   currency: CurrencyCode;
-  paymentMethod: "Paystack / Card" | "Bank Transfer";
+  paymentMethod: "Paystack / Card" | "Bank Transfer" | "Free Access";
   transferRef?: string;
 }
 
@@ -20,7 +24,7 @@ const SITE_URL =
 export async function POST(req: Request) {
   try {
     const body = (await req.json()) as OrderPayload;
-    const product = getLiveProductBySlug(body.productSlug);
+    const product = await fetchLiveProductBySlug(body.productSlug);
 
     if (
       !product ||
@@ -34,7 +38,8 @@ export async function POST(req: Request) {
       );
     }
 
-    const isTransfer = body.paymentMethod === "Bank Transfer";
+    const isFreeProduct = product.priceNGN === 0 && product.priceUSD === 0;
+    const isTransfer = !isFreeProduct && body.paymentMethod === "Bank Transfer";
     if (isTransfer && !body.transferRef?.trim()) {
       return NextResponse.json(
         {
@@ -47,47 +52,62 @@ export async function POST(req: Request) {
 
     const currency: CurrencyCode = body.currency === "USD" ? "USD" : "NGN";
     const amountNum = currency === "NGN" ? product.priceNGN : product.priceUSD;
-    const amountFormatted = formatCurrency(amountNum, currency);
-    const orderId = `ORD-${Date.now().toString(36).toUpperCase()}`;
+    const amountFormatted = isFreeProduct
+      ? "Free"
+      : formatCurrency(amountNum, currency);
+    const orderId = `${isFreeProduct ? "FREE" : "ORD"}-${Date.now().toString(36).toUpperCase()}`;
 
-    addOrderToDb({
-      id: orderId,
-      buyerName: body.fullName.trim(),
-      email: body.email.trim(),
-      whatsapp: body.whatsapp.trim(),
-      productSlug: product.slug,
-      productTitle: product.title,
-      productType: product.type,
-      amount: amountFormatted,
-      paymentMethod: isTransfer ? "Bank Transfer" : "Paystack / Card",
-      transferRef: body.transferRef?.trim(),
-      status: isTransfer ? "Pending Verification" : "Paid",
-      createdAt: new Date().toISOString(),
-    });
+    if (!isFreeProduct) {
+      addOrderToDb({
+        id: orderId,
+        buyerName: body.fullName.trim(),
+        email: body.email.trim(),
+        whatsapp: body.whatsapp.trim(),
+        productSlug: product.slug,
+        productTitle: product.title,
+        productType: product.type,
+        amount: amountFormatted,
+        paymentMethod: isTransfer ? "Bank Transfer" : "Paystack / Card",
+        transferRef: body.transferRef?.trim(),
+        status: isTransfer ? "Pending Verification" : "Paid",
+        createdAt: new Date().toISOString(),
+      });
+    }
 
     addLeadToDb({
       id: orderId,
       fullName: body.fullName.trim(),
       email: body.email.trim(),
       whatsapp: body.whatsapp.trim(),
-      type: "paid_buyer",
-      status: isTransfer ? "New" : "Paid",
-      source: isTransfer ? "Store (Bank Transfer)" : "Store (Paystack)",
+      type: isFreeProduct ? "lead_magnet" : "paid_buyer",
+      status: isFreeProduct ? "New" : isTransfer ? "New" : "Paid",
+      source: isFreeProduct
+        ? "Store (Free Resource)"
+        : isTransfer
+          ? "Store (Bank Transfer)"
+          : "Store (Paystack)",
       serviceInterest: product.title,
-      notes: isTransfer
-        ? `Bank Transfer Ref: ${body.transferRef?.trim()} (${amountFormatted})`
-        : `Purchased ${product.title} (${amountFormatted})`,
+      notes: isFreeProduct
+        ? `Unlocked free resource: ${product.title}`
+        : isTransfer
+          ? `Bank Transfer Ref: ${body.transferRef?.trim()} (${amountFormatted})`
+          : `Purchased ${product.title} (${amountFormatted})`,
       createdAt: new Date().toISOString(),
     });
 
     const accessLink =
       product.type === "video-course"
-        ? `${SITE_URL}/learn/${product.slug}`
-        : `${SITE_URL}${product.downloadUrl}`;
+        ? `${SITE_URL}/learn/${product.slug}?unlocked=1`
+        : product.downloadUrl.startsWith("http")
+          ? product.downloadUrl
+          : `${SITE_URL}${product.downloadUrl}`;
 
     // Automatic Live Paystack Checkout for any NGN online course/product purchase
-    let livePaystackUrl: string | null = product.paystackUrl || null;
+    let livePaystackUrl: string | null = isFreeProduct
+      ? null
+      : product.paystackUrl || null;
     if (
+      !isFreeProduct &&
       !isTransfer &&
       currency === "NGN" &&
       amountNum > 0 &&

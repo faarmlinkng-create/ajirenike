@@ -127,14 +127,14 @@ export function StoreCatalog() {
                 <div className="mt-5 flex items-center justify-between border-t border-[#0A0A0A]/10 pt-4">
                   <p className="font-display text-lg font-bold text-[#0A0A0A]">
                     {isFree ? (
-                      <span className="text-emerald-600">Free Download</span>
+                      <span className="text-emerald-600">Free</span>
                     ) : (
                       formatCurrency(price, currency)
                     )}
                   </p>
                   <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#0A0A0A] px-4 py-2 text-xs font-bold text-white transition-colors group-hover:bg-[#FF5500]">
                     {isFree
-                      ? "Get Free PDF"
+                      ? "Get Access"
                       : isCourse
                         ? "View Course"
                         : "Buy Now"}

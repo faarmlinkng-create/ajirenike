@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Download,
   GraduationCap,
+  Lock,
   Play,
   RotateCcw,
 } from "lucide-react";
@@ -55,6 +56,16 @@ function resolveVideoEmbed(
 export function CoursePlayer({ product }: { product: StoreProduct }) {
   const modules = product.modules || [];
   const storageKey = `ajirenike_course_progress_${product.slug}`;
+  const unlockKey = `ajirenike_unlocked_${product.slug}`;
+  const isFree = product.priceNGN === 0 && product.priceUSD === 0;
+
+  const [hasAccess, setHasAccess] = useState(false);
+  const [checkedAccess, setCheckedAccess] = useState(false);
+  const [gateName, setGateName] = useState("");
+  const [gateEmail, setGateEmail] = useState("");
+  const [gateWhatsapp, setGateWhatsapp] = useState("");
+  const [gateLoading, setGateLoading] = useState(false);
+  const [gateError, setGateError] = useState("");
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [completedIds, setCompletedIds] = useState<string[]>([]);
@@ -63,6 +74,15 @@ export function CoursePlayer({ product }: { product: StoreProduct }) {
 
   useEffect(() => {
     try {
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl =
+        params.get("paid") === "true" || params.get("unlocked") === "1";
+      if (fromUrl) {
+        localStorage.setItem(unlockKey, "1");
+        setHasAccess(true);
+      } else if (localStorage.getItem(unlockKey) === "1") {
+        setHasAccess(true);
+      }
       const saved = localStorage.getItem(storageKey);
       if (saved) {
         const parsed = JSON.parse(saved) as string[];
@@ -70,8 +90,49 @@ export function CoursePlayer({ product }: { product: StoreProduct }) {
       }
     } catch {
       // ignore storage errors
+    } finally {
+      setCheckedAccess(true);
     }
-  }, [storageKey]);
+  }, [storageKey, unlockKey]);
+
+  async function handleFreeGateSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setGateError("");
+    if (!gateName.trim() || !gateEmail.trim() || !gateWhatsapp.trim()) {
+      setGateError("Please enter your full name, email, and WhatsApp number.");
+      return;
+    }
+    setGateLoading(true);
+    try {
+      const res = await fetch("/api/store-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: gateName.trim(),
+          email: gateEmail.trim(),
+          whatsapp: gateWhatsapp.trim(),
+          productSlug: product.slug,
+          currency: "NGN",
+          paymentMethod: "Free Access",
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setGateError(data.error || "Could not unlock course. Please try again.");
+        return;
+      }
+      try {
+        localStorage.setItem(unlockKey, "1");
+      } catch {
+        // ignore
+      }
+      setHasAccess(true);
+    } catch {
+      setGateError("Network issue. Please try again.");
+    } finally {
+      setGateLoading(false);
+    }
+  }
 
   const activeModule = modules[activeIndex];
   const progressPercent =
@@ -89,6 +150,93 @@ export function CoursePlayer({ product }: { product: StoreProduct }) {
       }
       return next;
     });
+  }
+
+  if (!checkedAccess) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#0A0A0A] text-white/60">
+        Loading course portal...
+      </div>
+    );
+  }
+
+  if (!hasAccess) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-[#0A0A0A] px-5 pb-16 pt-28 text-white">
+        <div className="w-full max-w-md rounded-2xl border border-white/12 bg-[#111111] p-7 shadow-2xl">
+          <div className="flex items-center gap-2 text-[#FF5500]">
+            <Lock className="h-5 w-5" />
+            <span className="text-xs font-bold uppercase tracking-[0.2em]">
+              {isFree ? "UNLOCK FREE COURSE" : "COURSE ACCESS REQUIRED"}
+            </span>
+          </div>
+          <h1 className="font-display mt-3 text-2xl font-bold text-white">
+            {product.title}
+          </h1>
+
+          {isFree ? (
+            <>
+              <p className="mt-2 text-xs leading-relaxed text-white/65">
+                Enter your details below to unlock all lessons and receive your
+                access link by email.
+              </p>
+              <form onSubmit={handleFreeGateSubmit} className="mt-5 space-y-3">
+                <input
+                  type="text"
+                  required
+                  value={gateName}
+                  onChange={(e) => setGateName(e.target.value)}
+                  placeholder="Full Name"
+                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#FF5500]"
+                />
+                <input
+                  type="email"
+                  required
+                  value={gateEmail}
+                  onChange={(e) => setGateEmail(e.target.value)}
+                  placeholder="Email Address"
+                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#FF5500]"
+                />
+                <input
+                  type="tel"
+                  required
+                  value={gateWhatsapp}
+                  onChange={(e) => setGateWhatsapp(e.target.value)}
+                  placeholder="WhatsApp Number (+234...)"
+                  className="w-full rounded-xl border border-white/15 bg-[#0A0A0A] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#FF5500]"
+                />
+                {gateError && (
+                  <p className="rounded-lg bg-red-500/15 px-3 py-2 text-xs text-red-300">
+                    {gateError}
+                  </p>
+                )}
+                <button
+                  type="submit"
+                  disabled={gateLoading}
+                  className="w-full rounded-xl bg-[#FF5500] px-5 py-3 text-sm font-bold text-white hover:bg-[#E64C00] disabled:opacity-50"
+                >
+                  {gateLoading ? "Unlocking..." : "Unlock & Start Watching"}
+                </button>
+              </form>
+            </>
+          ) : (
+            <>
+              <p className="mt-2 text-xs leading-relaxed text-white/65">
+                This course is for registered students. Complete your order on
+                the course page to unlock all lessons and quizzes immediately.
+              </p>
+              <Link
+                href={`/store/${product.slug}#order-now`}
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF5500] px-5 py-3.5 text-sm font-bold text-white hover:bg-[#E64C00]"
+              >
+                Get Course Access
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </>
+          )}
+        </div>
+      </main>
+    );
   }
 
   if (!activeModule) {
