@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { ScrollProgressRail } from "@/components/ScrollProgressRail";
 import { TrafficTracker } from "@/components/TrafficTracker";
+import { MetaPixel } from "@/components/MetaPixel";
 import { JsonLd } from "@/components/JsonLd";
 import { CITY_PAGES } from "@/lib/cities";
 import { SERVICES } from "@/lib/content";
@@ -164,6 +165,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-[#0A0A0A] text-[#FAFAFA] antialiased">
         <JsonLd data={identitySchema} />
         <SmoothScrollProvider>
+          <MetaPixel />
           <TrafficTracker />
           <ScrollProgressRail />
           <Navbar />

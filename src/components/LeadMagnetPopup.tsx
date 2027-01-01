@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ArrowRight, BookOpen, CheckCircle2 } from "lucide-react";
+import { trackMetaEvent } from "./MetaPixel";
 
 export function LeadMagnetPopup() {
   const [open, setOpen] = useState(false);
@@ -48,6 +49,10 @@ export function LeadMagnetPopup() {
         setLoading(false);
         return;
       }
+      trackMetaEvent("Lead", {
+        content_name: "1,000 Customers Without Dancing on TikTok PDF",
+        content_category: "Lead Magnet Popup",
+      });
       setSubmitted(true);
     } catch {
       setError("Could not send right now. Please try again.");

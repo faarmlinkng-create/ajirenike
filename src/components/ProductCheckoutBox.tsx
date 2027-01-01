@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { formatCurrency, SITE_CONFIG, type CurrencyCode } from "@/lib/config";
 import type { StoreProduct } from "@/lib/products";
+import { trackMetaEvent } from "./MetaPixel";
 
 export function ProductCheckoutBox({ product }: { product: StoreProduct }) {
   const [currency, setCurrency] = useState<CurrencyCode>("NGN");
@@ -72,6 +73,10 @@ export function ProductCheckoutBox({ product }: { product: StoreProduct }) {
         } catch {
           // ignore
         }
+        trackMetaEvent("Lead", {
+          content_name: product.title,
+          content_category: isCourse ? "Free Course" : "Free PDF",
+        });
         setResult({ unlocked: true });
       } catch {
         setError("Network issue. Please try again.");
@@ -258,11 +263,21 @@ export function ProductCheckoutBox({ product }: { product: StoreProduct }) {
       }
 
       if (paymentMethod === "Paystack / Card" && data.paystackUrl) {
+        trackMetaEvent("InitiateCheckout", {
+          content_name: product.title,
+          value: price,
+          currency,
+        });
         window.location.href = data.paystackUrl;
         return;
       }
 
       if (data.pendingVerification) {
+        trackMetaEvent("InitiateCheckout", {
+          content_name: product.title,
+          value: price,
+          currency,
+        });
         setResult({ pendingTransfer: true });
       } else {
         try {
@@ -270,6 +285,10 @@ export function ProductCheckoutBox({ product }: { product: StoreProduct }) {
         } catch {
           // ignore
         }
+        trackMetaEvent("Lead", {
+          content_name: product.title,
+          content_category: isCourse ? "Free Course" : "Free PDF",
+        });
         setResult({ unlocked: true });
       }
     } catch {
