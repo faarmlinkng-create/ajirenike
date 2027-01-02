@@ -338,6 +338,28 @@ export function addLeadToDb(lead: AdminLead) {
   });
 }
 
+export async function addBookingToDb(booking: AdminBooking) {
+  getAdminDb().bookings.unshift(booking);
+  await sbRequest("bookings", {
+    method: "POST",
+    headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+    body: JSON.stringify({
+      id: booking.id,
+      client_name: booking.clientName,
+      business_name: booking.businessName,
+      email: booking.email,
+      whatsapp: booking.whatsapp,
+      service: booking.service,
+      date: booking.date,
+      time: booking.time,
+      amount: booking.amount,
+      payment_status: booking.paymentStatus,
+      status: booking.status,
+      notes: booking.notes || null,
+    }),
+  });
+}
+
 export function addOrderToDb(order: AdminOrder) {
   getAdminDb().orders.unshift(order);
   void sbRequest("orders", {

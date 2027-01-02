@@ -28,9 +28,34 @@ export async function POST(req: Request) {
   try {
     const body = (await req.json()) as QualificationPayload;
 
-    if (!body.name || !body.email || !body.businessName) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+    const phoneDigits = (body.whatsapp || "").replace(/\D/g, "");
+
+    if (!body.name?.trim() || body.name.trim().length < 2) {
       return NextResponse.json(
-        { error: "Please fill in your name, email, and business name." },
+        { error: "Please enter your real full name." },
+        { status: 400 }
+      );
+    }
+    if (!body.businessName?.trim() || body.businessName.trim().length < 2) {
+      return NextResponse.json(
+        { error: "Please enter your business or brand name." },
+        { status: 400 }
+      );
+    }
+    if (!body.email?.trim() || !emailRegex.test(body.email.trim())) {
+      return NextResponse.json(
+        { error: "Please enter a valid email address (e.g. name@gmail.com)." },
+        { status: 400 }
+      );
+    }
+    if (
+      phoneDigits.length < 10 ||
+      phoneDigits.length > 15 ||
+      /^(\d)\1+$/.test(phoneDigits)
+    ) {
+      return NextResponse.json(
+        { error: "Please enter a valid 10 to 15 digit WhatsApp number." },
         { status: 400 }
       );
     }

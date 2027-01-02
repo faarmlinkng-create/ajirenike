@@ -252,3 +252,84 @@ export async function sendBrevoApplicationEmails(params: {
     }),
   ]);
 }
+
+export async function sendBrevoBookingConfirmationEmails(params: {
+  bookingId: string;
+  email: string;
+  fullName: string;
+  whatsapp: string;
+  businessName: string;
+  serviceInterest: string;
+  dateLabel: string;
+  time: string;
+  website?: string;
+  monthlyCustomerGoal?: string;
+}): Promise<void> {
+  const headers = getBrevoHeaders();
+  const sender = await resolveSender();
+  if (!headers || !sender) return;
+
+  const firstName = params.fullName.trim().split(/\s+/)[0] || "there";
+  const cleanWa = params.whatsapp.replace(/[^\d]/g, "");
+
+  const clientHtml = `
+    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 580px; margin: 0 auto; color: #111111; line-height: 1.7; padding: 24px;">
+      <p style="font-size: 18px; font-weight: 700; margin-bottom: 16px;">
+        <span style="color: #FF5500;">●</span> ajirenike
+      </p>
+      <p>Hey ${firstName},</p>
+      <p>Your 1-on-1 Growth Strategy Call for <strong>${params.businessName}</strong> is confirmed!</p>
+      <div style="background: #F8F7F4; border: 1px solid #E5E5E5; border-radius: 12px; padding: 18px; margin: 22px 0;">
+        <p style="margin: 0 0 8px 0; font-size: 12px; font-weight: 700; color: #FF5500; text-transform: uppercase; letter-spacing: 0.08em;">Confirmed Call Details</p>
+        <p style="margin: 4px 0;"><strong>Date:</strong> ${params.dateLabel}</p>
+        <p style="margin: 4px 0;"><strong>Time:</strong> ${params.time}</p>
+        <p style="margin: 4px 0;"><strong>Focus:</strong> ${params.serviceInterest}</p>
+        <p style="margin: 4px 0;"><strong>Reference:</strong> ${params.bookingId}</p>
+      </div>
+      <p>Before our call, I will send your meeting link directly to your WhatsApp (<strong>${params.whatsapp}</strong>) and this email so you can join easily.</p>
+      <p>Come ready to talk honestly about your numbers, your current bottleneck, and where you want ${params.businessName} to be in the next 90 days.</p>
+      <p style="margin-top: 28px;">Looking forward to talking,<br/><strong>Ajirenike</strong><br/><a href="https://www.instagram.com/Ajirenikebabatope/" style="color: #FF5500; text-decoration: none; font-size: 13px;">@Ajirenikebabatope</a></p>
+    </div>
+  `;
+
+  const ownerHtml = `
+    <div style="font-family: sans-serif; max-width: 580px; padding: 20px; color: #111;">
+      <h2 style="color: #FF5500; margin-top: 0;">New Strategy Call Booked!</h2>
+      <p><strong>Date &amp; Time:</strong> ${params.dateLabel} at ${params.time}</p>
+      <p><strong>Name:</strong> ${params.fullName}</p>
+      <p><strong>Business:</strong> ${params.businessName}</p>
+      <p><strong>Service:</strong> ${params.serviceInterest}</p>
+      <p><strong>Email:</strong> ${params.email}</p>
+      <p><strong>WhatsApp:</strong> ${params.whatsapp}</p>
+      ${params.website ? `<p><strong>Brand Page / Link:</strong> ${params.website}</p>` : ""}
+      ${params.monthlyCustomerGoal ? `<p><strong>Goal:</strong> ${params.monthlyCustomerGoal}</p>` : ""}
+      <p style="margin-top: 18px;">
+        <a href="https://wa.me/${cleanWa}" style="display:inline-block;background:#16A34A;color:#fff;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:700;margin-right:8px;">Message on WhatsApp →</a>
+        <a href="${SITE_URL}/admin" style="display:inline-block;background:#FF5500;color:#fff;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:700;">Open /admin →</a>
+      </p>
+    </div>
+  `;
+
+  await Promise.allSettled([
+    fetch(`${BREVO_BASE_URL}/smtp/email`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        sender,
+        to: [{ email: params.email.trim(), name: params.fullName.trim() }],
+        subject: `Confirmed: Your Strategy Call with Ajirenike (${params.dateLabel}, ${params.time})`,
+        htmlContent: clientHtml,
+      }),
+    }),
+    fetch(`${BREVO_BASE_URL}/smtp/email`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        sender,
+        to: [{ email: sender.email, name: "Ajirenike" }],
+        subject: `[CALL BOOKED] ${params.businessName} — ${params.dateLabel} at ${params.time}`,
+        htmlContent: ownerHtml,
+      }),
+    }),
+  ]);
+}

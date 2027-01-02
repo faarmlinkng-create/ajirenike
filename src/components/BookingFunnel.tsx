@@ -1,27 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   BookOpen,
   Calendar,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Clock,
-  CreditCard,
-  ExternalLink,
-  ShieldCheck,
-  Sparkles,
 } from "lucide-react";
-import {
-  SITE_CONFIG,
-  formatCurrency,
-  type CurrencyCode,
-} from "@/lib/config";
+import { type CurrencyCode } from "@/lib/config";
 import { HandwrittenNote } from "./HandwrittenNote";
 import { MagneticButton } from "./MagneticButton";
 import { AppSelect } from "./AppSelect";
+import { trackMetaEvent } from "./MetaPixel";
 
 type FunnelStage =
   | "card-1"
@@ -29,17 +25,16 @@ type FunnelStage =
   | "card-3"
   | "card-4"
   | "unqualified"
-  | "payment"
   | "calendar"
   | "confirmed";
 
 const DISCOVERY_SOURCES = [
-  "Instagram (@bajirenike)",
-  "YouTube / Theecittii",
-  "TikTok",
-  "LinkedIn",
-  "Referred by a friend / founder",
+  "Instagram (@Ajirenikebabatope)",
   "Google Search",
+  "Referred by a friend / founder",
+  "WhatsApp",
+  "TikTok / Reels",
+  "Facebook / Ads",
 ];
 
 const CONVERSION_CHANNELS = [
@@ -101,46 +96,147 @@ const INVEST_OPTIONS: Record<CurrencyCode, string[]> = {
 };
 
 const SERVICE_OPTIONS = [
-  {
-    value: "growth-system",
-    label: "The Eight-Figure System (8FS)",
-  },
-  {
-    value: "campaigns",
-    label: "Brand Campaigns",
-  },
-  {
-    value: "creatives",
-    label: "Marketing Creatives",
-  },
-  {
-    value: "whatsapp-ai",
-    label: "AI WhatsApp Sales Assistant",
-  },
-  {
-    value: "web-and-apps",
-    label: "Websites & Apps",
-  },
+  { value: "growth-system", label: "The Eight-Figure System (8FS)" },
+  { value: "ad-setup", label: "Paid Ad Setup & Scaling" },
+  { value: "campaigns", label: "Brand Campaigns" },
+  { value: "creatives", label: "Marketing Creatives" },
+  { value: "whatsapp-ai", label: "AI WhatsApp Sales Assistant" },
+  { value: "web-and-apps", label: "Websites & Apps" },
 ];
 
-const AVAILABLE_TIMES = [
+const EXACT_TIME_SLOTS = [
+  "9:00 AM WAT",
+  "9:30 AM WAT",
   "10:00 AM WAT",
+  "10:30 AM WAT",
+  "11:00 AM WAT",
+  "11:30 AM WAT",
   "12:00 PM WAT",
+  "12:30 PM WAT",
+  "1:00 PM WAT",
+  "1:30 PM WAT",
+  "2:00 PM WAT",
   "2:30 PM WAT",
+  "3:00 PM WAT",
+  "3:30 PM WAT",
+  "4:00 PM WAT",
   "4:30 PM WAT",
+  "5:00 PM WAT",
+  "5:30 PM WAT",
+  "6:00 PM WAT",
 ];
 
-function getDefaultDate(): string {
+const DAY_HEADERS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+// ==========================================
+// STRICT REAL-TIME VALIDATION HELPERS
+// ==========================================
+function validateFullName(val: string): string | null {
+  const clean = val.trim();
+  if (!clean) return "Please enter your full name.";
+  if (clean.length < 2 || !/[a-zA-Z]{2,}/.test(clean)) {
+    return "Please enter a real name using letters (not random numbers).";
+  }
+  if (/^([a-zA-Z])\1{3,}$/.test(clean.replace(/\s+/g, ""))) {
+    return "Please enter your actual name.";
+  }
+  return null;
+}
+
+function validateBusinessName(val: string): string | null {
+  const clean = val.trim();
+  if (!clean) return "Please enter your brand or business name.";
+  if (clean.length < 2) return "Please enter your full brand name.";
+  return null;
+}
+
+function validateOptionalBrandLink(val: string): string | null {
+  const clean = val.trim();
+  if (!clean) return null; // Optional — empty is allowed!
+  // Accept @instagramhandle, https://..., or domain.com/...
+  const isHandle = /^@[a-zA-Z0-9._]{2,30}$/.test(clean);
+  const isUrlOrDomain =
+    /^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/\S*)?$/.test(clean);
+  if (!isHandle && !isUrlOrDomain) {
+    return "If you add a brand page, enter a valid link (e.g. https://instagram.com/yourbrand, yourbrand.com, or @yourbrand) — or leave it blank.";
+  }
+  return null;
+}
+
+function validateEmail(val: string): string | null {
+  const clean = val.trim().toLowerCase();
+  if (!clean) return "Please enter your email address.";
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(clean)) {
+    return "Please enter a valid email address (e.g. yourname@gmail.com).";
+  }
+  const domain = clean.split("@")[1] || "";
+  const typos: Record<string, string> = {
+    "gmial.com": "gmail.com",
+    "gmal.com": "gmail.com",
+    "gamil.com": "gmail.com",
+    "gnail.com": "gmail.com",
+    "gmail.co": "gmail.com",
+    "yaho.com": "yahoo.com",
+    "yahoo.co": "yahoo.com",
+    "hotmial.com": "hotmail.com",
+  };
+  if (typos[domain]) {
+    return `Did you mean @${typos[domain]}? Please double-check your email spelling.`;
+  }
+  if (domain === "test.com" || domain === "example.com" || clean.startsWith("asdf@")) {
+    return "Please enter your real active email so you receive your confirmation.";
+  }
+  return null;
+}
+
+function validateWhatsApp(val: string): string | null {
+  const clean = val.trim();
+  if (!clean) return "Please enter your active WhatsApp number.";
+  if (/[a-zA-Z]/.test(clean)) {
+    return "Phone number should contain digits only (e.g. +234 803 123 4567 or 08031234567).";
+  }
+  const digits = clean.replace(/\D/g, "");
+  if (digits.length < 10 || digits.length > 15) {
+    return "Please enter a valid 10 to 15 digit WhatsApp number (e.g. 0803 123 4567 or +234 803 123 4567).";
+  }
+  if (/^(\d)\1+$/.test(digits) || digits === "1234567890" || digits === "0123456789") {
+    return "Please enter your real WhatsApp number so I can send your call link.";
+  }
+  return null;
+}
+
+function toIsoDate(d: Date): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function getTomorrow(): Date {
   const d = new Date();
-  d.setDate(d.getDate() + 3);
-  return d.toISOString().split("T")[0];
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() + 1);
+  return d;
+}
+
+function formatReadableDate(iso: string): string {
+  const d = new Date(`${iso}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString("en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
 }
 
 export function BookingFunnel({ initialService }: { initialService?: string }) {
+  const tomorrow = useMemo(() => getTomorrow(), []);
   const [currency, setCurrency] = useState<CurrencyCode>("NGN");
   const [stage, setStage] = useState<FunnelStage>("card-1");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [guideSent, setGuideSent] = useState(false);
 
   // Card 1
@@ -153,7 +249,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
 
-  // Card 3 (Current Reality)
+  // Card 3
   const [conversionChannel, setConversionChannel] = useState(
     CONVERSION_CHANNELS[0]
   );
@@ -162,7 +258,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
   );
   const [monthlyMarketingBudget, setMonthlyMarketingBudget] = useState(500000);
 
-  // Card 4 (Ambition & Readiness)
+  // Card 4
   const [serviceInterest, setServiceInterest] = useState(
     initialService || "growth-system"
   );
@@ -175,37 +271,32 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
     "now"
   );
 
-  // Booking & Payment
+  // Built-in Calendar State
   const [applicationId, setApplicationId] = useState("");
-  const [paymentRef, setPaymentRef] = useState("");
-  const [selectedDate, setSelectedDate] = useState(getDefaultDate);
-  const [selectedTime, setSelectedTime] = useState(AVAILABLE_TIMES[1]);
-
-  const auditPrice =
-    currency === "NGN"
-      ? SITE_CONFIG.auditPricing.NGN
-      : SITE_CONFIG.auditPricing.USD;
+  const [calMonth, setCalMonth] = useState(
+    () => new Date(tomorrow.getFullYear(), tomorrow.getMonth(), 1)
+  );
+  const [selectedDate, setSelectedDate] = useState(() => toIsoDate(tomorrow));
+  const [selectedTime, setSelectedTime] = useState("2:00 PM WAT");
 
   const progressMap: Record<FunnelStage, number> = {
     "card-1": 20,
     "card-2": 40,
     "card-3": 60,
-    "card-4": 78,
+    "card-4": 80,
     unqualified: 100,
-    payment: 88,
-    calendar: 95,
+    calendar: 92,
     confirmed: 100,
   };
 
   const stepLabelMap: Record<FunnelStage, string> = {
     "card-1": "Step 1 of 4 | Your Brand",
-    "card-2": "Step 2 of 4 | Contact",
+    "card-2": "Step 2 of 4 | Contact Details",
     "card-3": "Step 3 of 4 | Current Numbers",
     "card-4": "Step 4 of 4 | Your Vision",
     unqualified: "A Free Gift For You",
-    payment: "Congratulations | Next Step",
-    calendar: "Pick Your Date & Time",
-    confirmed: "Session Confirmed",
+    calendar: "Pick Your Exact Date & Time",
+    confirmed: "Call Confirmed",
   };
 
   const handleCurrencySwitch = (next: CurrencyCode) => {
@@ -215,20 +306,51 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
     setWillingnessToInvest(INVEST_OPTIONS[next][0]);
   };
 
+  const clearFieldError = (key: string) => {
+    if (fieldErrors[key]) {
+      setFieldErrors((prev) => {
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      });
+    }
+    if (error) setError("");
+  };
+
   const nextFromCard1 = () => {
-    if (!name.trim() || !businessName.trim()) {
-      setError("Please enter your name and brand name to continue.");
+    const errs: Record<string, string> = {};
+    const nameErr = validateFullName(name);
+    const bizErr = validateBusinessName(businessName);
+    const linkErr = validateOptionalBrandLink(website);
+    if (nameErr) errs.name = nameErr;
+    if (bizErr) errs.businessName = bizErr;
+    if (linkErr) errs.website = linkErr;
+
+    if (Object.keys(errs).length > 0) {
+      setFieldErrors(errs);
+      setError("Please fix the highlighted fields above before continuing.");
       return;
     }
+    setFieldErrors({});
     setError("");
     setStage("card-2");
   };
 
   const nextFromCard2 = () => {
-    if (!email.trim() || !whatsapp.trim()) {
-      setError("Please enter your email and WhatsApp number.");
+    const errs: Record<string, string> = {};
+    const emailErr = validateEmail(email);
+    const waErr = validateWhatsApp(whatsapp);
+    if (emailErr) errs.email = emailErr;
+    if (waErr) errs.whatsapp = waErr;
+
+    if (Object.keys(errs).length > 0) {
+      setFieldErrors(errs);
+      setError(
+        "Please enter a real email and valid WhatsApp number so we can confirm your call."
+      );
       return;
     }
+    setFieldErrors({});
     setError("");
     setStage("card-3");
   };
@@ -247,19 +369,19 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name,
-          email,
-          whatsapp,
-          businessName,
-          website,
+          name: name.trim(),
+          email: email.trim(),
+          whatsapp: whatsapp.trim(),
+          businessName: businessName.trim(),
+          website: website.trim() || undefined,
           discoverySource,
           conversionChannel,
           currency,
           highestMonthlyRevenue,
           monthlyMarketingBudget,
           willingnessToInvest,
-          admiredBrand,
-          monthlyCustomerGoal,
+          admiredBrand: admiredBrand.trim() || undefined,
+          monthlyCustomerGoal: monthlyCustomerGoal.trim() || undefined,
           readiness,
           serviceInterest,
         }),
@@ -271,9 +393,59 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
         return;
       }
       setApplicationId(data.applicationId);
-      setStage(data.qualified ? "payment" : "unqualified");
+      trackMetaEvent("Lead", {
+        content_name: `Application: ${serviceInterest}`,
+        content_category: data.qualified ? "Qualified" : "Nurture",
+      });
+      // No paywall! Qualified founders go straight to the built-in calendar picker.
+      setStage(data.qualified ? "calendar" : "unqualified");
     } catch {
       setError("Network error. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleConfirmBooking = async () => {
+    if (!selectedDate || !selectedTime) {
+      setError("Please pick both a date and an exact time for your call.");
+      return;
+    }
+    setError("");
+    setLoading(true);
+    const serviceLabel =
+      SERVICE_OPTIONS.find((s) => s.value === serviceInterest)?.label ||
+      serviceInterest;
+    try {
+      const res = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          applicationId,
+          name: name.trim(),
+          email: email.trim(),
+          whatsapp: whatsapp.trim(),
+          businessName: businessName.trim(),
+          serviceInterest: serviceLabel,
+          date: selectedDate,
+          dateLabel: formatReadableDate(selectedDate),
+          time: selectedTime,
+          website: website.trim() || undefined,
+          monthlyCustomerGoal: monthlyCustomerGoal.trim() || undefined,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Could not book that slot. Please try again.");
+        setLoading(false);
+        return;
+      }
+      trackMetaEvent("Schedule", {
+        content_name: serviceLabel,
+      });
+      setStage("confirmed");
+    } catch {
+      setError("Network error while confirming your call. Please retry.");
     } finally {
       setLoading(false);
     }
@@ -286,9 +458,9 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          fullName: name,
-          email,
-          whatsapp,
+          fullName: name.trim(),
+          email: email.trim(),
+          whatsapp: whatsapp.trim(),
           source: "qualification_redirect_guide",
         }),
       });
@@ -298,56 +470,33 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
     }
   };
 
-  const handleCheckout = async () => {
-    setError("");
-    setLoading(true);
-    try {
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          applicationId,
-          email,
-          name,
-          currency,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error || "Could not start checkout.");
-        setLoading(false);
-        return;
-      }
+  // Calendar grid helper
+  const calendarDays = useMemo(() => {
+    const year = calMonth.getFullYear();
+    const month = calMonth.getMonth();
+    const firstDayIdx = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const cells: Array<{ iso: string; day: number; disabled: boolean } | null> =
+      [];
 
-      if (data.mode === "live" && data.checkoutUrl) {
-        window.location.href = data.checkoutUrl;
-        return;
-      }
-
-      setPaymentRef(data.reference);
-      setStage("calendar");
-    } catch {
-      setError("Could not connect to payment service.");
-    } finally {
-      setLoading(false);
+    for (let i = 0; i < firstDayIdx; i++) cells.push(null);
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dt = new Date(year, month, d);
+      dt.setHours(0, 0, 0, 0);
+      const iso = toIsoDate(dt);
+      const disabled = dt.getTime() < tomorrow.getTime();
+      cells.push({ iso, day: d, disabled });
     }
-  };
+    return cells;
+  }, [calMonth, tomorrow]);
 
-  const formatReadableDate = (iso: string) => {
-    try {
-      return new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", {
-        weekday: "short",
-        month: "short",
-        day: "numeric",
-      });
-    } catch {
-      return iso;
-    }
-  };
+  const canGoPrevMonth =
+    calMonth.getFullYear() > tomorrow.getFullYear() ||
+    calMonth.getMonth() > tomorrow.getMonth();
 
   return (
     <div className="mx-auto max-w-2xl">
-      {/* 5-Clients-Per-Month Exclusivity Banner + Progress */}
+      {/* 5-Brands-Per-Month Progress Header */}
       <div className="mb-5 rounded-2xl border border-[#0A0A0A]/10 bg-white p-4 shadow-sm sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -417,10 +566,23 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
                 <input
                   type="text"
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    clearFieldError("name");
+                  }}
                   placeholder="e.g. Chinedu Okafor"
-                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
+                  className={`mt-1.5 w-full rounded-xl border px-4 py-3 text-sm text-[#0A0A0A] outline-none focus:bg-white ${
+                    fieldErrors.name
+                      ? "border-red-500 bg-red-50/40 focus:border-red-600"
+                      : "border-[#0A0A0A]/15 bg-[#FAFAFA] focus:border-[#FF5500]"
+                  }`}
                 />
+                {fieldErrors.name && (
+                  <p className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-red-600">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                    {fieldErrors.name}
+                  </p>
+                )}
               </div>
 
               <div>
@@ -430,23 +592,54 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
                 <input
                   type="text"
                   value={businessName}
-                  onChange={(e) => setBusinessName(e.target.value)}
+                  onChange={(e) => {
+                    setBusinessName(e.target.value);
+                    clearFieldError("businessName");
+                  }}
                   placeholder="Your brand name"
-                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
+                  className={`mt-1.5 w-full rounded-xl border px-4 py-3 text-sm text-[#0A0A0A] outline-none focus:bg-white ${
+                    fieldErrors.businessName
+                      ? "border-red-500 bg-red-50/40 focus:border-red-600"
+                      : "border-[#0A0A0A]/15 bg-[#FAFAFA] focus:border-[#FF5500]"
+                  }`}
                 />
+                {fieldErrors.businessName && (
+                  <p className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-red-600">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                    {fieldErrors.businessName}
+                  </p>
+                )}
               </div>
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
-                  Website or Instagram Handle (Optional)
+                  Brand Page, Website or Instagram (Optional)
                 </label>
                 <input
                   type="text"
                   value={website}
-                  onChange={(e) => setWebsite(e.target.value)}
+                  onChange={(e) => {
+                    setWebsite(e.target.value);
+                    clearFieldError("website");
+                  }}
                   placeholder="https://yourbrand.com or @yourbrand"
-                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
+                  className={`mt-1.5 w-full rounded-xl border px-4 py-3 text-sm text-[#0A0A0A] outline-none focus:bg-white ${
+                    fieldErrors.website
+                      ? "border-red-500 bg-red-50/40 focus:border-red-600"
+                      : "border-[#0A0A0A]/15 bg-[#FAFAFA] focus:border-[#FF5500]"
+                  }`}
                 />
+                {fieldErrors.website ? (
+                  <p className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-red-600">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                    {fieldErrors.website}
+                  </p>
+                ) : (
+                  <p className="mt-1 text-[11px] text-[#666666]">
+                    Optional — if you do not have a website or Instagram page
+                    yet, you can leave this blank.
+                  </p>
+                )}
               </div>
 
               <AppSelect
@@ -490,34 +683,64 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
             className="rounded-2xl border border-[#0A0A0A]/12 bg-white p-6 shadow-xl sm:p-8"
           >
             <h2 className="font-display text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
-              Where should I send your calendar invite?
+              Where should I send your call confirmation?
             </h2>
+            <p className="mt-2 text-xs text-[#525252] sm:text-sm">
+              Make sure your email and WhatsApp number are active — your call
+              link goes straight there.
+            </p>
 
             <div className="mt-6 space-y-4">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
-                  Work Email *
+                  Active Email Address *
                 </label>
                 <input
                   type="email"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@yourbrand.com"
-                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    clearFieldError("email");
+                  }}
+                  placeholder="yourname@gmail.com"
+                  className={`mt-1.5 w-full rounded-xl border px-4 py-3 text-sm text-[#0A0A0A] outline-none focus:bg-white ${
+                    fieldErrors.email
+                      ? "border-red-500 bg-red-50/40 focus:border-red-600"
+                      : "border-[#0A0A0A]/15 bg-[#FAFAFA] focus:border-[#FF5500]"
+                  }`}
                 />
+                {fieldErrors.email && (
+                  <p className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-red-600">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                    {fieldErrors.email}
+                  </p>
+                )}
               </div>
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
-                  WhatsApp Number *
+                  Active WhatsApp Number *
                 </label>
                 <input
                   type="tel"
                   value={whatsapp}
-                  onChange={(e) => setWhatsapp(e.target.value)}
-                  placeholder="+234 800 000 0000"
-                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
+                  onChange={(e) => {
+                    setWhatsapp(e.target.value);
+                    clearFieldError("whatsapp");
+                  }}
+                  placeholder="+234 803 000 0000 or 08030000000"
+                  className={`mt-1.5 w-full rounded-xl border px-4 py-3 text-sm text-[#0A0A0A] outline-none focus:bg-white ${
+                    fieldErrors.whatsapp
+                      ? "border-red-500 bg-red-50/40 focus:border-red-600"
+                      : "border-[#0A0A0A]/15 bg-[#FAFAFA] focus:border-[#FF5500]"
+                  }`}
                 />
+                {fieldErrors.whatsapp && (
+                  <p className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-red-600">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                    {fieldErrors.whatsapp}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -532,6 +755,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
                 type="button"
                 onClick={() => {
                   setError("");
+                  setFieldErrors({});
                   setStage("card-1");
                 }}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#525252] hover:text-[#0A0A0A]"
@@ -618,7 +842,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
           </motion.div>
         )}
 
-        {/* CARD 4 (EMOTIONAL VISION & READINESS) */}
+        {/* CARD 4 */}
         {stage === "card-4" && (
           <motion.form
             key="card-4"
@@ -653,7 +877,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
-                  Which brand or competitor do you admire and want to build like?
+                  Which brand do you admire and want to build like? (Optional)
                 </label>
                 <input
                   type="text"
@@ -666,7 +890,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
-                  How many customers do you want every month?
+                  How many customers do you want every month? (Optional)
                 </label>
                 <input
                   type="text"
@@ -710,7 +934,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
                 Back
               </button>
               <MagneticButton type="submit" variant="primary" disabled={loading}>
-                {loading ? "Reviewing..." : "Submit Application"}
+                {loading ? "Checking Availability..." : "Continue to Pick Time"}
                 <ArrowRight className="h-4 w-4 shrink-0" />
               </MagneticButton>
             </div>
@@ -726,7 +950,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
             className="rounded-2xl border border-[#0A0A0A]/12 bg-white p-7 shadow-xl sm:p-9"
           >
             <HandwrittenNote rotate={-1}>
-              I have something interesting for you right now, {name.split(" ")[0]}...
+              I have something helpful for you right now, {name.split(" ")[0]}...
             </HandwrittenNote>
             <h2 className="font-display mt-2 text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
               Start with my free guide on getting 1,000 customers monthly
@@ -735,13 +959,13 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
             <p className="mt-3 text-sm leading-relaxed text-[#404040] sm:text-base">
               Thank you for sharing your vision for{" "}
               <strong>{businessName}</strong>. Because I only take 5 hands-on
-              brands each month, I want to make sure you get massive value right
+              brands each month, I want to make sure you get real value right
               now where you are.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-[#404040] sm:text-base">
-              While you build momentum, grab my full guide below, and I will
-              also send you tailored weekly breakdowns directly to{" "}
-              <strong>{email}</strong> to help you scale {businessName}.
+              Grab my full guide below, and I will also send you practical
+              weekly marketing breakdowns directly to <strong>{email}</strong>{" "}
+              to help you grow {businessName}.
             </p>
 
             {!guideSent ? (
@@ -755,7 +979,7 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
                   <BookOpen className="h-4 w-4 shrink-0" />
                   {loading
                     ? "Sending Guide..."
-                    : "Download The Free 1,000 Customers Guide"}
+                    : "Send Me The Free 1,000 Customers Guide"}
                 </MagneticButton>
                 <button
                   type="button"
@@ -768,92 +992,143 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
             ) : (
               <div className="mt-6 rounded-2xl border border-green-200 bg-green-50 p-5 text-sm text-green-900">
                 <p className="font-bold">
-                  Glad you did this! Your copy is on its way to {email}.
+                  Done! Your copy is on its way to {email}.
                 </p>
                 <p className="mt-1 text-xs leading-relaxed">
-                  Check your inbox shortly. When you are ready for us to build
-                  together, there is a direct booking link right inside the
-                  guide.
+                  Check your inbox shortly. Whenever you are ready to build
+                  together 1-on-1, you can always come back and pick a call
+                  time.
                 </p>
               </div>
             )}
           </motion.div>
         )}
 
-        {/* QUALIFIED -> CONGRATULATIONS + CLEAR PAYMENT BREAKDOWN */}
-        {stage === "payment" && (
+        {/* BUILT-IN INTERACTIVE CALENDAR & EXACT TIME PICKER (ZERO PAYWALL) */}
+        {stage === "calendar" && (
           <motion.div
-            key="payment"
+            key="calendar"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-2xl border border-[#0A0A0A]/12 bg-white p-7 shadow-xl sm:p-9"
+            className="rounded-2xl border border-[#0A0A0A]/12 bg-white p-6 shadow-xl sm:p-8"
           >
-            <div className="inline-flex items-center gap-2 rounded-full bg-green-100 px-3.5 py-1 text-xs font-bold text-green-800">
-              <Sparkles className="h-3.5 w-3.5" />
-              CONGRATULATIONS | APPLICATION {applicationId}
+            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-bold text-emerald-800">
+              <CheckCircle2 className="h-4 w-4" />
+              QUALIFIED · PICK YOUR CALL SLOT
             </div>
 
-            <h2 className="font-display mt-4 text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
-              Congratulations, {name.split(" ")[0]}. I would love to help you
-              build a brand people genuinely love.
+            <h2 className="font-display mt-3 text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
+              Great fit, {name.split(" ")[0]}. Pick your exact date &amp; time.
             </h2>
-
-            <p className="mt-3 text-sm leading-relaxed text-[#404040] sm:text-base">
-              To lock in our 1-on-1 Strategy Session for{" "}
-              <strong>{businessName}</strong>, the next step is settling the{" "}
-              <strong>{formatCurrency(auditPrice, currency)}</strong> session
-              fee below.
+            <p className="mt-2 text-xs leading-relaxed text-[#525252] sm:text-sm">
+              Choose the day and exact time that works best for you to talk
+              1-on-1 about <strong>{businessName}</strong>.
             </p>
 
-            {/* Clearly Spaced & Bolded Payment Explanation */}
-            <div className="mt-6 space-y-4 rounded-2xl border border-[#0A0A0A]/10 bg-[#FAFAFA] p-5 sm:p-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#0A0A0A]/10 pb-4">
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF5500]">
-                    90-DAY GROWTH STRATEGY SESSION
-                  </p>
-                  <p className="font-display mt-1 text-3xl font-bold text-[#0A0A0A] sm:text-4xl">
-                    {formatCurrency(auditPrice, currency)}
-                  </p>
-                </div>
-                <div className="text-xs text-[#525252]">
-                  <p className="font-bold text-[#0A0A0A]">
-                    {currency === "NGN" ? "Paystack (NGN)" : "Stripe (USD)"}
-                  </p>
-                  <p className="mt-0.5">Non-refundable commitment fee</p>
+            {/* Interactive Month Calendar */}
+            <div className="mt-6 rounded-2xl border border-[#0A0A0A]/10 bg-[#FAFAFA] p-4 sm:p-5">
+              <div className="flex items-center justify-between">
+                <p className="flex items-center gap-2 text-sm font-bold text-[#0A0A0A]">
+                  <Calendar className="h-4 w-4 text-[#FF5500]" />
+                  {calMonth.toLocaleDateString("en-US", {
+                    month: "long",
+                    year: "numeric",
+                  })}
+                </p>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    disabled={!canGoPrevMonth}
+                    onClick={() =>
+                      setCalMonth(
+                        new Date(
+                          calMonth.getFullYear(),
+                          calMonth.getMonth() - 1,
+                          1
+                        )
+                      )
+                    }
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#0A0A0A]/12 bg-white text-[#0A0A0A] hover:border-[#FF5500] disabled:opacity-35"
+                    aria-label="Previous month"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setCalMonth(
+                        new Date(
+                          calMonth.getFullYear(),
+                          calMonth.getMonth() + 1,
+                          1
+                        )
+                      )
+                    }
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#0A0A0A]/12 bg-white text-[#0A0A0A] hover:border-[#FF5500]"
+                    aria-label="Next month"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
                 </div>
               </div>
 
-              <div className="space-y-2.5 text-xs leading-relaxed text-[#262626] sm:text-sm">
-                <p className="font-bold text-[#0A0A0A]">
-                  What you walk away with (even if we never work together):
-                </p>
-                <p>
-                  • <strong>60-Minute Live 1-on-1 Strategy Call</strong>{" "}
-                  dissecting your brand, offer, and buyer psychology.
-                </p>
-                <p>
-                  • <strong>Your Custom 90-Day Growth Map (PDF)</strong> built
-                  directly from our conversation.
-                </p>
-                <p>
-                  • <strong>A Do-It-Yourself Execution Guide (PDF)</strong> so
-                  you or your team can build it on your own if you choose.
-                </p>
+              <div className="mt-4 grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-[#777777]">
+                {DAY_HEADERS.map((d) => (
+                  <span key={d} className="py-1">
+                    {d}
+                  </span>
+                ))}
               </div>
 
-              <div className="flex items-start gap-3 rounded-xl border border-[#0A0A0A]/10 bg-white p-4 text-xs leading-relaxed text-[#262626]">
-                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#FF5500]" />
-                <span>
-                  <strong>Why there is a fee:</strong> This non-refundable fee
-                  protects our calendar from no-shows and free brain-picking.{" "}
-                  <strong>
-                    If we decide to work together within{" "}
-                    {SITE_CONFIG.auditPricing.creditWindowDays} days, 100% of{" "}
-                    {formatCurrency(auditPrice, currency)} is credited toward
-                    your project.
-                  </strong>
-                </span>
+              <div className="mt-1 grid grid-cols-7 gap-1.5">
+                {calendarDays.map((cell, idx) => {
+                  if (!cell) return <div key={`empty-${idx}`} />;
+                  const isSelected = cell.iso === selectedDate;
+                  return (
+                    <button
+                      key={cell.iso}
+                      type="button"
+                      disabled={cell.disabled}
+                      onClick={() => setSelectedDate(cell.iso)}
+                      className={`flex h-10 items-center justify-center rounded-xl text-xs font-bold transition-all ${
+                        cell.disabled
+                          ? "cursor-not-allowed text-[#CCCCCC]"
+                          : isSelected
+                            ? "bg-[#FF5500] text-white shadow-md"
+                            : "bg-white text-[#0A0A0A] hover:border hover:border-[#FF5500] hover:text-[#FF5500]"
+                      }`}
+                    >
+                      {cell.day}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Exact 30-Minute Time Picker */}
+            <div className="mt-6">
+              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
+                <Clock className="h-4 w-4 text-[#FF5500]" />
+                Select Exact Time (Nigeria WAT) *
+              </p>
+              <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
+                {EXACT_TIME_SLOTS.map((slot) => {
+                  const active = selectedTime === slot;
+                  return (
+                    <button
+                      key={slot}
+                      type="button"
+                      onClick={() => setSelectedTime(slot)}
+                      className={`rounded-xl border px-2.5 py-2.5 text-xs font-bold transition-all ${
+                        active
+                          ? "border-[#FF5500] bg-[#FF5500] text-white shadow-sm"
+                          : "border-[#0A0A0A]/12 bg-[#FAFAFA] text-[#222222] hover:border-[#FF5500] hover:bg-white"
+                      }`}
+                    >
+                      {slot.replace(" WAT", "")}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -864,143 +1139,60 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
             )}
 
             <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#0A0A0A]/10 pt-5">
-              <button
-                type="button"
-                onClick={() => setStage("card-4")}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#525252] hover:text-[#0A0A0A]"
-              >
-                <ArrowLeft className="h-4 w-4" />
-                Back
-              </button>
+              <div className="text-xs text-[#525252]">
+                Selected:{" "}
+                <strong className="text-[#0A0A0A]">
+                  {formatReadableDate(selectedDate)} · {selectedTime}
+                </strong>
+              </div>
               <MagneticButton
                 type="button"
-                onClick={handleCheckout}
                 variant="primary"
                 disabled={loading}
+                onClick={handleConfirmBooking}
               >
-                <CreditCard className="h-4 w-4 shrink-0" />
-                {loading
-                  ? "Preparing Checkout..."
-                  : `Pay ${formatCurrency(auditPrice, currency)} & Pick Time`}
-              </MagneticButton>
-            </div>
-          </motion.div>
-        )}
-
-        {/* CALENDAR PICKER */}
-        {stage === "calendar" && (
-          <motion.div
-            key="calendar"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="rounded-2xl border border-[#0A0A0A]/12 bg-white p-7 shadow-xl sm:p-9"
-          >
-            <div className="inline-flex items-center gap-2 rounded-full bg-green-100 px-3.5 py-1 text-xs font-bold text-green-800">
-              <CheckCircle2 className="h-4 w-4" />
-              PAYMENT VERIFIED | {paymentRef}
-            </div>
-
-            <h2 className="font-display mt-4 text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
-              Pick your preferred date &amp; time.
-            </h2>
-
-            <div className="mt-6 space-y-4">
-              <div>
-                <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
-                  <Calendar className="h-4 w-4 text-[#FF5500]" />
-                  Choose a Date *
-                </label>
-                <input
-                  type="date"
-                  value={selectedDate}
-                  min={getDefaultDate()}
-                  onChange={(e) => setSelectedDate(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#0A0A0A]/15 bg-[#FAFAFA] px-4 py-3 text-sm font-semibold text-[#0A0A0A] outline-none focus:border-[#FF5500] focus:bg-white"
-                />
-              </div>
-
-              <AppSelect
-                label="Choose a Time (60 Minutes) *"
-                icon={<Clock className="h-3.5 w-3.5 text-[#FF5500]" />}
-                value={selectedTime}
-                onChange={setSelectedTime}
-                options={AVAILABLE_TIMES.map((time) => ({
-                  label: time,
-                  value: time,
-                }))}
-              />
-            </div>
-
-            <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#0A0A0A]/10 pt-5">
-              <a
-                href={SITE_CONFIG.calComLink}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#525252] underline hover:text-[#FF5500]"
-              >
-                Or open Cal.com directly <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-              <MagneticButton
-                type="button"
-                variant="primary"
-                onClick={() => setStage("confirmed")}
-              >
-                Confirm {formatReadableDate(selectedDate)}
+                {loading ? "Confirming..." : "Confirm My Call Slot"}
                 <ArrowRight className="h-4 w-4 shrink-0" />
               </MagneticButton>
             </div>
           </motion.div>
         )}
 
-        {/* CONFIRMED RECEIPT */}
+        {/* CONFIRMED */}
         {stage === "confirmed" && (
           <motion.div
             key="confirmed"
-            initial={{ opacity: 0, scale: 0.98 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="rounded-2xl border border-white/15 bg-[#0A0A0A] p-7 text-white shadow-2xl sm:p-9"
+            className="rounded-2xl border border-[#0A0A0A]/12 bg-[#0A0A0A] p-8 text-white shadow-2xl sm:p-10"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FF5500] text-white">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FF5500] text-white">
               <CheckCircle2 className="h-6 w-6" />
             </div>
-
-            <h2 className="font-display mt-5 text-2xl font-bold text-white sm:text-4xl">
-              Congratulations, {name.split(" ")[0]}. Your session is booked!
+            <HandwrittenNote className="mt-5" rotate={-1}>
+              You are booked in, {name.split(" ")[0]}!
+            </HandwrittenNote>
+            <h2 className="font-display mt-2 text-3xl font-bold text-white sm:text-4xl">
+              Your Strategy Call is Confirmed.
             </h2>
-
-            <p className="mt-3 text-sm leading-relaxed text-white/75 sm:text-base">
-              Your 90-Day Growth Strategy Session for{" "}
-              <strong>{businessName}</strong> is confirmed for{" "}
-              <strong className="text-[#FF5500]">
-                {formatReadableDate(selectedDate)} at {selectedTime}
-              </strong>
-              . A confirmation email and calendar invite are on the way to{" "}
-              <strong>{email}</strong>.
+            <p className="mt-3 text-sm leading-relaxed text-white/80 sm:text-base">
+              I just sent a confirmation email to <strong>{email}</strong> with
+              your exact date and time. I will also drop your meeting link on
+              WhatsApp (<strong>{whatsapp}</strong>) before we speak.
             </p>
 
-            <div className="mt-6 grid gap-4 rounded-2xl border border-white/12 bg-white/[0.04] p-5 text-xs sm:grid-cols-3 sm:text-sm">
+            <div className="mt-6 grid gap-3 rounded-2xl border border-white/12 bg-white/[0.04] p-5 text-sm sm:grid-cols-2">
               <div>
-                <p className="text-white/50">Reference</p>
-                <p className="mt-1 font-bold text-white">{paymentRef}</p>
+                <span className="text-xs text-white/55">Brand</span>
+                <p className="font-semibold text-white">{businessName}</p>
               </div>
               <div>
-                <p className="text-white/50">Session Fee</p>
-                <p className="mt-1 font-bold text-[#FF5500]">
-                  {formatCurrency(auditPrice, currency)} (100% Creditable)
-                </p>
-              </div>
-              <div>
-                <p className="text-white/50">Focus</p>
-                <p className="mt-1 font-bold text-white">
-                  {SERVICE_OPTIONS.find((s) => s.value === serviceInterest)
-                    ?.label || serviceInterest}
+                <span className="text-xs text-white/55">Date &amp; Time</span>
+                <p className="font-semibold text-[#FF5500]">
+                  {formatReadableDate(selectedDate)} · {selectedTime}
                 </p>
               </div>
             </div>
-
-            <HandwrittenNote className="mt-5" rotate={-1}>
-              Looking forward to building with you. Ajirenike
-            </HandwrittenNote>
           </motion.div>
         )}
       </AnimatePresence>
