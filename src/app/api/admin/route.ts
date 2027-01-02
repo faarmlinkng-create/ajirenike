@@ -9,10 +9,13 @@ import {
   fetchAllProducts,
   fetchAllReels,
   fetchAllTraffic,
+  fetchCalendarBlocks,
   isSupabaseConfigured,
+  saveCalendarBlocks,
   saveProductToDb,
   saveReelToDb,
   updateRecordInDb,
+  type CalendarBlocks,
 } from "@/lib/store-db";
 import type { ProductType, StoreProduct } from "@/lib/products";
 import type { InstagramReel } from "@/lib/reels";
@@ -32,16 +35,25 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const [leads, bookings, orders, products, reels, campaigns, traffic] =
-    await Promise.all([
-      fetchAllLeads(),
-      fetchAllBookings(),
-      fetchAllOrders(),
-      fetchAllProducts(),
-      fetchAllReels(),
-      fetchAllCampaigns(),
-      fetchAllTraffic(),
-    ]);
+  const [
+    leads,
+    bookings,
+    orders,
+    products,
+    reels,
+    campaigns,
+    calendarBlocks,
+    traffic,
+  ] = await Promise.all([
+    fetchAllLeads(),
+    fetchAllBookings(),
+    fetchAllOrders(),
+    fetchAllProducts(),
+    fetchAllReels(),
+    fetchAllCampaigns(),
+    fetchCalendarBlocks(),
+    fetchAllTraffic(),
+  ]);
 
   const sourceCounts: Record<string, number> = {};
   const pageCounts: Record<string, number> = {};
@@ -169,6 +181,7 @@ export async function GET(req: Request) {
     products,
     reels,
     campaigns,
+    calendarBlocks,
     analytics: {
       totalVisits: pageViews,
       totalRevenueNGN,
@@ -445,8 +458,9 @@ export async function PATCH(req: Request) {
   }
 
   const body = (await req.json()) as {
-    entity: "lead" | "booking" | "order" | "product";
-    id: string;
+    entity: "lead" | "booking" | "order" | "product" | "calendar";
+    id?: string;
+    calendarBlocks?: CalendarBlocks;
     status?: string;
     notes?: string;
     priceNGN?: number;
@@ -465,7 +479,17 @@ export async function PATCH(req: Request) {
     }>;
   };
 
-  if (body.entity === "lead" || body.entity === "booking") {
+  if (body.entity === "calendar" && body.calendarBlocks) {
+    await saveCalendarBlocks({
+      blockedDates: Array.isArray(body.calendarBlocks.blockedDates)
+        ? body.calendarBlocks.blockedDates
+        : [],
+      blockedSlots: body.calendarBlocks.blockedSlots || {},
+    });
+    return NextResponse.json({ ok: true });
+  }
+
+  if ((body.entity === "lead" || body.entity === "booking") && body.id) {
     await updateRecordInDb(body.entity, body.id, {
       ...(body.status ? { status: body.status } : {}),
       ...(body.notes !== undefined ? { notes: body.notes } : {}),
@@ -473,7 +497,7 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  if (body.entity === "order") {
+  if (body.entity === "order" && body.id) {
     const newStatus = body.status || "Paid";
     await updateRecordInDb("order", body.id, { status: newStatus });
 
@@ -528,7 +552,7 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  if (body.entity === "product") {
+  if (body.entity === "product" && body.id) {
     const products = await fetchAllProducts();
     const target = products.find((p) => p.slug === body.id);
     if (!target) {

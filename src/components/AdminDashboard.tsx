@@ -10,6 +10,9 @@ import {
   BookOpen,
   Calendar,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
   Copy,
   Download,
   ExternalLink,
@@ -39,6 +42,7 @@ import type {
   AdminBooking,
   AdminLead,
   AdminOrder,
+  CalendarBlocks,
   EmailCampaignLog,
 } from "@/lib/store-db";
 import type { ProductType, StoreProduct } from "@/lib/products";
@@ -52,6 +56,7 @@ interface AdminPayload {
   products: StoreProduct[];
   reels: InstagramReel[];
   campaigns: EmailCampaignLog[];
+  calendarBlocks: CalendarBlocks;
   analytics: {
     totalVisits: number;
     totalRevenueNGN: number;
@@ -90,10 +95,40 @@ type TabKey =
   | "overview"
   | "leads"
   | "bookings"
+  | "calendar"
   | "orders"
   | "products"
   | "reels"
   | "email";
+
+const ADMIN_TIME_SLOTS = [
+  "9:00 AM WAT",
+  "9:30 AM WAT",
+  "10:00 AM WAT",
+  "10:30 AM WAT",
+  "11:00 AM WAT",
+  "11:30 AM WAT",
+  "12:00 PM WAT",
+  "12:30 PM WAT",
+  "1:00 PM WAT",
+  "1:30 PM WAT",
+  "2:00 PM WAT",
+  "2:30 PM WAT",
+  "3:00 PM WAT",
+  "3:30 PM WAT",
+  "4:00 PM WAT",
+  "4:30 PM WAT",
+  "5:00 PM WAT",
+  "5:30 PM WAT",
+  "6:00 PM WAT",
+];
+
+function toIsoDateAdmin(d: Date): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
 
 export function AdminDashboard() {
   const [password, setPassword] = useState("");
@@ -158,6 +193,18 @@ export function AdminDashboard() {
   const [sendingEmail, setSendingEmail] = useState(false);
   const [emailStatus, setEmailStatus] = useState("");
   const [copiedTplId, setCopiedTplId] = useState<string | null>(null);
+
+  // Calendar Availability Blocker State
+  const [calMonth, setCalMonth] = useState(() => {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), 1);
+  });
+  const [selectedCalDate, setSelectedCalDate] = useState(() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    return toIsoDateAdmin(d);
+  });
+  const [savingCalendar, setSavingCalendar] = useState(false);
 
   function showToast(msg: string) {
     setNotice(msg);
@@ -503,6 +550,53 @@ export function AdminDashboard() {
     }
   }
 
+  async function saveCalendarUpdate(nextBlocks: CalendarBlocks) {
+    if (!authedPass || !data) return;
+    setSavingCalendar(true);
+    // Optimistic update so taps feel instant on phone
+    setData({ ...data, calendarBlocks: nextBlocks });
+    try {
+      await fetch("/api/admin", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-pass": authedPass,
+        },
+        body: JSON.stringify({
+          entity: "calendar",
+          calendarBlocks: nextBlocks,
+        }),
+      });
+      showToast("Calendar availability updated live on ajirenike.com/book.");
+    } finally {
+      setSavingCalendar(false);
+    }
+  }
+
+  function toggleBlockWholeDay(iso: string) {
+    if (!data) return;
+    const current = data.calendarBlocks || { blockedDates: [], blockedSlots: {} };
+    const exists = current.blockedDates.includes(iso);
+    const blockedDates = exists
+      ? current.blockedDates.filter((d) => d !== iso)
+      : [...current.blockedDates, iso];
+    void saveCalendarUpdate({ ...current, blockedDates });
+  }
+
+  function toggleBlockTimeSlot(iso: string, slot: string) {
+    if (!data) return;
+    const current = data.calendarBlocks || { blockedDates: [], blockedSlots: {} };
+    const daySlots = current.blockedSlots[iso] || [];
+    const exists = daySlots.includes(slot);
+    const nextDaySlots = exists
+      ? daySlots.filter((s) => s !== slot)
+      : [...daySlots, slot];
+    const blockedSlots = { ...current.blockedSlots };
+    if (nextDaySlots.length > 0) blockedSlots[iso] = nextDaySlots;
+    else delete blockedSlots[iso];
+    void saveCalendarUpdate({ ...current, blockedSlots });
+  }
+
   async function deleteRecord(
     entity: "lead" | "booking" | "product" | "reel",
     id: string
@@ -623,6 +717,14 @@ export function AdminDashboard() {
       label: "Strategy Calls",
       icon: Calendar,
       badge: data.bookings.length,
+    },
+    {
+      id: "calendar",
+      label: "Calendar & Blocks",
+      icon: Clock,
+      badge:
+        (data.calendarBlocks?.blockedDates?.length || 0) +
+        Object.keys(data.calendarBlocks?.blockedSlots || {}).length,
     },
     {
       id: "orders",
@@ -1443,6 +1545,223 @@ export function AdminDashboard() {
                   </div>
                 ))
               )}
+            </div>
+          )}
+
+          {/* ===================================================
+              TAB 3B: CALENDAR & AVAILABILITY BLOCKER
+             =================================================== */}
+          {tab === "calendar" && (
+            <div className="grid gap-6 lg:grid-cols-12">
+              {/* Left: Interactive Month Calendar */}
+              <div className="space-y-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/[0.04] lg:col-span-6">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <h2 className="text-sm font-black text-slate-950">
+                      {calMonth.toLocaleDateString("en-US", {
+                        month: "long",
+                        year: "numeric",
+                      })}
+                    </h2>
+                    <p className="text-[11px] text-slate-500">
+                      Tap any date to block the whole day or cross out specific
+                      hours.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setCalMonth(
+                          new Date(
+                            calMonth.getFullYear(),
+                            calMonth.getMonth() - 1,
+                            1
+                          )
+                        )
+                      }
+                      className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:border-[#FF5500]"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setCalMonth(
+                          new Date(
+                            calMonth.getFullYear(),
+                            calMonth.getMonth() + 1,
+                            1
+                          )
+                        )
+                      }
+                      className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:border-[#FF5500]"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+
+                {(() => {
+                  const year = calMonth.getFullYear();
+                  const month = calMonth.getMonth();
+                  const firstDay = new Date(year, month, 1).getDay();
+                  const daysCount = new Date(year, month + 1, 0).getDate();
+                  const cells: Array<{ iso: string; day: number } | null> = [];
+                  for (let i = 0; i < firstDay; i++) cells.push(null);
+                  for (let d = 1; d <= daysCount; d++) {
+                    cells.push({
+                      iso: toIsoDateAdmin(new Date(year, month, d)),
+                      day: d,
+                    });
+                  }
+                  const blockedDates = data.calendarBlocks?.blockedDates || [];
+                  const blockedSlots = data.calendarBlocks?.blockedSlots || {};
+
+                  return (
+                    <>
+                      <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400">
+                        {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(
+                          (d) => (
+                            <span key={d} className="py-1">
+                              {d}
+                            </span>
+                          )
+                        )}
+                      </div>
+                      <div className="grid grid-cols-7 gap-1.5">
+                        {cells.map((cell, idx) => {
+                          if (!cell) return <div key={`e-${idx}`} />;
+                          const isSelected = cell.iso === selectedCalDate;
+                          const isWholeBlocked = blockedDates.includes(cell.iso);
+                          const hasPartialBlocks =
+                            (blockedSlots[cell.iso]?.length || 0) > 0;
+                          return (
+                            <button
+                              key={cell.iso}
+                              type="button"
+                              onClick={() => setSelectedCalDate(cell.iso)}
+                              className={`relative flex h-10 flex-col items-center justify-center rounded-xl border text-xs font-bold transition-all ${
+                                isSelected
+                                  ? "border-[#FF5500] bg-[#FF5500] text-white shadow-sm"
+                                  : isWholeBlocked
+                                    ? "border-rose-200 bg-rose-50 text-rose-500 line-through"
+                                    : hasPartialBlocks
+                                      ? "border-amber-200 bg-amber-50 text-amber-800"
+                                      : "border-slate-200 bg-slate-50 text-slate-800 hover:border-[#FF5500]"
+                              }`}
+                            >
+                              <span>{cell.day}</span>
+                              {hasPartialBlocks && !isWholeBlocked && (
+                                <span
+                                  className={`mt-0.5 h-1 w-1 rounded-full ${
+                                    isSelected ? "bg-white" : "bg-[#FF5500]"
+                                  }`}
+                                />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </>
+                  );
+                })()}
+
+                <div className="flex flex-wrap gap-3 border-t border-slate-100 pt-3 text-[11px] font-semibold text-slate-500">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
+                    Whole Day Blocked
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+                    Some Times Booked/Blocked
+                  </span>
+                </div>
+              </div>
+
+              {/* Right: Selected Day Controls + Individual Time Slots */}
+              <div className="space-y-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/[0.04] lg:col-span-6">
+                {(() => {
+                  const isWholeBlocked = (
+                    data.calendarBlocks?.blockedDates || []
+                  ).includes(selectedCalDate);
+                  const dayBlockedSlots =
+                    data.calendarBlocks?.blockedSlots?.[selectedCalDate] || [];
+                  const readableDay = new Date(
+                    `${selectedCalDate}T12:00:00`
+                  ).toLocaleDateString("en-GB", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                  });
+
+                  return (
+                    <>
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div>
+                          <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF5500]">
+                            Selected Date
+                          </p>
+                          <h3 className="font-display text-base font-black text-slate-950">
+                            {readableDay}
+                          </h3>
+                        </div>
+
+                        <button
+                          type="button"
+                          disabled={savingCalendar}
+                          onClick={() => toggleBlockWholeDay(selectedCalDate)}
+                          className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
+                            isWholeBlocked
+                              ? "bg-emerald-600 text-white hover:bg-emerald-700"
+                              : "bg-rose-600 text-white hover:bg-rose-700"
+                          }`}
+                        >
+                          {isWholeBlocked
+                            ? "Unblock Whole Day"
+                            : "Block Whole Day"}
+                        </button>
+                      </div>
+
+                      <p className="text-xs text-slate-500">
+                        Tap any time below to cross it out as{" "}
+                        <strong>Booked / Unavailable</strong> on your public
+                        booking page.
+                      </p>
+
+                      <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                        {ADMIN_TIME_SLOTS.map((slot) => {
+                          const blocked =
+                            isWholeBlocked || dayBlockedSlots.includes(slot);
+                          return (
+                            <button
+                              key={slot}
+                              type="button"
+                              disabled={isWholeBlocked || savingCalendar}
+                              onClick={() =>
+                                toggleBlockTimeSlot(selectedCalDate, slot)
+                              }
+                              className={`rounded-xl border px-2 py-2.5 text-xs font-bold transition-all ${
+                                blocked
+                                  ? "border-rose-200 bg-rose-50 text-rose-500 line-through"
+                                  : "border-slate-200 bg-slate-50 text-slate-800 hover:border-[#FF5500] hover:bg-white"
+                              }`}
+                            >
+                              {slot.replace(" WAT", "")}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <p className="text-[11px] text-slate-400">
+                        Crossed-out times appear as &quot;Booked&quot; on
+                        ajirenike.com/book and cannot be picked by visitors.
+                      </p>
+                    </>
+                  );
+                })()}
+              </div>
             </div>
           )}
 

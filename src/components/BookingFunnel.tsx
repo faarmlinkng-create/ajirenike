@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   AlertCircle,
@@ -278,6 +278,46 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
   );
   const [selectedDate, setSelectedDate] = useState(() => toIsoDate(tomorrow));
   const [selectedTime, setSelectedTime] = useState("2:00 PM WAT");
+  const [blockedDates, setBlockedDates] = useState<string[]>([]);
+  const [unavailableSlots, setUnavailableSlots] = useState<
+    Record<string, string[]>
+  >({});
+
+  useEffect(() => {
+    fetch("/api/availability", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then(
+        (
+          d: {
+            blockedDates?: string[];
+            unavailableSlots?: Record<string, string[]>;
+          } | null
+        ) => {
+          if (!d) return;
+          const bDates = Array.isArray(d.blockedDates) ? d.blockedDates : [];
+          const uSlots = d.unavailableSlots || {};
+          setBlockedDates(bDates);
+          setUnavailableSlots(uSlots);
+
+          // Auto-advance default date if tomorrow is fully blocked
+          let candidate = new Date(tomorrow);
+          for (let i = 0; i < 30; i++) {
+            const iso = toIsoDate(candidate);
+            if (!bDates.includes(iso)) {
+              setSelectedDate(iso);
+              const taken = uSlots[iso] || [];
+              const firstFree = EXACT_TIME_SLOTS.find(
+                (t) => !taken.includes(t)
+              );
+              if (firstFree) setSelectedTime(firstFree);
+              break;
+            }
+            candidate.setDate(candidate.getDate() + 1);
+          }
+        }
+      )
+      .catch(() => {});
+  }, [tomorrow]);
 
   const progressMap: Record<FunnelStage, number> = {
     "card-1": 20,
@@ -476,19 +516,31 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
     const month = calMonth.getMonth();
     const firstDayIdx = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
-    const cells: Array<{ iso: string; day: number; disabled: boolean } | null> =
-      [];
+    const cells: Array<{
+      iso: string;
+      day: number;
+      disabled: boolean;
+      isBlocked?: boolean;
+    } | null> = [];
 
     for (let i = 0; i < firstDayIdx; i++) cells.push(null);
     for (let d = 1; d <= daysInMonth; d++) {
       const dt = new Date(year, month, d);
       dt.setHours(0, 0, 0, 0);
       const iso = toIsoDate(dt);
-      const disabled = dt.getTime() < tomorrow.getTime();
-      cells.push({ iso, day: d, disabled });
+      const isPast = dt.getTime() < tomorrow.getTime();
+      const isBlocked = blockedDates.includes(iso);
+      const allTimesTaken =
+        (unavailableSlots[iso]?.length || 0) >= EXACT_TIME_SLOTS.length;
+      cells.push({
+        iso,
+        day: d,
+        disabled: isPast || isBlocked || allTimesTaken,
+        isBlocked: !isPast && (isBlocked || allTimesTaken),
+      });
     }
     return cells;
-  }, [calMonth, tomorrow]);
+  }, [calMonth, tomorrow, blockedDates, unavailableSlots]);
 
   const canGoPrevMonth =
     calMonth.getFullYear() > tomorrow.getFullYear() ||
@@ -1089,13 +1141,24 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
                       key={cell.iso}
                       type="button"
                       disabled={cell.disabled}
-                      onClick={() => setSelectedDate(cell.iso)}
+                      onClick={() => {
+                        setSelectedDate(cell.iso);
+                        const taken = unavailableSlots[cell.iso] || [];
+                        if (taken.includes(selectedTime)) {
+                          const firstOpen = EXACT_TIME_SLOTS.find(
+                            (t) => !taken.includes(t)
+                          );
+                          if (firstOpen) setSelectedTime(firstOpen);
+                        }
+                      }}
                       className={`flex h-10 items-center justify-center rounded-xl text-xs font-bold transition-all ${
-                        cell.disabled
-                          ? "cursor-not-allowed text-[#CCCCCC]"
-                          : isSelected
-                            ? "bg-[#FF5500] text-white shadow-md"
-                            : "bg-white text-[#0A0A0A] hover:border hover:border-[#FF5500] hover:text-[#FF5500]"
+                        cell.isBlocked
+                          ? "cursor-not-allowed bg-[#EFEFEF] text-[#999999] line-through"
+                          : cell.disabled
+                            ? "cursor-not-allowed text-[#CCCCCC]"
+                            : isSelected
+                              ? "bg-[#FF5500] text-white shadow-md"
+                              : "bg-white text-[#0A0A0A] hover:border hover:border-[#FF5500] hover:text-[#FF5500]"
                       }`}
                     >
                       {cell.day}
@@ -1113,19 +1176,32 @@ export function BookingFunnel({ initialService }: { initialService?: string }) {
               </p>
               <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
                 {EXACT_TIME_SLOTS.map((slot) => {
-                  const active = selectedTime === slot;
+                  const isTaken = (
+                    unavailableSlots[selectedDate] || []
+                  ).includes(slot);
+                  const active = !isTaken && selectedTime === slot;
                   return (
                     <button
                       key={slot}
                       type="button"
+                      disabled={isTaken}
                       onClick={() => setSelectedTime(slot)}
-                      className={`rounded-xl border px-2.5 py-2.5 text-xs font-bold transition-all ${
-                        active
-                          ? "border-[#FF5500] bg-[#FF5500] text-white shadow-sm"
-                          : "border-[#0A0A0A]/12 bg-[#FAFAFA] text-[#222222] hover:border-[#FF5500] hover:bg-white"
+                      className={`flex flex-col items-center justify-center rounded-xl border px-2 py-2 text-xs font-bold transition-all ${
+                        isTaken
+                          ? "cursor-not-allowed border-[#0A0A0A]/8 bg-[#EFEFEF] text-[#999999]"
+                          : active
+                            ? "border-[#FF5500] bg-[#FF5500] text-white shadow-sm"
+                            : "border-[#0A0A0A]/12 bg-[#FAFAFA] text-[#222222] hover:border-[#FF5500] hover:bg-white"
                       }`}
                     >
-                      {slot.replace(" WAT", "")}
+                      <span className={isTaken ? "line-through" : ""}>
+                        {slot.replace(" WAT", "")}
+                      </span>
+                      {isTaken && (
+                        <span className="text-[9px] font-semibold uppercase tracking-wider text-[#999999]">
+                          Booked
+                        </span>
+                      )}
                     </button>
                   );
                 })}

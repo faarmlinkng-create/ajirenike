@@ -13,6 +13,11 @@ export interface EmailCampaignLog {
   sentAt: string;
 }
 
+export interface CalendarBlocks {
+  blockedDates: string[]; // ISO dates e.g. ["2027-01-05"]
+  blockedSlots: Record<string, string[]>; // e.g. { "2027-01-06": ["10:00 AM WAT", "2:00 PM WAT"] }
+}
+
 export interface AdminLead {
   id: string;
   fullName: string;
@@ -72,6 +77,7 @@ interface InMemoryDB {
   products: StoreProduct[];
   reels: InstagramReel[];
   campaigns: EmailCampaignLog[];
+  calendarBlocks: CalendarBlocks;
   traffic: TrafficEvent[];
 }
 
@@ -117,6 +123,7 @@ function createSeedDb(): InMemoryDB {
     products: STORE_PRODUCTS.map((p) => ({ ...p })),
     reels: DEFAULT_INSTAGRAM_REELS.map((r) => ({ ...r })),
     campaigns: [],
+    calendarBlocks: { blockedDates: [], blockedSlots: {} },
     leads: [],
     bookings: [],
     orders: [],
@@ -293,6 +300,41 @@ export async function saveCampaignToDb(log: EmailCampaignLog) {
     body: JSON.stringify({
       slug: `__campaign__${log.id}`,
       data: log,
+      updated_at: new Date().toISOString(),
+    }),
+  });
+}
+
+export async function fetchCalendarBlocks(): Promise<CalendarBlocks> {
+  const res = await sbRequest(
+    "products?select=data&slug=eq.__calendar_blocks__&limit=1"
+  );
+  if (res && res.ok) {
+    const rows = (await res.json()) as Array<{ data: CalendarBlocks }>;
+    if (rows[0]?.data) {
+      return {
+        blockedDates: Array.isArray(rows[0].data.blockedDates)
+          ? rows[0].data.blockedDates
+          : [],
+        blockedSlots:
+          rows[0].data.blockedSlots &&
+          typeof rows[0].data.blockedSlots === "object"
+            ? rows[0].data.blockedSlots
+            : {},
+      };
+    }
+  }
+  return getAdminDb().calendarBlocks;
+}
+
+export async function saveCalendarBlocks(blocks: CalendarBlocks) {
+  getAdminDb().calendarBlocks = blocks;
+  await sbRequest("products", {
+    method: "POST",
+    headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+    body: JSON.stringify({
+      slug: "__calendar_blocks__",
+      data: blocks,
       updated_at: new Date().toISOString(),
     }),
   });

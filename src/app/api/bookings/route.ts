@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { addBookingToDb } from "@/lib/store-db";
+import { addBookingToDb, fetchCalendarBlocks } from "@/lib/store-db";
 import { sendBrevoBookingConfirmationEmails } from "@/lib/brevo";
 
 interface BookingPayload {
@@ -31,6 +31,20 @@ export async function POST(req: Request) {
       return NextResponse.json(
         { error: "Please select a valid date and time to confirm your call." },
         { status: 400 }
+      );
+    }
+
+    const blocks = await fetchCalendarBlocks();
+    if (
+      blocks.blockedDates.includes(body.date.trim()) ||
+      (blocks.blockedSlots[body.date.trim()] || []).includes(body.time.trim())
+    ) {
+      return NextResponse.json(
+        {
+          error:
+            "That date or time slot is already booked. Please select another available time.",
+        },
+        { status: 409 }
       );
     }
 
